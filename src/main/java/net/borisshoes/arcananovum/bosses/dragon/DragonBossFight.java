@@ -220,6 +220,7 @@ public class DragonBossFight {
                fightData.putInt("numPlayers",numPlayers);
                DragonDialog.announce(DragonDialog.Announcements.EVENT_START,server,null);
                BorisLib.addTickTimerCallback(endWorld, new GenericTimer(100, () -> {
+                     if(!States.isCurrent(States.WAITING_ONE)) return; // Fight was aborted or cleaned during the countdown
                      List<ServerPlayer> players = server.getPlayerList().getPlayers();
                      for(ServerPlayer player : players){
                         if(!player.isCreative() && !player.isSpectator()){
@@ -452,7 +453,9 @@ public class DragonBossFight {
                for(DragonBossFight.ReclaimState reclaimState : reclaimStates){
                   reclaimState.fightEnd();
                }
-               BorisLib.addTickTimerCallback(endWorld, new GenericTimer(100, () -> endFight(server,endWorld)));
+               BorisLib.addTickTimerCallback(endWorld, new GenericTimer(100, () -> {
+                  if(States.isCurrent(States.WAITING_DEATH)) endFight(server,endWorld);
+               }));
                endNotif = true;
             }
          }
@@ -1385,11 +1388,17 @@ public class DragonBossFight {
       
       public static void updateState(States state, MinecraftServer server){
          Pair<BossFights, CompoundTag> bossFight = DataAccess.getWorld(Level.END, BossFightData.KEY).getBossFight();
-         if(bossFight.getFirst() == BossFights.DRAGON){
+         if(bossFight != null && bossFight.getFirst() == BossFights.DRAGON){
             bossFight.getSecond().putString("State", state.name());
          }else{
             devPrint("Boss fight not valid");
          }
+      }
+
+      // Delayed timers outlive an abort or /arcana boss clean, so they check the fight is still where they left it
+      public static boolean isCurrent(States state){
+         Pair<BossFights, CompoundTag> bossFight = DataAccess.getWorld(Level.END, BossFightData.KEY).getBossFight();
+         return bossFight != null && bossFight.getFirst() == BossFights.DRAGON && bossFight.getSecond().getStringOr("State", "").equals(state.name());
       }
    }
 }

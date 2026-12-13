@@ -1297,16 +1297,16 @@ public class NulConstructEntity extends Monster implements PolymerEntity, Ranged
          ArcanaEffectUtils.nulConstructReflectiveArmor(world, position());
       }else if(spell.getType() == ConstructSpellType.RELENTLESS_ONSLAUGHT){
          if(tick % 15 == 0){
-            List<Entity> entities = world.getEntities(this, getBoundingBox().inflate(DECAY_RANGE * 2), e -> !e.isSpectator() && e.distanceTo(this) < DECAY_RANGE && (e instanceof LivingEntity));
-            
+            List<Entity> entities = world.getEntities(this, getBoundingBox().inflate(DECAY_RANGE * 2), e -> !e.isSpectator() && e.distanceTo(this) < DECAY_RANGE && (e instanceof LivingEntity) && !ArcanaUtils.isConstructFriend(e));
+
             for(Entity entity1 : entities){
                if(!(entity1 instanceof LivingEntity living)) continue;
                if(!isWithinMeleeAttackRange(living)) continue;
-               
+
                Vec3 dirToEntity = entity1.position().subtract(position()).normalize();
                double dp = dirToEntity.dot(getLookAngle());
                if(Math.toDegrees(Math.acos(dp)) <= 60.0){
-                  this.doHurtTarget(world, this.getTarget());
+                  this.doHurtTarget(world, living);
                }
             }
             SoundUtils.playSound(level(), blockPosition(), SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.HOSTILE, 0.75f, (float) (this.random.nextFloat() * 0.5 + 0.75));

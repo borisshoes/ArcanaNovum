@@ -28,7 +28,11 @@ import net.borisshoes.arcananovum.blocks.forge.ArcaneSingularityBlockEntity;
 import net.borisshoes.arcananovum.blocks.forge.MidnightEnchanterBlockEntity;
 import net.borisshoes.arcananovum.callbacks.VengeanceTotemTimerCallback;
 import net.borisshoes.arcananovum.core.ArcanaBlock;
+import net.borisshoes.arcananovum.bosses.dragon.DragonBossFight;
 import net.borisshoes.arcananovum.core.ArcanaItem;
+import net.borisshoes.arcananovum.datastorage.BossFightData;
+import net.borisshoes.arcananovum.entities.NulConstructEntity;
+import net.borisshoes.borislib.datastorage.DataAccess;
 import net.borisshoes.arcananovum.datastorage.ArcanaPlayerData;
 import net.borisshoes.arcananovum.events.TetherFlightEvent;
 import net.borisshoes.arcananovum.events.special.GaialtusEvent;
@@ -67,6 +71,9 @@ import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderSet;
+import net.minecraft.tags.TagKey;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
@@ -156,6 +163,46 @@ public class RegressionGameTests {
    }
    
    // #minecraft:boats includes chest boats, so the boats transmutation turned a plain boat into a chest boat for free
+   // Bug: a client with Arcana installed crashed joining a server without it, because the delayed
+   // DAMAGE_RESISTANT component threw when the arcana_item_immune_to damage type tag was not synced
+   @GameTest
+   public void componentInitializersSurviveMissingArcanaTags(GameTestHelper helper){
+      HolderLookup.Provider registries = helper.getLevel().registryAccess();
+      HolderLookup.Provider withoutArcanaTags = new HolderLookup.Provider(){
+         @Override
+         public java.util.stream.Stream<ResourceKey<? extends net.minecraft.core.Registry<?>>> listRegistryKeys(){
+            return registries.listRegistryKeys();
+         }
+
+         @Override
+         public <T> Optional<HolderLookup.RegistryLookup<T>> lookup(ResourceKey<? extends net.minecraft.core.Registry<? extends T>> key){
+            return registries.<T>lookup(key).map(parent -> new HolderLookup.RegistryLookup.Delegate<T>(){
+               @Override
+               public HolderLookup.RegistryLookup<T> parent(){
+                  return parent;
+               }
+
+               @Override
+               public Optional<HolderSet.Named<T>> get(TagKey<T> id){
+                  return id.location().getNamespace().equals(ArcanaNovum.MOD_ID) ? Optional.empty() : parent.get(id);
+               }
+
+               @Override
+               public java.util.stream.Stream<HolderSet.Named<T>> listTags(){
+                  return parent.listTags().filter(tag -> !tag.key().location().getNamespace().equals(ArcanaNovum.MOD_ID));
+               }
+            });
+         }
+      };
+
+      try{
+         BuiltInRegistries.DATA_COMPONENT_INITIALIZERS.build(withoutArcanaTags);
+      }catch(RuntimeException e){
+         helper.fail("Building item components without Arcana's tags threw " + e);
+      }
+      helper.succeed();
+   }
+
    @GameTest
    public void boatsTransmutationExcludesChestBoats(GameTestHelper helper){
       boolean found = false;
@@ -1664,6 +1711,56 @@ public class RegressionGameTests {
       helper.succeed();
    }
    
+   // Relentless Onslaught swung at getTarget() for every mob in its arc, which crashed the tick when the construct had no target
+   @GameTest
+   public void nulConstructOnslaughtHitsMobsInItsArc(GameTestHelper helper){
+      NulConstructEntity construct = ArcanaRegistry.NUL_CONSTRUCT_ENTITY.create(helper.getLevel(), EntitySpawnReason.COMMAND);
+      Vec3 pos = helper.absoluteVec(new Vec3(4, 2, 3));
+      construct.snapTo(pos.x, pos.y, pos.z, 0, 0);
+      helper.assertTrue(construct.getTarget() == null, "The construct already has a target, so this test proves nothing");
+      Pig pig = TestKit.mob(helper, EntityTypes.PIG, 4, 2, 4);
+      float before = pig.getHealth();
+
+      Object onslaught = null;
+      for(Object spell : ((Map<?, ?>) TestKit.field(construct, "spells")).values()){
+         if(((Enum<?>) TestKit.field(spell, "spellType")).name().equals("RELENTLESS_ONSLAUGHT")) onslaught = spell;
+      }
+      helper.assertTrue(onslaught != null, "The construct has no Relentless Onslaught spell, update this test");
+      TestKit.setField(onslaught, "tick", 16); // tick() counts down to 15, the swing tick
+      TestKit.call(construct, "tickSpell", onslaught);
+
+      helper.assertTrue(pig.getHealth() < before || pig.isDeadOrDying(), "Relentless Onslaught did not hit the pig in front of it");
+      construct.discard();
+      helper.succeed();
+   }
+
+   // The countdown after /arcana boss begin still fired after the fight was aborted or cleaned, spawned the guardians and crashed on the missing fight data
+   @GameTest(maxTicks = 200)
+   public void dragonFightCountdownStopsWhenFightIsGone(GameTestHelper helper){
+      MinecraftServer server = helper.getLevel().getServer();
+      helper.assertTrue(DataAccess.getWorld(Level.END, BossFightData.KEY).getBossFight() == null, "A boss fight is running on the test server");
+      DragonBossFight.States.updateState(DragonBossFight.States.PHASE_ONE, server); // Used to throw with no fight
+
+      CompoundTag fightData = new CompoundTag();
+      fightData.putString("State", DragonBossFight.States.WAITING_ONE.name());
+      DragonBossFight.resetVariables();
+      DragonBossFight.tick(server, fightData); // Starts the countdown, while the fight data is already gone
+      helper.runAfterDelay(110, () -> {
+         Object phantoms;
+         try{
+            Field field = DragonBossFight.class.getDeclaredField("guardianPhantoms");
+            field.setAccessible(true);
+            phantoms = field.get(null);
+         }catch(ReflectiveOperationException e){
+            throw new RuntimeException("DragonBossFight.guardianPhantoms is gone, update this test", e);
+         }finally{
+            DragonBossFight.resetVariables();
+         }
+         helper.assertTrue(phantoms == null, "The countdown spawned guardian phantoms for a fight that no longer exists");
+         helper.succeed();
+      });
+   }
+
    private static final BlockPos GATEWAY_PORTAL = new BlockPos(2, 4, 2);
    private static final BlockPos GATEWAY_POWER = new BlockPos(1, 3, 1);
    private static Map<ArcanaAugment, Integer> gatewayAugments(){

@@ -27,6 +27,7 @@ Arcana Novum is a Fabric magic mod that only needs to be installed on the server
 - [Wiki](#wiki)
 - [Videos](#videos)
 - [Installation](#installation)
+- [Need a Server?](#need-a-server)
 - [Commands](#commands)
 - [Configuration](#configuration)
 - [Permission Nodes](#permission-nodes)
@@ -106,6 +107,13 @@ Cosmetic item skins are not bundled with the mod. The server downloads them from
 
 ### Recipes
 Arcana recipes are loaded from the JSON files in `config/arcananovum/recipes/<recipeFolder>/`, where `recipeFolder` is a [config setting](#general-settings). `/arcana reload` reads them again without a restart.
+
+## Need a Server?
+[![RealisticNode Server Hosting](https://raw.githubusercontent.com/borisshoes/ArcanaNovum/main/non-mod-resources/realistic_node.png)](https://realisticnode.com/boris)
+
+I've partnered with **[RealisticNode](https://realisticnode.com/boris)** for Minecraft server hosting. As someone with 15 years of Server Hosting experience, I can say they do everything right: You know exactly what hardware you are paying for, their dashboard is modern and their prices are fair. I put their Ryzen 9 9950X plan through hell with a group of friends and it held up. Use code **`BORIS`** at checkout for **10% off**.
+
+*Disclaimer: I do earn a commission anytime someone uses my link and code, so if you are looking to host a server for you and your friends and you want to support my work, this is one way to do so.*
 
 ## Commands
 ### Player Commands

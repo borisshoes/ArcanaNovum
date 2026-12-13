@@ -390,7 +390,7 @@ public abstract class ArcanaItem implements Comparable<ArcanaItem> {
       return new Item.Properties().stacksTo(1)
             .component(DataComponents.LORE, new ItemLore(getItemLore(null)))
             .component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true)
-            .delayedComponent(DataComponents.DAMAGE_RESISTANT, context -> context.get(ArcanaRegistry.ARCANA_ITEM_IMMUNE_TO).map(DamageResistant::new).orElseThrow())
+            .delayedComponent(DataComponents.DAMAGE_RESISTANT, context -> context.get(ArcanaRegistry.ARCANA_ITEM_IMMUNE_TO).map(DamageResistant::new).orElse(null))
             .component(DataComponents.TOOLTIP_DISPLAY, getTooltipDisplayComponent())
             ;
    }

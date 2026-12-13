@@ -57,6 +57,13 @@ The **[Arcana Novum Wiki](https://arcanawiki.borisshoes.net)** documents every [
 3. Open `config/polymer/auto-host.json` and change `"enabled": false` to `true`. The server now generates the mod's resource pack and sends it to players when they connect.
 4. (Optional) In the same file you can make the resource pack required, or set the `"message"` that players see when they are asked to download it.
 
+## Need a Server?
+[![RealisticNode Server Hosting](https://raw.githubusercontent.com/borisshoes/ArcanaNovum/main/non-mod-resources/realistic_node.png)](https://realisticnode.com/boris)
+
+I've partnered with **[RealisticNode](https://realisticnode.com/boris)** for Minecraft server hosting. As someone with 15 years of Server Hosting experience, I can say they do everything right: You know exactly what hardware you are paying for, their dashboard is modern and their prices are fair. I put their Ryzen 9 9950X plan through hell with a group of friends and it held up. Use code **`BORIS`** at checkout for **10% off**.
+
+*Disclaimer: I do earn a commission anytime someone uses my link and code, so if you are looking to host a server for you and your friends and you want to support my work, this is one way to do so.*
+
 ## Commands
 * `/arcana guide` Opens the Arcana Guide Book (`/arcana help` does the same).
 * `/arcana items` Shows your Arcane Concentration usage and the items taking concentration.
