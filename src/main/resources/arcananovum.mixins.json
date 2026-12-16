@@ -9,6 +9,7 @@
     "AbstractContainerMenuMixin",
     "ArcanaClickEventMixin",
     "ArcanaServerCommonPacketListenerMixin",
+    "AreaEffectCloudMixin",
     "AvoidEntityGoalMixin",
     "BaseSpawnerMixin",
     "BellBlockEntityMixin",

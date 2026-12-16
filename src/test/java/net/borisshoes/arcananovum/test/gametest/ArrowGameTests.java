@@ -16,6 +16,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.LightningBolt;
 import net.minecraft.world.entity.animal.cow.MushroomCow;
@@ -171,6 +172,37 @@ public class ArrowGameTests {
       finish(helper, player);
    }
 
+   // Safety Third hooked the explosion's knockback, which 26.4 skips for passengers, so a player riding a mount never got it
+   @GameTest
+   public void survivingYourOwnDetonationWhileRidingGrantsSafetyThird(GameTestHelper helper){
+      ServerPlayer measure = ridingPlayer(helper);
+      RunicArrowEntity first = arrow(helper, measure, ArcanaRegistry.DETONATION_ARROWS, ArcanaAugments.ANTI_PERSONNEL, 3, 3, 3, 1);
+      first.setDeltaMovement(0, 0, 1.5);
+      first.getArrowType().blockHit(first, blockHit(helper, 1, 2.5, 3));
+      float damage = measure.getMaxHealth() - measure.getHealth();
+      helper.assertTrue(damage > 0 && damage < 19, "The test explosion did " + damage + " damage, which leaves no room to survive it");
+      assertNotAchieved(helper, measure, ArcanaAchievements.SAFETY_THIRD);
+      Entity firstMount = measure.getVehicle();
+      helper.getLevel().getServer().getPlayerList().remove(measure);
+      if(firstMount != null) firstMount.discard();
+      
+      ServerPlayer player = ridingPlayer(helper);
+      player.setHealth(damage + 1);
+      RunicArrowEntity second = arrow(helper, player, ArcanaRegistry.DETONATION_ARROWS, ArcanaAugments.ANTI_PERSONNEL, 3, 3, 3, 1);
+      second.setDeltaMovement(0, 0, 1.5);
+      second.getArrowType().blockHit(second, blockHit(helper, 1, 2.5, 3));
+      helper.assertTrue(player.isPassenger(), "The player was knocked off the mount before the check");
+      assertAchieved(helper, player, ArcanaAchievements.SAFETY_THIRD);
+      finish(helper, player);
+   }
+   
+   private static ServerPlayer ridingPlayer(GameTestHelper helper){
+      ServerPlayer player = player(helper);
+      IronGolem mount = mob(helper, EntityTypes.IRON_GOLEM, 1.5, 2, 1.5);
+      helper.assertTrue(player.startRiding(mount, true, false), "The player could not mount the golem");
+      return player;
+   }
+   
    private static float detonationDamage(GameTestHelper helper, ServerPlayer player, ArcanaAugment augment, int level){
       IronGolem golem = mob(helper, EntityTypes.IRON_GOLEM, 3, 3, 3);
       RunicArrowEntity arrow = arrow(helper, player, ArcanaRegistry.DETONATION_ARROWS, augment, level, 3, 3, 1);

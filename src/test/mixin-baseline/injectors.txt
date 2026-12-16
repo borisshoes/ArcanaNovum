@@ -35,6 +35,13 @@ target net/minecraft/server/network/ServerCommonPacketListenerImpl extends java/
 [ArcanaServerCommonPacketListenerMixin#server]
 @Shadow field server Lnet/minecraft/server/MinecraftServer; in net/minecraft/server/network/ServerCommonPacketListenerImpl: present
 
+[AreaEffectCloudMixin]
+target net/minecraft/world/entity/AreaEffectCloud extends net/minecraft/world/entity/Entity implements net/minecraft/world/entity/TraceableEntity
+
+[AreaEffectCloudMixin#arcananovum$ignoreNulConstruct]
+@ModifyExpressionValue -> net/minecraft/world/entity/AreaEffectCloud.serverTick(Lnet/minecraft/server/level/ServerLevel;)V listing 91ca1b67c3ca
+  at INVOKE Lnet/minecraft/world/entity/LivingEntity;isAffectedByPotions()Z: 1 match [conditional]
+
 [AvoidEntityGoalMixin]
 target net/minecraft/world/entity/ai/goal/AvoidEntityGoal extends net/minecraft/world/entity/ai/goal/Goal
 
@@ -217,7 +224,7 @@ target net/minecraft/world/level/ServerExplosion extends java/lang/Object implem
 
 [ExplosionMixin#arcananovum$detArrowAchievement]
 @Inject -> net/minecraft/world/level/ServerExplosion.hurtEntities()V listing 9807dc03b417
-  at INVOKE Lnet/minecraft/world/entity/Entity;pushFromExplosion(Lnet/minecraft/world/phys/Vec3;)V: 2 matches [conditional, conditional]
+  at INVOKE Lnet/minecraft/world/entity/Entity;onExplosionHit(Lnet/minecraft/world/entity/Entity;)V: 1 match [conditional]
 
 [ExplosionMixin#arcananovum$detArrowDamage]
 @ModifyExpressionValue -> net/minecraft/world/level/ServerExplosion.hurtEntities()V listing 9807dc03b417

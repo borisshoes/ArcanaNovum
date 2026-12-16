@@ -107,6 +107,7 @@ import net.minecraft.world.clock.WorldClock;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.AreaEffectCloud;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.EntityTypes;
@@ -120,10 +121,13 @@ import net.minecraft.world.entity.boss.wither.WitherBoss;
 import net.minecraft.world.entity.decoration.ArmorStand;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.monster.Phantom;
+import net.minecraft.world.entity.monster.zombie.Zombie;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.projectile.arrow.Arrow;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.ItemContainerContents;
+import net.minecraft.world.item.alchemy.PotionContents;
+import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.world.item.component.ItemLore;
 import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.item.enchantment.Enchantment;
@@ -1810,6 +1814,34 @@ public class RegressionGameTests {
       helper.assertTrue(info.getFirst().getString().equals("Ready to Receive"), "The GUI shows " + info.getFirst().getString());
       helper.getLevel().getServer().getPlayerList().remove(player);
       helper.succeed();
+   }
+   
+   // 26.4 made canBeAffected final, so lingering clouds stopped skipping the Nul Construct: Healing hurt it and Harming healed it
+   @GameTest(maxTicks = 60)
+   public void lingeringPotionsDoNotAffectTheNulConstruct(GameTestHelper helper){
+      NulConstructEntity construct = ArcanaRegistry.NUL_CONSTRUCT_ENTITY.create(helper.getLevel(), EntitySpawnReason.COMMAND);
+      Vec3 pos = helper.absoluteVec(new Vec3(4, 2, 4));
+      construct.snapTo(pos.x, pos.y, pos.z, 0, 0);
+      construct.setNoAi(true);
+      helper.getLevel().addFreshEntity(construct);
+      float constructHealth = construct.getHealth();
+      // Undead too, so it shows the cloud really reached the spot
+      Zombie zombie = TestKit.mob(helper, EntityTypes.ZOMBIE, 5, 2, 4);
+      float zombieHealth = zombie.getHealth();
+      
+      AreaEffectCloud cloud = new AreaEffectCloud(helper.getLevel(), pos.x, pos.y, pos.z);
+      cloud.setPotionContents(new PotionContents(Potions.HEALING));
+      cloud.setRadius(3);
+      cloud.setWaitTime(0);
+      helper.getLevel().addFreshEntity(cloud);
+      
+      helper.runAfterDelay(30, () -> {
+         helper.assertTrue(zombie.getHealth() < zombieHealth || zombie.isDeadOrDying(), "The cloud never reached the zombie, so this test proves nothing");
+         helper.assertTrue(construct.isAlive() && construct.getHealth() == constructHealth, "A lingering Potion of Healing changed the construct's health from " + constructHealth + " to " + construct.getHealth());
+         construct.discard();
+         cloud.discard();
+         helper.succeed();
+      });
    }
    
    // Relentless Onslaught swung at getTarget() for every mob in its arc, which crashed the tick when the construct had no target

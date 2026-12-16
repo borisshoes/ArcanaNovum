@@ -49,7 +49,7 @@ public class ExplosionMixin {
       return original;
    }
    
-   @Inject(method = "hurtEntities", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Entity;pushFromExplosion(Lnet/minecraft/world/phys/Vec3;)V"))
+   @Inject(method = "hurtEntities", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Entity;onExplosionHit(Lnet/minecraft/world/entity/Entity;)V"))
    private void arcananovum$detArrowAchievement(CallbackInfo ci, @Local(name = "entity") Entity entity){
       if(damageSource.is(ArcanaDamageTypes.DETONATION_DAMAGE) && entity instanceof ServerPlayer hitPlayer){
          Entity attacker = damageSource.getEntity();

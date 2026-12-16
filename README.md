@@ -762,7 +762,7 @@ All configuration values can be viewed and changed with `/arcana config <setting
 * `/arcana config ceptyusEventChance` The chance for the Ceptyus event to occur with the Aequalis in your inventory each tick in an Ancient City. (default: 0.0004)
 
 ## Permission Nodes
-Arcana Novum uses the [Fabric Permissions API](https://github.com/lucko/fabric-permissions-api) for command permissions. Each node has a fallback vanilla permission level for servers without a permissions mod.
+Arcana Novum uses Fabric API's permission API for command permissions, so it works with permission mods like LuckPerms. The node names are the same as before Minecraft 26.4, so existing grants keep working. Each node has a fallback vanilla permission level for servers without a permissions mod.
 
 ### Player Commands
 | Node | Default | Description |

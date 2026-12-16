@@ -1,6 +1,5 @@
 {
 	"format_version": "1.21.11",
-	"parent": "celestial_altar",
 	"texture_size": [64, 64],
 	"textures": {
 		"0": "arcananovum:block/stormcaller_altar",

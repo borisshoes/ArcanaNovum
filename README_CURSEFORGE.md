@@ -63,7 +63,7 @@ I've partnered with **[RealisticNode](https://realisticnode.com/boris)** for Min
 - `/arcana blocks` Lists all of your placed Arcana Blocks, including their location and dimension.
 - `/arcana version` Shows the current Arcana Novum mod version.
 
-Admins have commands for creating items, managing XP, skill points, research, achievements and augments, and running boss fights. Every config value can be viewed and changed in game with `/arcana config <setting> [value]` and reset with `/arcana config reset <setting>`, and every command has a [Fabric Permissions API](https://github.com/lucko/fabric-permissions-api) node with a vanilla permission level fallback.
+Admins have commands for creating items, managing XP, skill points, research, achievements and augments, and running boss fights. Every config value can be viewed and changed in game with `/arcana config <setting> [value]` and reset with `/arcana config reset <setting>`, and every command has a Fabric API permission node with a vanilla permission level fallback.
 
 The full reference is on GitHub: [commands](https://github.com/borisshoes/ArcanaNovum#commands), [configuration](https://github.com/borisshoes/ArcanaNovum#configuration) and [permission nodes](https://github.com/borisshoes/ArcanaNovum#permission-nodes).
 
