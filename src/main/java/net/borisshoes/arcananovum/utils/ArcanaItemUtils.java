@@ -355,7 +355,7 @@ public class ArcanaItemUtils {
       for(ItemStack stack : stacks){
          if(stack == null || stack.isEmpty()) continue;
          ItemStack toGive = stack.copy();
-         if(serverPlayer.isAlive() && !serverPlayer.hasDisconnected()) serverPlayer.getInventory().add(toGive);
+         if(serverPlayer.isAlive() && !serverPlayer.hasDisconnected()) MinecraftUtils.insertIntoInventory(serverPlayer.getInventory(), toGive, -1);
          if(!toGive.isEmpty()) BorisLib.addTickTimerCallback(new ItemReturnTimerCallback(toGive, serverPlayer, 0));
       }
       serverPlayer.containerMenu.broadcastChanges();

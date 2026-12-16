@@ -173,7 +173,7 @@ public class SpearOfTenbrous extends ArcanaItem {
                .component(DataComponents.TOOL, new Tool(List.of(), 1.0F, 2, false))
                .component(DataComponents.WEAPON, new Weapon(1))
                .component(DataComponents.ATTACK_RANGE, new AttackRange(1.0f, 4.75f, 1.0f, 6.75f, 0.1375f, 0.5f))
-               .delayedHolderComponent(DataComponents.DAMAGE_TYPE, ArcanaDamageTypes.ARCANE_LIGHTNING)
+               .delayedComponent(DataComponents.DAMAGE_TYPE, context -> context.get(ArcanaDamageTypes.ARCANE_LIGHTNING).orElse(null))
                .component(DataComponents.MINIMUM_ATTACK_CHARGE, 1.0f)
                .component(DataComponents.PIERCING_WEAPON, new PiercingWeapon(true, false, Optional.of(SoundEvents.SPEAR_ATTACK), Optional.of(SoundEvents.SPEAR_HIT)))
                .component(DataComponents.ATTACK_ANIMATION, new SwingAnimation(SwingAnimationType.STAB, 20))

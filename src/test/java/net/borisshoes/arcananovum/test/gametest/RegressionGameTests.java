@@ -198,10 +198,12 @@ public class RegressionGameTests {
                   return id.location().getNamespace().equals(ArcanaNovum.MOD_ID) ? Optional.empty() : parent.get(id);
                }
 
+               // Such a server has none of Arcana's data-driven entries either (dispense behaviors, the Spear of Tenbrous's damage type).
+               // Built-in registries like items still hold Arcana's entries, since they come from the client's own copy of the mod
                @Override
                public Optional<Holder.Reference<T>> get(ResourceKey<T> id){
-                  boolean arcanaDispenseBehavior = id.isFor(Registries.DISPENSE_BEHAVIOR) && id.identifier().getNamespace().equals(ArcanaNovum.MOD_ID);
-                  return arcanaDispenseBehavior ? Optional.empty() : parent.get(id);
+                  boolean dataDriven = !BuiltInRegistries.REGISTRY.containsKey(id.registry());
+                  return dataDriven && id.identifier().getNamespace().equals(ArcanaNovum.MOD_ID) ? Optional.empty() : parent.get(id);
                }
 
                @Override
@@ -556,6 +558,27 @@ public class RegressionGameTests {
       helper.runAfterDelay(5, () -> {
          helper.assertTrue(inv.countItem(Items.IRON_INGOT) == 70, "Ingots were lost: expected 70, found " + inv.countItem(Items.IRON_INGOT));
          finish(helper, player);
+      });
+   }
+   
+   // giveStacks used Inventory.add, which deletes whatever doesn't fit for a creative player instead of leaving it to be returned
+   @GameTest(maxTicks = 80)
+   public void giveStacksKeepsACreativePlayersOverflow(GameTestHelper helper){
+      ServerPlayer player = survivalPlayer(helper, new BlockPos(1, 2, 1));
+      player.setGameMode(GameType.CREATIVE);
+      List<ItemStack> items = player.getInventory().getNonEquipmentItems();
+      for(int i = 0; i < items.size(); i++) items.set(i, new ItemStack(Items.DIRT, 64));
+      items.set(0, ItemStack.EMPTY);
+      
+      ArcanaItemUtils.giveStacks(player, new ItemStack(Items.DIAMOND, 70));
+      helper.assertTrue(player.getInventory().countItem(Items.DIAMOND) == 64, "The free slot was not filled");
+      
+      helper.runAfterDelay(5, () -> {
+         items.set(1, ItemStack.EMPTY);
+         helper.runAfterDelay(30, () -> {
+            helper.assertTrue(player.getInventory().countItem(Items.DIAMOND) == 70, "A creative player lost the items that did not fit, got " + player.getInventory().countItem(Items.DIAMOND));
+            finish(helper, player);
+         });
       });
    }
    
