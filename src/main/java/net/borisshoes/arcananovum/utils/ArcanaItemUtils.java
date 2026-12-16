@@ -22,6 +22,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -40,6 +41,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.BundleContents;
 import net.minecraft.world.item.component.ItemContainerContents;
+import net.minecraft.world.item.component.TooltipDisplay;
+import net.fabricmc.fabric.api.networking.v1.context.PacketContext;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentInstance;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
@@ -356,6 +359,17 @@ public class ArcanaItemUtils {
          if(!toGive.isEmpty()) BorisLib.addTickTimerCallback(new ItemReturnTimerCallback(toGive, serverPlayer, 0));
       }
       serverPlayer.containerMenu.broadcastChanges();
+   }
+   
+   public static TooltipDisplay noSplitLines(TooltipDisplay display){
+      return new TooltipDisplay(false, display.hideTooltip(), display.hiddenComponents());
+   }
+   
+   public static ItemStack keepLoreLineBreaks(ItemStack original, ItemStack client, PacketContext context){
+      if(BuiltInRegistries.ITEM.getKey(original.getItem()).getNamespace().equals(ArcanaNovum.MOD_ID)){
+         client.update(DataComponents.TOOLTIP_DISPLAY, TooltipDisplay.DEFAULT, ArcanaItemUtils::noSplitLines);
+      }
+      return client;
    }
    
    /** Empties the container into the player's inventory, see {@link #giveStacks} */

@@ -231,7 +231,6 @@
     ASTORE 25
     ALOAD 0
     GETFIELD net/minecraft/world/entity/monster/Phantom$PhantomMoveControl.this$0 : Lnet/minecraft/world/entity/monster/Phantom;
-    ALOAD 25
     NEW net/minecraft/world/phys/Vec3
     DUP
     DLOAD 19
@@ -242,9 +241,8 @@
     INVOKEVIRTUAL net/minecraft/world/phys/Vec3.subtract (Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/world/phys/Vec3;
     LDC 0.2D
     INVOKEVIRTUAL net/minecraft/world/phys/Vec3.scale (D)Lnet/minecraft/world/phys/Vec3;
-    INVOKEVIRTUAL net/minecraft/world/phys/Vec3.add (Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/world/phys/Vec3;
-    INVOKEVIRTUAL net/minecraft/world/entity/monster/Phantom.setDeltaMovement (Lnet/minecraft/world/phys/Vec3;)V
+    INVOKEVIRTUAL net/minecraft/world/entity/monster/Phantom.addDeltaMovement (Lnet/minecraft/world/phys/Vec3;)V
    L1
     RETURN
-    MAXSTACK = 10
+    MAXSTACK = 9
     MAXLOCALS = 26

@@ -134,7 +134,9 @@ public class WingsOfEnderia extends EnergyItem {
          Equippable equippableComponent = baseStack.get(DataComponents.EQUIPPABLE);
          ArcanaSkin skin = ArcanaItem.getSkin(itemStack, context);
          Identifier modelId = skin != null && skin.hasEquipmentAsset() ? skin.getModelId() : ArcanaRegistry.arcanaId(ID);
-         Equippable newComp = Equippable.builder(equippableComponent.slot()).setEquipSound(equippableComponent.equipSound()).setAsset(ResourceKey.create(EQUIPMENT_ASSET_REGISTRY_KEY, modelId)).build();
+         Equippable.Builder newCompBuilder = Equippable.builder(equippableComponent.slot()).setAsset(ResourceKey.create(EQUIPMENT_ASSET_REGISTRY_KEY, modelId));
+         equippableComponent.equipSound().ifPresentOrElse(newCompBuilder::setEquipSound, newCompBuilder::noEquidSound);
+         Equippable newComp = newCompBuilder.build();
          baseStack.set(DataComponents.EQUIPPABLE, newComp);
          return baseStack;
       }

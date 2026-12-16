@@ -3,6 +3,7 @@ package net.borisshoes.arcananovum.items;
 import eu.pb4.polymer.core.api.item.PolymerItem;
 import net.borisshoes.arcananovum.ArcanaConfig;
 import net.borisshoes.arcananovum.ArcanaNovum;
+import net.borisshoes.arcananovum.ArcanaRegistry;
 import net.borisshoes.arcananovum.achievements.ArcanaAchievements;
 import net.borisshoes.arcananovum.augments.ArcanaAugments;
 import net.borisshoes.arcananovum.blocks.forge.StarlightForgeBlockEntity;
@@ -179,8 +180,7 @@ public class EverlastingRocket extends EnergyItem {
    
    public class EverlastingRocketItem extends ArcanaPolymerItem implements PolymerItem {
       public EverlastingRocketItem(){
-         super(getThis(), getArcanaItemComponents()
-               .component(DataComponents.FIREWORKS, new Fireworks(1, List.of()))
+         super(getThis(), dispensed(getArcanaItemComponents().component(DataComponents.FIREWORKS, new Fireworks(1, List.of())), ArcanaRegistry.EVERLASTING_ROCKET_DISPENSE_BEHAVIOR)
          );
       }
       

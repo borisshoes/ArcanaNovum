@@ -23,7 +23,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.util.Mth;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -272,7 +271,7 @@ public class CeptyusOpenEvent extends Event {
             living.hurtServer(world, world.damageSources().sonicBoom(null), living.getMaxHealth() * 100);
          }
          Vec3 diff = entity1.position().subtract(position);
-         double multiplier = Mth.clamp(5 - diff.length() * .5, 1, 7.5);
+         double multiplier = Math.clamp(5 - diff.length() * .5, 1, 7.5);
          Vec3 motion = diff.add(0, 0, 0).normalize().scale(multiplier);
          entity1.setDeltaMovement(motion.x, motion.y, motion.z);
          if(entity1 instanceof ServerPlayer serverPlayer){

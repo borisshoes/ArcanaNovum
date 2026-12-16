@@ -38,19 +38,19 @@ public class RadiantFletcheryGui extends SimpleGui {
       setSlot(6, GuiElementBuilder.from(GraphicalItem.withColor(GraphicalItem.MENU_BOTTOM_LEFT, ArcanaColors.ARCANA_COLOR)).hideTooltip());
       setSlot(8, GuiElementBuilder.from(GraphicalItem.withColor(GraphicalItem.MENU_BOTTOM_RIGHT, ArcanaColors.ARCANA_COLOR)).hideTooltip());
       
-      GuiElementBuilder arrowsItem = new GuiElementBuilder(Items.SPECTRAL_ARROW).hideDefaultTooltip();
+      GuiElementBuilder arrowsItem = new GuiElementBuilder(Items.SPECTRAL_ARROW).hideDefaultTooltip().splitLines(false);
       arrowsItem.setName((Component.literal("")
             .append(Component.literal("Place Arrows Above").withStyle(ChatFormatting.YELLOW))));
       setSlot(3, arrowsItem);
       
-      GuiElementBuilder brewItem = new GuiElementBuilder(Items.BREWING_STAND).hideDefaultTooltip();
+      GuiElementBuilder brewItem = new GuiElementBuilder(Items.BREWING_STAND).hideDefaultTooltip().splitLines(false);
       brewItem.setName((Component.literal("")
             .append(Component.literal("Create Tipped Arrows").withStyle(ChatFormatting.LIGHT_PURPLE))));
       brewItem.addLoreLine(TextUtils.removeItalics((Component.literal("")
             .append(Component.literal("1 Potion Makes " + blockEntity.getPotionRatio() + " Arrows").withStyle(ChatFormatting.DARK_PURPLE)))));
       setSlot(4, brewItem);
       
-      GuiElementBuilder potionItem = new GuiElementBuilder(Items.POTION).hideDefaultTooltip();
+      GuiElementBuilder potionItem = new GuiElementBuilder(Items.POTION).hideDefaultTooltip().splitLines(false);
       potionItem.setName((Component.literal("")
             .append(Component.literal("Place Potions Above").withStyle(ChatFormatting.DARK_AQUA))));
       setSlot(5, potionItem);

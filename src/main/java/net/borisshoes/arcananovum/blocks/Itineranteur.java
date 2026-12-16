@@ -52,7 +52,7 @@ import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SimpleWaterloggedBlock;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -91,7 +91,7 @@ public class Itineranteur extends ArcanaBlock {
       categories = new ArcaneTomeGui.TomeFilter[]{ArcanaRarity.getTomeFilter(rarity), ArcaneTomeGui.TomeFilter.BLOCKS};
       itemVersion = 0;
       vanillaItem = Items.LANTERN;
-      block = new ItineranteurBlock(BlockBehaviour.Properties.of().noOcclusion().requiresCorrectToolForDrops().strength(3.0f, 1200.0f).lightLevel(ItineranteurBlock::getLightLevel).sound(SoundType.METAL));
+      block = new ItineranteurBlock(BlockBehaviour.Properties.of().noOcclusion().requiresCorrectToolForDrops().strength(3.0f, 1200.0f).lightLevel(ItineranteurBlock::getLightLevel).sound(BlockSoundSets.METAL));
       item = new ItineranteurItem(block);
       displayName = Component.translatableWithFallback("item." + MOD_ID + "." + ID, name).withStyle(ChatFormatting.BOLD, ChatFormatting.YELLOW);
       researchTasks = new ResourceKey[]{ResearchTasks.EFFECT_SWIFTNESS, ResearchTasks.OBTAIN_BEACON, ResearchTasks.WALK_ONE_KILOMETER, ResearchTasks.OBTAIN_LANTERN};
@@ -316,7 +316,7 @@ public class Itineranteur extends ArcanaBlock {
       
       @Override
       protected FluidState getFluidState(BlockState blockState){
-         return blockState.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(blockState);
+         return blockState.getValue(WATERLOGGED) ? Fluids.WATER.getSource() : super.getFluidState(blockState);
       }
       
       @Override
@@ -335,11 +335,11 @@ public class Itineranteur extends ArcanaBlock {
             return InteractionResult.PASS;
          if(!(playerEntity instanceof ServerPlayer player)) return InteractionResult.PASS;
          if(itineranteur.getEditor() == null && player instanceof ServerPlayer serverPlayer){
-            SoundUtils.playSongToPlayer((ServerPlayer) player, SoundEvents.LANTERN_PLACE, 1, 0.75f + level.getRandom().nextFloat() * 0.5f);
+            SoundUtils.playSongToPlayer((ServerPlayer) player, SoundEvents.LANTERN.placeSound().orElseThrow(), 1, 0.75f + level.getRandom().nextFloat() * 0.5f);
             itineranteur.setEditor(serverPlayer);
             return InteractionResult.SUCCESS_SERVER;
          }else if(itineranteur.getEditor().equals(player)){
-            SoundUtils.playSongToPlayer((ServerPlayer) player, SoundEvents.LANTERN_PLACE, 1, 0.75f + level.getRandom().nextFloat() * 0.5f);
+            SoundUtils.playSongToPlayer((ServerPlayer) player, SoundEvents.LANTERN.placeSound().orElseThrow(), 1, 0.75f + level.getRandom().nextFloat() * 0.5f);
             itineranteur.setEditor(null);
             return InteractionResult.SUCCESS_SERVER;
          }else{

@@ -56,7 +56,7 @@ public class TransmutationAltarRecipeGui extends PagedMultiGui {
       
       addMode(TransmutationAltar.getUnlockedRecipes(player),
             (recipe, index) -> {
-               GuiElementBuilder viewItem = GuiElementBuilder.from(recipe.getViewStack()).hideDefaultTooltip();
+               GuiElementBuilder viewItem = GuiElementBuilder.from(recipe.getViewStack()).hideDefaultTooltip().splitLines(false);
                viewItem.setName(recipe.getName().withStyle(ChatFormatting.AQUA, ChatFormatting.BOLD));
                
                ItemStack reagent1 = recipe.getComputedReagent1(recipe.getExampleReagent1(), this.costMode);
@@ -215,7 +215,7 @@ public class TransmutationAltarRecipeGui extends PagedMultiGui {
       
       addMode(new ArrayList<>(),
             (item, index) -> {
-               GuiElementBuilder viewItem = GuiElementBuilder.from(item).hideDefaultTooltip();
+               GuiElementBuilder viewItem = GuiElementBuilder.from(item).hideDefaultTooltip().splitLines(false);
                viewItem.setName((Component.translatable(item.getItem().getDescriptionId()).withStyle(ChatFormatting.BOLD, ChatFormatting.AQUA)));
                viewItem.addLoreLine(TextUtils.removeItalics((Component.literal("")
                      .append(Component.literal("Input").withStyle(ChatFormatting.GRAY))
@@ -252,15 +252,15 @@ public class TransmutationAltarRecipeGui extends PagedMultiGui {
       
       GuiElementBuilder costItem;
       if(this.costMode == -1){
-         costItem = GuiElementBuilder.from(ArcanaRegistry.AEQUALIS_SCIENTIA.getPrefItemNoLore()).hideDefaultTooltip();
+         costItem = GuiElementBuilder.from(ArcanaRegistry.AEQUALIS_SCIENTIA.getPrefItemNoLore()).hideDefaultTooltip().splitLines(false);
          costItem.addLoreLine(TextUtils.removeItalics((Component.literal("")
                .append(ArcanaRegistry.AEQUALIS_SCIENTIA.getTranslatedName().withStyle(ChatFormatting.AQUA)))));
       }else if(this.costMode == 0){
-         costItem = GuiElementBuilder.from(new ItemStack(Items.EMERALD)).hideDefaultTooltip();
+         costItem = GuiElementBuilder.from(new ItemStack(Items.EMERALD)).hideDefaultTooltip().splitLines(false);
          costItem.addLoreLine(TextUtils.removeItalics((Component.literal("")
                .append(Component.literal("Normal").withStyle(ChatFormatting.GREEN)))));
       }else{
-         costItem = GuiElementBuilder.from(new ItemStack(Items.AMETHYST_SHARD, this.costMode)).hideDefaultTooltip();
+         costItem = GuiElementBuilder.from(new ItemStack(Items.AMETHYST_SHARD, this.costMode)).hideDefaultTooltip().splitLines(false);
          costItem.addLoreLine(TextUtils.removeItalics((Component.literal("")
                .append(Component.translatable(ArcanaAugments.HASTY_BARGAIN.getTranslationKey()).withStyle(ChatFormatting.LIGHT_PURPLE))
                .append(Component.literal(" " + TextUtils.intToRoman(this.costMode)).withStyle(ChatFormatting.LIGHT_PURPLE)))));
@@ -287,7 +287,7 @@ public class TransmutationAltarRecipeGui extends PagedMultiGui {
          ItemStack reagent1 = this.curRecipe.getComputedReagent1(this.curRecipe.getExampleReagent1(), this.costMode);
          ItemStack reagent2 = this.curRecipe.getComputedReagent2(this.curRecipe.getExampleReagent2(), this.costMode);
          
-         GuiElementBuilder reagent1Item = GuiElementBuilder.from(reagent1).hideDefaultTooltip();
+         GuiElementBuilder reagent1Item = GuiElementBuilder.from(reagent1).hideDefaultTooltip().splitLines(false);
          reagent1Item.setName((Component.translatable(reagent1.getItem().getDescriptionId()).withStyle(ChatFormatting.BOLD, ChatFormatting.GREEN)));
          reagent1Item.addLoreLine(TextUtils.removeItalics((Component.literal("")
                .append(Component.literal("Reagent: ").withStyle(ChatFormatting.LIGHT_PURPLE))
@@ -295,7 +295,7 @@ public class TransmutationAltarRecipeGui extends PagedMultiGui {
                .append(Component.translatable(reagent1.getItem().getDescriptionId()).withStyle(ChatFormatting.AQUA)))));
          setSlot(48, reagent1Item);
          
-         GuiElementBuilder reagent2Item = GuiElementBuilder.from(reagent2).hideDefaultTooltip();
+         GuiElementBuilder reagent2Item = GuiElementBuilder.from(reagent2).hideDefaultTooltip().splitLines(false);
          reagent2Item.setName((Component.translatable(reagent2.getItem().getDescriptionId()).withStyle(ChatFormatting.BOLD, ChatFormatting.GREEN)));
          reagent2Item.addLoreLine(TextUtils.removeItalics((Component.literal("")
                .append(Component.literal("Reagent: ").withStyle(ChatFormatting.LIGHT_PURPLE))
@@ -303,7 +303,7 @@ public class TransmutationAltarRecipeGui extends PagedMultiGui {
                .append(Component.translatable(reagent2.getItem().getDescriptionId()).withStyle(ChatFormatting.AQUA)))));
          setSlot(50, reagent2Item);
          
-         GuiElementBuilder recipeItem = new GuiElementBuilder(GraphicalItem.with(ArcanaRegistry.TRANSMUTATION_BOOK)).hideDefaultTooltip();
+         GuiElementBuilder recipeItem = new GuiElementBuilder(GraphicalItem.with(ArcanaRegistry.TRANSMUTATION_BOOK)).hideDefaultTooltip().splitLines(false);
          recipeItem.setName((Component.literal("")
                .append(Component.literal("Transmutation Recipes").withStyle(ChatFormatting.DARK_AQUA))));
          recipeItem.addLoreLine(TextUtils.removeItalics((Component.literal("")

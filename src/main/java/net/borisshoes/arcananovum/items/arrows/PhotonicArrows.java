@@ -20,7 +20,6 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
@@ -119,7 +118,7 @@ public class PhotonicArrows extends RunicArrow {
          runicArrowEntity.incArrowForEveryFoe(player);
       }
       
-      ArcanaEffectUtils.photonArrowShot(serverWorld, entity.getEyePosition().subtract(0, entity.getBbHeight() / 4, 0), lasercast.endPos(), Mth.clamp(percentage + 0.3f, .4f, 1f), 0);
+      ArcanaEffectUtils.photonArrowShot(serverWorld, entity.getEyePosition().subtract(0, entity.getBbHeight() / 4, 0), lasercast.endPos(), Math.clamp(percentage + 0.3f, .4f, 1f), 0);
    }
    
    @Override

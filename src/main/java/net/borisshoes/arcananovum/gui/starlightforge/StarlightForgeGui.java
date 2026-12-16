@@ -35,6 +35,7 @@ import net.borisshoes.borislib.gui.GraphicalItem;
 import net.borisshoes.borislib.gui.GuiHelper;
 import net.borisshoes.borislib.utils.TextUtils;
 import net.minecraft.ChatFormatting;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.server.level.ServerLevel;
@@ -45,6 +46,7 @@ import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.level.Level;
 import org.apache.commons.lang3.function.TriConsumer;
 import org.jetbrains.annotations.Nullable;
@@ -293,7 +295,7 @@ public class StarlightForgeGui extends SimpleGui implements ClickCooldown, Virtu
          }
       }
       
-      GuiElementBuilder bookItem = new GuiElementBuilder(Items.KNOWLEDGE_BOOK);
+      GuiElementBuilder bookItem = new GuiElementBuilder(Items.KNOWLEDGE_BOOK).setComponent(DataComponents.TOOLTIP_DISPLAY, GraphicalItem.NO_SPLIT_TOOLTIP);
       bookItem.setName((Component.literal("")
             .append(Component.literal("Read About Stardust Infusion").withStyle(ChatFormatting.GREEN))));
       bookItem.setCallback((clickType) -> {
@@ -305,7 +307,7 @@ public class StarlightForgeGui extends SimpleGui implements ClickCooldown, Virtu
       });
       setSlot(17, bookItem);
       
-      GuiElementBuilder craftingItem = new GuiElementBuilder(Items.CRAFTING_TABLE);
+      GuiElementBuilder craftingItem = new GuiElementBuilder(Items.CRAFTING_TABLE).setComponent(DataComponents.TOOLTIP_DISPLAY, GraphicalItem.NO_SPLIT_TOOLTIP);
       craftingItem.setName((Component.literal("")
             .append(Component.literal("Forge Item").withStyle(ChatFormatting.AQUA))));
       craftingItem.addLoreLine(TextUtils.removeItalics((Component.literal("")
@@ -322,7 +324,7 @@ public class StarlightForgeGui extends SimpleGui implements ClickCooldown, Virtu
       }
       
       for(int i = 0; i < FORGE_SLOTS.length; i++){
-         setSlot(FORGE_SLOTS[i], new Slot(inventory, i, 0, 0));
+         setSlot(FORGE_SLOTS[i], new Slot(inventory, i, 0, 0, Slot.Section.INPUT));
       }
       
       setTitle(Component.literal("Forge Equipment"));
@@ -334,7 +336,7 @@ public class StarlightForgeGui extends SimpleGui implements ClickCooldown, Virtu
          setSlot(i, GuiElementBuilder.from(GraphicalItem.withColor(GraphicalItem.MENU_TOP, ArcanaColors.ARCANA_COLOR)).setName(Component.literal("Starlight Forge").withStyle(ChatFormatting.DARK_PURPLE)));
       }
       
-      GuiElementBuilder equipmentItem = new GuiElementBuilder(Items.DIAMOND_CHESTPLATE).hideDefaultTooltip();
+      GuiElementBuilder equipmentItem = new GuiElementBuilder(Items.DIAMOND_CHESTPLATE).hideDefaultTooltip().splitLines(false);
       equipmentItem.setName((Component.literal("")
             .append(Component.literal("Forge Equipment").withStyle(ChatFormatting.AQUA))));
       equipmentItem.setCallback((clickType) -> {
@@ -342,7 +344,7 @@ public class StarlightForgeGui extends SimpleGui implements ClickCooldown, Virtu
       });
       setSlot(1, equipmentItem);
       
-      GuiElementBuilder arcanaItem = new GuiElementBuilder(Items.END_CRYSTAL);
+      GuiElementBuilder arcanaItem = new GuiElementBuilder(Items.END_CRYSTAL).setComponent(DataComponents.TOOLTIP_DISPLAY, GraphicalItem.NO_SPLIT_TOOLTIP);
       arcanaItem.setName((Component.literal("")
             .append(Component.literal("Forge Arcana Items").withStyle(ChatFormatting.LIGHT_PURPLE))));
       arcanaItem.setCallback((clickType) -> {
@@ -361,7 +363,7 @@ public class StarlightForgeGui extends SimpleGui implements ClickCooldown, Virtu
       buildRecipeFrame();
       setSlot(43, GuiElementBuilder.from(GraphicalItem.withColor(GraphicalItem.PAGE_BG, ArcanaColors.ARCANA_COLOR)).hideTooltip());
 
-      GuiElementBuilder book = new GuiElementBuilder(ArcanaRegistry.ARCANE_TOME.getPrefItemNoLore()).hideDefaultTooltip();
+      GuiElementBuilder book = new GuiElementBuilder(ArcanaRegistry.ARCANE_TOME.getPrefItemNoLore()).hideDefaultTooltip().splitLines(false);
       book.setName(Component.literal("Arcana Items").withStyle(ChatFormatting.DARK_PURPLE));
       book.addLoreLine(TextUtils.removeItalics(Component.literal("")
             .append(Component.literal("Click ").withStyle(ChatFormatting.YELLOW))
@@ -374,7 +376,7 @@ public class StarlightForgeGui extends SimpleGui implements ClickCooldown, Virtu
       });
       setSlot(7, book);
       
-      GuiElementBuilder table = new GuiElementBuilder(Items.CRAFTING_TABLE).hideDefaultTooltip();
+      GuiElementBuilder table = new GuiElementBuilder(Items.CRAFTING_TABLE).hideDefaultTooltip().splitLines(false);
       table.setName(Component.literal("Forge Item").withStyle(ChatFormatting.DARK_PURPLE));
       table.addLoreLine(TextUtils.removeItalics(Component.literal("")
             .append(Component.literal("Click Here").withStyle(ChatFormatting.GREEN))
@@ -389,7 +391,7 @@ public class StarlightForgeGui extends SimpleGui implements ClickCooldown, Virtu
       }
       
       for(int i = 0; i < 25; i++){
-         setSlot(CRAFTING_SLOTS[i], new Slot(inventory, i, 0, 0));
+         setSlot(CRAFTING_SLOTS[i], new Slot(inventory, i, 0, 0, Slot.Section.INPUT));
       }
 
       if(recipe != null){
@@ -411,7 +413,7 @@ public class StarlightForgeGui extends SimpleGui implements ClickCooldown, Virtu
          recipe.getForgeRequirement().forgeMeetsRequirement(blockEntity, true, player);
          
          HashMap<String, Pair<Integer, ItemStack>> ingredList = recipe.getIngredientList();
-         GuiElementBuilder recipeList = new GuiElementBuilder(Items.PAPER).hideDefaultTooltip();
+         GuiElementBuilder recipeList = new GuiElementBuilder(Items.PAPER).hideDefaultTooltip().splitLines(false);
          recipeList.setName(Component.literal("Total Ingredients").withStyle(ChatFormatting.DARK_PURPLE));
          recipeList.addLoreLine(TextUtils.removeItalics(Component.literal("-----------------------").withStyle(ChatFormatting.LIGHT_PURPLE)));
          for(Map.Entry<String, Pair<Integer, ItemStack>> ingred : ingredList.entrySet()){
@@ -421,7 +423,7 @@ public class StarlightForgeGui extends SimpleGui implements ClickCooldown, Virtu
          recipeList.addLoreLine(TextUtils.removeItalics(Component.literal("")));
          int slotCount = 0;
          for(ArcanaItem item : recipe.getForgeRequirementList()){
-            GuiElementBuilder reqItem = GuiElementBuilder.from(item.getPrefItemNoLore()).hideDefaultTooltip().glow();
+            GuiElementBuilder reqItem = GuiElementBuilder.from(item.getPrefItemNoLore()).hideDefaultTooltip().splitLines(false).glow();
             Component req = Component.literal("")
                   .append(Component.literal("Requires").withStyle(ChatFormatting.GREEN))
                   .append(Component.literal(" a ").withStyle(ChatFormatting.DARK_PURPLE))
@@ -452,12 +454,12 @@ public class StarlightForgeGui extends SimpleGui implements ClickCooldown, Virtu
             if(hasSkins){
                GuiElementBuilder skinSelector;
                if(selectedSkin == null){
-                  skinSelector = GuiElementBuilder.from(arcanaItem.getPrefItemNoLore());
+                  skinSelector = GuiElementBuilder.from(arcanaItem.getPrefItemNoLore()).updateComponent(DataComponents.TOOLTIP_DISPLAY, TooltipDisplay.DEFAULT, ArcanaItemUtils::noSplitLines);
                   skinSelector.setName(Component.translatable("text.arcananovum.item_skin", Component.translatable("text.arcananovum.default")));
                }else{
                   ItemStack skinStack = arcanaItem.getPrefItemNoLore();
                   ArcanaItem.putProperty(skinStack, ArcanaItem.SKIN_TAG, selectedSkin.getSerializedName());
-                  skinSelector = GuiElementBuilder.from(skinStack).hideDefaultTooltip();
+                  skinSelector = GuiElementBuilder.from(skinStack).hideDefaultTooltip().splitLines(false);
                   skinSelector.setName(Component.translatable("text.arcananovum.item_skin", selectedSkin.getName().withStyle(ChatFormatting.BOLD)).withColor(selectedSkin.getPrimaryColor()));
                   List<MutableComponent> descLines = selectedSkin.getDescription();
                   for(MutableComponent descLine : descLines){
@@ -510,7 +512,7 @@ public class StarlightForgeGui extends SimpleGui implements ClickCooldown, Virtu
       setSlot(7, GuiElementBuilder.from(GraphicalItem.withColor(GraphicalItem.PAGE_BG, ArcanaColors.ARCANA_COLOR)).hideTooltip());
       setSlot(43, GuiElementBuilder.from(GraphicalItem.withColor(GraphicalItem.PAGE_BG, ArcanaColors.ARCANA_COLOR)).hideTooltip());
       
-      GuiElementBuilder returnBook = new GuiElementBuilder(ArcanaRegistry.ARCANE_TOME.getPrefItemNoLore());
+      GuiElementBuilder returnBook = new GuiElementBuilder(ArcanaRegistry.ARCANE_TOME.getPrefItemNoLore()).updateComponent(DataComponents.TOOLTIP_DISPLAY, TooltipDisplay.DEFAULT, ArcanaItemUtils::noSplitLines);
       returnBook.setName((Component.literal("")
             .append(Component.literal("Arcana Items").withStyle(ChatFormatting.DARK_PURPLE))));
       returnBook.addLoreLine(TextUtils.removeItalics((Component.literal("")
@@ -521,12 +523,12 @@ public class StarlightForgeGui extends SimpleGui implements ClickCooldown, Virtu
       });
       setSlot(7, returnBook);
       
-      setSlot(25, GuiElementBuilder.from(recipe.getDisplayStack()).glow());
+      setSlot(25, GuiElementBuilder.from(recipe.getDisplayStack()).updateComponent(DataComponents.TOOLTIP_DISPLAY, TooltipDisplay.DEFAULT, ArcanaItemUtils::noSplitLines).glow());
       
       ArcanaIngredient[][] ingredients = recipe.getIngredients();
       for(int i = 0; i < 25; i++){
          ItemStack ingredient = ingredients[i / 5][i % 5].ingredientAsStack();
-         GuiElementBuilder craftingElement = GuiElementBuilder.from(ingredient);
+         GuiElementBuilder craftingElement = GuiElementBuilder.from(ingredient).updateComponent(DataComponents.TOOLTIP_DISPLAY, TooltipDisplay.DEFAULT, ArcanaItemUtils::noSplitLines);
          if(ArcanaItemUtils.isArcane(ingredient)) craftingElement.glow();
          List<ArcanaRecipe> recipes = RecipeManager.getRecipesFor(ingredient.getItem());
          if(!recipes.isEmpty()){
@@ -551,7 +553,7 @@ public class StarlightForgeGui extends SimpleGui implements ClickCooldown, Virtu
             ingredCounts.put(ingredient.getName(), totalCount);
          }
 
-         GuiElementBuilder table = new GuiElementBuilder(Items.CRAFTING_TABLE).hideDefaultTooltip();
+         GuiElementBuilder table = new GuiElementBuilder(Items.CRAFTING_TABLE).hideDefaultTooltip().splitLines(false);
          table.setName(Component.literal("Forge Item").withStyle(ChatFormatting.DARK_PURPLE));
          table.addLoreLine(TextUtils.removeItalics(Component.literal("")
                .append(Component.literal("Click Here").withStyle(ChatFormatting.GREEN))
@@ -638,7 +640,7 @@ public class StarlightForgeGui extends SimpleGui implements ClickCooldown, Virtu
       }
       GuiHelper.outlineGUI(this, ArcanaColors.ARCANA_COLOR, Component.empty());
       
-      setSlot(4, GuiElementBuilder.from(arcanaItem.getPrefItem()).glow());
+      setSlot(4, GuiElementBuilder.from(arcanaItem.getPrefItem()).updateComponent(DataComponents.TOOLTIP_DISPLAY, TooltipDisplay.DEFAULT, ArcanaItemUtils::noSplitLines).glow());
       
       List<ArcanaAugment> augments = ArcanaAugments.getAugmentsForItem(arcanaItem);
       int[] augmentSlots = DYNAMIC_SLOTS[augments.size()];
@@ -661,7 +663,7 @@ public class StarlightForgeGui extends SimpleGui implements ClickCooldown, Virtu
                   .append(Component.literal(")")).withStyle(ChatFormatting.BLUE));
          }
          
-         augmentItem1.hideDefaultTooltip().setName(name).addLoreLine(TextUtils.removeItalics(augment.getTierDisplay()));
+         augmentItem1.hideDefaultTooltip().splitLines(false).setName(name).addLoreLine(TextUtils.removeItalics(augment.getTierDisplay()));
          
          int applicableLevel = getSkilledOptions(arcanaItem, player).getOrDefault(augment, 0);
          
@@ -700,7 +702,7 @@ public class StarlightForgeGui extends SimpleGui implements ClickCooldown, Virtu
          setSlot(19 + augmentSlots[i], augmentItem1);
       }
       
-      GuiElementBuilder cancel = GuiElementBuilder.from(GraphicalItem.with(GraphicalItem.CANCEL)).hideDefaultTooltip();
+      GuiElementBuilder cancel = GuiElementBuilder.from(GraphicalItem.with(GraphicalItem.CANCEL)).hideDefaultTooltip().splitLines(false);
       cancel.setName((Component.literal("")
             .append(Component.literal("Forgo Augmentation").withStyle(ChatFormatting.RED))));
       cancel.addLoreLine(TextUtils.removeItalics((Component.literal("")

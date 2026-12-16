@@ -2,6 +2,7 @@ package net.borisshoes.arcananovum.items.charms;
 
 import net.borisshoes.arcananovum.ArcanaConfig;
 import net.borisshoes.arcananovum.ArcanaNovum;
+import net.borisshoes.arcananovum.ArcanaRegistry;
 import net.borisshoes.arcananovum.achievements.ArcanaAchievements;
 import net.borisshoes.arcananovum.augments.ArcanaAugments;
 import net.borisshoes.arcananovum.blocks.GeomanticStele;
@@ -275,7 +276,7 @@ public class WildGrowthCharm extends ArcanaItem implements GeomanticStele.Intera
    
    public class WildGrowthCharmItem extends ArcanaPolymerItem {
       public WildGrowthCharmItem(){
-         super(getThis());
+         super(getThis(), dispensed(getArcanaItemComponents(), ArcanaRegistry.WILD_GROWTH_CHARM_DISPENSE_BEHAVIOR));
       }
       
       @Override
@@ -324,7 +325,7 @@ public class WildGrowthCharm extends ArcanaItem implements GeomanticStele.Intera
                putProperty(stack, HARVEST_TAG, harvest);
                if(harvest){
                   player.sendSystemMessage(Component.literal("The Charm Begins to Reap").withStyle(ChatFormatting.GREEN, ChatFormatting.ITALIC), true);
-                  SoundUtils.playSongToPlayer(player, SoundEvents.GRASS_PLACE, .7f, .7f);
+                  SoundUtils.playSongToPlayer(player, SoundEvents.GRASS.placeSound().orElseThrow(), .7f, .7f);
                }else{
                   player.sendSystemMessage(Component.literal("The Charm Ceases Reaping").withStyle(ChatFormatting.GREEN, ChatFormatting.ITALIC), true);
                   SoundUtils.playSongToPlayer(player, SoundEvents.BONE_MEAL_USE, 2f, .5f);
@@ -334,7 +335,7 @@ public class WildGrowthCharm extends ArcanaItem implements GeomanticStele.Intera
                putProperty(stack, ACTIVE_TAG, active);
                if(active){
                   player.sendSystemMessage(Component.literal("The Charm Begins to Bloom").withStyle(ChatFormatting.GREEN, ChatFormatting.ITALIC), true);
-                  SoundUtils.playSongToPlayer(player, SoundEvents.GRASS_PLACE, .7f, .7f);
+                  SoundUtils.playSongToPlayer(player, SoundEvents.GRASS.placeSound().orElseThrow(), .7f, .7f);
                }else{
                   player.sendSystemMessage(Component.literal("The Charm Recedes").withStyle(ChatFormatting.GREEN, ChatFormatting.ITALIC), true);
                   SoundUtils.playSongToPlayer(player, SoundEvents.BONE_MEAL_USE, 2f, .5f);
@@ -360,7 +361,7 @@ public class WildGrowthCharm extends ArcanaItem implements GeomanticStele.Intera
             putProperty(stack, ACTIVE_TAG, active);
             if(active){
                player.sendSystemMessage(Component.literal("The Charm Begins to Bloom").withStyle(ChatFormatting.GREEN, ChatFormatting.ITALIC), true);
-               SoundUtils.playSongToPlayer(player, SoundEvents.GRASS_PLACE, .7f, .7f);
+               SoundUtils.playSongToPlayer(player, SoundEvents.GRASS.placeSound().orElseThrow(), .7f, .7f);
             }else{
                player.sendSystemMessage(Component.literal("The Charm Recedes").withStyle(ChatFormatting.GREEN, ChatFormatting.ITALIC), true);
                SoundUtils.playSongToPlayer(player, SoundEvents.BONE_MEAL_USE, 2f, .5f);

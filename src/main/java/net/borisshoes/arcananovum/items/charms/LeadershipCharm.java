@@ -26,7 +26,6 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.util.Mth;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
@@ -146,7 +145,7 @@ public class LeadershipCharm extends ArcanaItem implements GeomanticStele.Intera
             int durability = item.getDamageValue();
             if(durability <= 0)
                continue;
-            durability = Mth.clamp(durability - 15 * (1 + invigor), 0, Integer.MAX_VALUE);
+            durability = Math.clamp(durability - 15 * (1 + invigor), 0, Integer.MAX_VALUE);
             
             item.setDamageValue(durability);
          }

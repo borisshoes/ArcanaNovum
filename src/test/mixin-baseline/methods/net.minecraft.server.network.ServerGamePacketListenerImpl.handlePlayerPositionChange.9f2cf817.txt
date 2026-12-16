@@ -43,53 +43,45 @@
    L0
     ALOAD 0
     GETFIELD net/minecraft/server/network/ServerGamePacketListenerImpl.player : Lnet/minecraft/server/level/ServerPlayer;
-    INVOKEVIRTUAL net/minecraft/server/level/ServerPlayer.getX ()D
-    DSTORE 19
-    ALOAD 0
-    GETFIELD net/minecraft/server/network/ServerGamePacketListenerImpl.player : Lnet/minecraft/server/level/ServerPlayer;
-    INVOKEVIRTUAL net/minecraft/server/level/ServerPlayer.getY ()D
-    DSTORE 21
-    ALOAD 0
-    GETFIELD net/minecraft/server/network/ServerGamePacketListenerImpl.player : Lnet/minecraft/server/level/ServerPlayer;
-    INVOKEVIRTUAL net/minecraft/server/level/ServerPlayer.getZ ()D
-    DSTORE 23
+    INVOKEVIRTUAL net/minecraft/server/level/ServerPlayer.position ()Lnet/minecraft/world/phys/Vec3;
+    ASTORE 19
     DLOAD 11
     ALOAD 0
     GETFIELD net/minecraft/server/network/ServerGamePacketListenerImpl.firstGoodX : D
     DSUB
-    DSTORE 25
+    DSTORE 20
     DLOAD 13
     ALOAD 0
     GETFIELD net/minecraft/server/network/ServerGamePacketListenerImpl.firstGoodY : D
     DSUB
-    DSTORE 27
+    DSTORE 22
     DLOAD 15
     ALOAD 0
     GETFIELD net/minecraft/server/network/ServerGamePacketListenerImpl.firstGoodZ : D
     DSUB
-    DSTORE 29
+    DSTORE 24
     ALOAD 0
     GETFIELD net/minecraft/server/network/ServerGamePacketListenerImpl.player : Lnet/minecraft/server/level/ServerPlayer;
     INVOKEVIRTUAL net/minecraft/server/level/ServerPlayer.getDeltaMovement ()Lnet/minecraft/world/phys/Vec3;
     INVOKEVIRTUAL net/minecraft/world/phys/Vec3.lengthSqr ()D
-    DSTORE 31
-    DLOAD 25
-    DLOAD 25
+    DSTORE 26
+    DLOAD 20
+    DLOAD 20
     DMUL
-    DLOAD 27
-    DLOAD 27
-    DMUL
-    DADD
-    DLOAD 29
-    DLOAD 29
+    DLOAD 22
+    DLOAD 22
     DMUL
     DADD
-    DSTORE 33
+    DLOAD 24
+    DLOAD 24
+    DMUL
+    DADD
+    DSTORE 28
     ALOAD 0
     GETFIELD net/minecraft/server/network/ServerGamePacketListenerImpl.player : Lnet/minecraft/server/level/ServerPlayer;
     INVOKEVIRTUAL net/minecraft/server/level/ServerPlayer.isSleeping ()Z
     IFEQ L1
-    DLOAD 33
+    DLOAD 28
     DCONST_1
     DCMPL
     IFLE L2
@@ -112,12 +104,12 @@
     ALOAD 0
     GETFIELD net/minecraft/server/network/ServerGamePacketListenerImpl.player : Lnet/minecraft/server/level/ServerPlayer;
     INVOKEVIRTUAL net/minecraft/server/level/ServerPlayer.isFallFlying ()Z
-    ISTORE 35
+    ISTORE 30
     ALOAD 0
     GETFIELD net/minecraft/server/network/ServerGamePacketListenerImpl.player : Lnet/minecraft/server/level/ServerPlayer;
     INVOKEVIRTUAL net/minecraft/server/level/ServerPlayer.level ()Lnet/minecraft/server/level/ServerLevel;
-    ASTORE 36
-    ALOAD 36
+    ASTORE 31
+    ALOAD 31
     INVOKEVIRTUAL net/minecraft/server/level/ServerLevel.tickRateManager ()Lnet/minecraft/world/TickRateManager;
     INVOKEVIRTUAL net/minecraft/world/TickRateManager.runsNormally ()Z
     IFEQ L3
@@ -132,8 +124,8 @@
     ALOAD 0
     GETFIELD net/minecraft/server/network/ServerGamePacketListenerImpl.knownMovePacketCount : I
     ISUB
-    ISTORE 37
-    ILOAD 37
+    ISTORE 32
+    ILOAD 32
     ICONST_5
     IF_ICMPLE L4
     GETSTATIC net/minecraft/server/network/ServerGamePacketListenerImpl.LOGGER : Lorg/slf4j/Logger;
@@ -141,29 +133,29 @@
     ALOAD 0
     GETFIELD net/minecraft/server/network/ServerGamePacketListenerImpl.player : Lnet/minecraft/server/level/ServerPlayer;
     INVOKEVIRTUAL net/minecraft/server/level/ServerPlayer.getPlainTextName ()Ljava/lang/String;
-    ILOAD 37
+    ILOAD 32
     INVOKESTATIC java/lang/Integer.valueOf (I)Ljava/lang/Integer;
     INVOKEINTERFACE org/slf4j/Logger.debug (Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V (itf)
     ICONST_1
-    ISTORE 37
+    ISTORE 32
    L4
     ALOAD 0
-    ILOAD 35
+    ILOAD 30
     INVOKEVIRTUAL net/minecraft/server/network/ServerGamePacketListenerImpl.shouldCheckPlayerMovement (Z)Z
     IFEQ L3
-    ILOAD 35
+    ILOAD 30
     IFEQ L5
     LDC 300.0F
     GOTO L6
    L5
     LDC 100.0F
    L6
-    FSTORE 38
-    DLOAD 33
-    DLOAD 31
+    FSTORE 33
+    DLOAD 28
+    DLOAD 26
     DSUB
-    FLOAD 38
-    ILOAD 37
+    FLOAD 33
+    ILOAD 32
     I2F
     FMUL
     F2D
@@ -181,17 +173,17 @@
     AASTORE
     DUP
     ICONST_1
-    DLOAD 25
+    DLOAD 20
     INVOKESTATIC java/lang/Double.valueOf (D)Ljava/lang/Double;
     AASTORE
     DUP
     ICONST_2
-    DLOAD 27
+    DLOAD 22
     INVOKESTATIC java/lang/Double.valueOf (D)Ljava/lang/Double;
     AASTORE
     DUP
     ICONST_3
-    DLOAD 29
+    DLOAD 24
     INVOKESTATIC java/lang/Double.valueOf (D)Ljava/lang/Double;
     AASTORE
     INVOKEINTERFACE org/slf4j/Logger.warn (Ljava/lang/String;[Ljava/lang/Object;)V (itf)
@@ -217,23 +209,23 @@
     ALOAD 0
     GETFIELD net/minecraft/server/network/ServerGamePacketListenerImpl.player : Lnet/minecraft/server/level/ServerPlayer;
     INVOKEVIRTUAL net/minecraft/server/level/ServerPlayer.getBoundingBox ()Lnet/minecraft/world/phys/AABB;
-    ASTORE 37
+    ASTORE 32
     DLOAD 11
     ALOAD 0
     GETFIELD net/minecraft/server/network/ServerGamePacketListenerImpl.lastGoodX : D
     DSUB
-    DSTORE 25
+    DSTORE 20
     DLOAD 13
     ALOAD 0
     GETFIELD net/minecraft/server/network/ServerGamePacketListenerImpl.lastGoodY : D
     DSUB
-    DSTORE 27
+    DSTORE 22
     DLOAD 15
     ALOAD 0
     GETFIELD net/minecraft/server/network/ServerGamePacketListenerImpl.lastGoodZ : D
     DSUB
-    DSTORE 29
-    DLOAD 27
+    DSTORE 24
+    DLOAD 22
     DCONST_0
     DCMPL
     IFLE L7
@@ -242,14 +234,14 @@
    L7
     ICONST_0
    L8
-    ISTORE 38
+    ISTORE 33
     ALOAD 0
     GETFIELD net/minecraft/server/network/ServerGamePacketListenerImpl.player : Lnet/minecraft/server/level/ServerPlayer;
     INVOKEVIRTUAL net/minecraft/server/level/ServerPlayer.onGround ()Z
     IFEQ L9
     ILOAD 9
     IFNE L9
-    ILOAD 38
+    ILOAD 33
     IFEQ L9
     ALOAD 0
     GETFIELD net/minecraft/server/network/ServerGamePacketListenerImpl.player : Lnet/minecraft/server/level/ServerPlayer;
@@ -258,75 +250,75 @@
     ALOAD 0
     GETFIELD net/minecraft/server/network/ServerGamePacketListenerImpl.player : Lnet/minecraft/server/level/ServerPlayer;
     GETFIELD net/minecraft/server/level/ServerPlayer.verticalCollisionBelow : Z
-    ISTORE 39
-    ILOAD 9
-    IFEQ L10
-    ILOAD 39
-    IFNE L10
-    ALOAD 0
-    INVOKEVIRTUAL net/minecraft/server/network/ServerGamePacketListenerImpl.forceSendPlayerSupportBlocks ()V
-   L10
+    ISTORE 34
     ALOAD 0
     GETFIELD net/minecraft/server/network/ServerGamePacketListenerImpl.player : Lnet/minecraft/server/level/ServerPlayer;
     GETSTATIC net/minecraft/world/entity/MoverType.PLAYER : Lnet/minecraft/world/entity/MoverType;
     NEW net/minecraft/world/phys/Vec3
     DUP
-    DLOAD 25
-    DLOAD 27
-    DLOAD 29
+    DLOAD 20
+    DLOAD 22
+    DLOAD 24
     INVOKESPECIAL net/minecraft/world/phys/Vec3.<init> (DDD)V
     INVOKEVIRTUAL net/minecraft/server/level/ServerPlayer.move (Lnet/minecraft/world/entity/MoverType;Lnet/minecraft/world/phys/Vec3;)V
-    DLOAD 27
-    DSTORE 40
+    ILOAD 9
+    IFEQ L10
+    ILOAD 34
+    IFNE L10
+    ALOAD 0
+    INVOKEVIRTUAL net/minecraft/server/network/ServerGamePacketListenerImpl.forceSendPlayerSupportBlocks ()V
+   L10
+    DLOAD 22
+    DSTORE 35
     DLOAD 11
     ALOAD 0
     GETFIELD net/minecraft/server/network/ServerGamePacketListenerImpl.player : Lnet/minecraft/server/level/ServerPlayer;
     INVOKEVIRTUAL net/minecraft/server/level/ServerPlayer.getX ()D
     DSUB
-    DSTORE 25
+    DSTORE 20
     DLOAD 13
     ALOAD 0
     GETFIELD net/minecraft/server/network/ServerGamePacketListenerImpl.player : Lnet/minecraft/server/level/ServerPlayer;
     INVOKEVIRTUAL net/minecraft/server/level/ServerPlayer.getY ()D
     DSUB
-    DSTORE 27
-    DLOAD 27
+    DSTORE 22
+    DLOAD 22
     LDC -0.5D
     DCMPL
     IFGT L11
-    DLOAD 27
+    DLOAD 22
     LDC 0.5D
     DCMPG
     IFGE L12
    L11
     DCONST_0
-    DSTORE 27
+    DSTORE 22
    L12
     DLOAD 15
     ALOAD 0
     GETFIELD net/minecraft/server/network/ServerGamePacketListenerImpl.player : Lnet/minecraft/server/level/ServerPlayer;
     INVOKEVIRTUAL net/minecraft/server/level/ServerPlayer.getZ ()D
     DSUB
-    DSTORE 29
-    DLOAD 25
-    DLOAD 25
+    DSTORE 24
+    DLOAD 20
+    DLOAD 20
     DMUL
-    DLOAD 27
-    DLOAD 27
-    DMUL
-    DADD
-    DLOAD 29
-    DLOAD 29
+    DLOAD 22
+    DLOAD 22
     DMUL
     DADD
-    DSTORE 33
+    DLOAD 24
+    DLOAD 24
+    DMUL
+    DADD
+    DSTORE 28
     ICONST_0
-    ISTORE 42
+    ISTORE 37
     ALOAD 0
     GETFIELD net/minecraft/server/network/ServerGamePacketListenerImpl.player : Lnet/minecraft/server/level/ServerPlayer;
     INVOKEVIRTUAL net/minecraft/server/level/ServerPlayer.isChangingDimension ()Z
     IFNE L13
-    DLOAD 33
+    DLOAD 28
     LDC 0.0625D
     DCMPL
     IFLE L13
@@ -347,7 +339,7 @@
     INVOKEVIRTUAL net/minecraft/server/level/ServerPlayer.isInPostImpulseGraceTime ()Z
     IFNE L13
     ICONST_1
-    ISTORE 42
+    ISTORE 37
     GETSTATIC net/minecraft/server/network/ServerGamePacketListenerImpl.LOGGER : Lorg/slf4j/Logger;
     LDC "{} moved wrongly!"
     ALOAD 0
@@ -363,20 +355,20 @@
     GETFIELD net/minecraft/server/network/ServerGamePacketListenerImpl.player : Lnet/minecraft/server/level/ServerPlayer;
     INVOKEVIRTUAL net/minecraft/server/level/ServerPlayer.isSleeping ()Z
     IFNE L14
-    ILOAD 42
+    ILOAD 37
     IFEQ L15
-    ALOAD 36
+    ALOAD 31
     ALOAD 0
     GETFIELD net/minecraft/server/network/ServerGamePacketListenerImpl.player : Lnet/minecraft/server/level/ServerPlayer;
-    ALOAD 37
+    ALOAD 32
     INVOKEVIRTUAL net/minecraft/server/level/ServerLevel.noCollision (Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/phys/AABB;)Z
     IFNE L16
    L15
     ALOAD 0
-    ALOAD 36
+    ALOAD 31
     ALOAD 0
     GETFIELD net/minecraft/server/network/ServerGamePacketListenerImpl.player : Lnet/minecraft/server/level/ServerPlayer;
-    ALOAD 37
+    ALOAD 32
     DLOAD 11
     DLOAD 13
     DLOAD 15
@@ -384,9 +376,12 @@
     IFEQ L14
    L16
     ALOAD 0
-    DLOAD 19
-    DLOAD 21
-    DLOAD 23
+    ALOAD 19
+    GETFIELD net/minecraft/world/phys/Vec3.x : D
+    ALOAD 19
+    GETFIELD net/minecraft/world/phys/Vec3.y : D
+    ALOAD 19
+    GETFIELD net/minecraft/world/phys/Vec3.z : D
     FLOAD 17
     FLOAD 18
     INVOKEVIRTUAL net/minecraft/server/network/ServerGamePacketListenerImpl.teleport (DDDFF)V
@@ -394,21 +389,11 @@
     GETFIELD net/minecraft/server/network/ServerGamePacketListenerImpl.player : Lnet/minecraft/server/level/ServerPlayer;
     ALOAD 0
     GETFIELD net/minecraft/server/network/ServerGamePacketListenerImpl.player : Lnet/minecraft/server/level/ServerPlayer;
-    INVOKEVIRTUAL net/minecraft/server/level/ServerPlayer.getX ()D
-    DLOAD 19
-    DSUB
-    ALOAD 0
-    GETFIELD net/minecraft/server/network/ServerGamePacketListenerImpl.player : Lnet/minecraft/server/level/ServerPlayer;
-    INVOKEVIRTUAL net/minecraft/server/level/ServerPlayer.getY ()D
-    DLOAD 21
-    DSUB
-    ALOAD 0
-    GETFIELD net/minecraft/server/network/ServerGamePacketListenerImpl.player : Lnet/minecraft/server/level/ServerPlayer;
-    INVOKEVIRTUAL net/minecraft/server/level/ServerPlayer.getZ ()D
-    DLOAD 23
-    DSUB
+    INVOKEVIRTUAL net/minecraft/server/level/ServerPlayer.position ()Lnet/minecraft/world/phys/Vec3;
+    ALOAD 19
+    INVOKEVIRTUAL net/minecraft/world/phys/Vec3.subtract (Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/world/phys/Vec3;
     ILOAD 9
-    INVOKEVIRTUAL net/minecraft/server/level/ServerPlayer.doCheckFallDamage (DDDZ)V
+    INVOKEVIRTUAL net/minecraft/server/level/ServerPlayer.updateFallDistanceAndCheckFallDamageForClientControlledEntity (Lnet/minecraft/world/phys/Vec3;Z)V
     ALOAD 0
     GETFIELD net/minecraft/server/network/ServerGamePacketListenerImpl.player : Lnet/minecraft/server/level/ServerPlayer;
     INVOKEVIRTUAL net/minecraft/server/level/ServerPlayer.removeLatestMovementRecording ()V
@@ -425,13 +410,13 @@
     ALOAD 0
     GETFIELD net/minecraft/server/network/ServerGamePacketListenerImpl.player : Lnet/minecraft/server/level/ServerPlayer;
     INVOKEVIRTUAL net/minecraft/server/level/ServerPlayer.isAutoSpinAttack ()Z
-    ISTORE 43
+    ISTORE 38
     ALOAD 0
-    DLOAD 40
+    DLOAD 35
     LDC -0.03125D
     DCMPL
     IFLT L17
-    ILOAD 39
+    ILOAD 34
     IFNE L17
     ALOAD 0
     GETFIELD net/minecraft/server/network/ServerGamePacketListenerImpl.player : Lnet/minecraft/server/level/ServerPlayer;
@@ -451,9 +436,9 @@
     GETSTATIC net/minecraft/world/effect/MobEffects.LEVITATION : Lnet/minecraft/core/Holder;
     INVOKEVIRTUAL net/minecraft/server/level/ServerPlayer.hasEffect (Lnet/minecraft/core/Holder;)Z
     IFNE L17
-    ILOAD 35
+    ILOAD 30
     IFNE L17
-    ILOAD 43
+    ILOAD 38
     IFNE L17
     ALOAD 0
     ALOAD 0
@@ -473,45 +458,27 @@
     ALOAD 0
     GETFIELD net/minecraft/server/network/ServerGamePacketListenerImpl.player : Lnet/minecraft/server/level/ServerPlayer;
     INVOKEVIRTUAL net/minecraft/server/level/ServerChunkCache.move (Lnet/minecraft/server/level/ServerPlayer;)V
-    NEW net/minecraft/world/phys/Vec3
-    DUP
     ALOAD 0
     GETFIELD net/minecraft/server/network/ServerGamePacketListenerImpl.player : Lnet/minecraft/server/level/ServerPlayer;
-    INVOKEVIRTUAL net/minecraft/server/level/ServerPlayer.getX ()D
-    DLOAD 19
-    DSUB
-    ALOAD 0
-    GETFIELD net/minecraft/server/network/ServerGamePacketListenerImpl.player : Lnet/minecraft/server/level/ServerPlayer;
-    INVOKEVIRTUAL net/minecraft/server/level/ServerPlayer.getY ()D
-    DLOAD 21
-    DSUB
-    ALOAD 0
-    GETFIELD net/minecraft/server/network/ServerGamePacketListenerImpl.player : Lnet/minecraft/server/level/ServerPlayer;
-    INVOKEVIRTUAL net/minecraft/server/level/ServerPlayer.getZ ()D
-    DLOAD 23
-    DSUB
-    INVOKESPECIAL net/minecraft/world/phys/Vec3.<init> (DDD)V
-    ASTORE 44
+    INVOKEVIRTUAL net/minecraft/server/level/ServerPlayer.position ()Lnet/minecraft/world/phys/Vec3;
+    ALOAD 19
+    INVOKEVIRTUAL net/minecraft/world/phys/Vec3.subtract (Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/world/phys/Vec3;
+    ASTORE 39
     ALOAD 0
     GETFIELD net/minecraft/server/network/ServerGamePacketListenerImpl.player : Lnet/minecraft/server/level/ServerPlayer;
     ILOAD 9
     ILOAD 10
-    ALOAD 44
+    ALOAD 39
     INVOKEVIRTUAL net/minecraft/server/level/ServerPlayer.setOnGroundWithMovement (ZZLnet/minecraft/world/phys/Vec3;)V
     ALOAD 0
     GETFIELD net/minecraft/server/network/ServerGamePacketListenerImpl.player : Lnet/minecraft/server/level/ServerPlayer;
-    ALOAD 44
-    GETFIELD net/minecraft/world/phys/Vec3.x : D
-    ALOAD 44
-    GETFIELD net/minecraft/world/phys/Vec3.y : D
-    ALOAD 44
-    GETFIELD net/minecraft/world/phys/Vec3.z : D
+    ALOAD 39
     ILOAD 9
-    INVOKEVIRTUAL net/minecraft/server/level/ServerPlayer.doCheckFallDamage (DDDZ)V
+    INVOKEVIRTUAL net/minecraft/server/level/ServerPlayer.updateFallDistanceAndCheckFallDamageForClientControlledEntity (Lnet/minecraft/world/phys/Vec3;Z)V
     ALOAD 0
-    ALOAD 44
+    ALOAD 39
     INVOKEVIRTUAL net/minecraft/server/network/ServerGamePacketListenerImpl.handlePlayerKnownMovement (Lnet/minecraft/world/phys/Vec3;)V
-    ILOAD 38
+    ILOAD 33
     IFEQ L19
     ALOAD 0
     GETFIELD net/minecraft/server/network/ServerGamePacketListenerImpl.player : Lnet/minecraft/server/level/ServerPlayer;
@@ -531,9 +498,9 @@
     GETFIELD net/minecraft/server/network/ServerGamePacketListenerImpl.player : Lnet/minecraft/server/level/ServerPlayer;
     INVOKEVIRTUAL net/minecraft/server/level/ServerPlayer.isSpectator ()Z
     IFNE L20
-    ILOAD 35
+    ILOAD 30
     IFNE L20
-    ILOAD 43
+    ILOAD 38
     IFEQ L21
    L20
     ALOAD 0
@@ -542,21 +509,12 @@
    L21
     ALOAD 0
     GETFIELD net/minecraft/server/network/ServerGamePacketListenerImpl.player : Lnet/minecraft/server/level/ServerPlayer;
-    ALOAD 0
-    GETFIELD net/minecraft/server/network/ServerGamePacketListenerImpl.player : Lnet/minecraft/server/level/ServerPlayer;
-    INVOKEVIRTUAL net/minecraft/server/level/ServerPlayer.getX ()D
-    DLOAD 19
-    DSUB
-    ALOAD 0
-    GETFIELD net/minecraft/server/network/ServerGamePacketListenerImpl.player : Lnet/minecraft/server/level/ServerPlayer;
-    INVOKEVIRTUAL net/minecraft/server/level/ServerPlayer.getY ()D
-    DLOAD 21
-    DSUB
-    ALOAD 0
-    GETFIELD net/minecraft/server/network/ServerGamePacketListenerImpl.player : Lnet/minecraft/server/level/ServerPlayer;
-    INVOKEVIRTUAL net/minecraft/server/level/ServerPlayer.getZ ()D
-    DLOAD 23
-    DSUB
+    ALOAD 39
+    GETFIELD net/minecraft/world/phys/Vec3.x : D
+    ALOAD 39
+    GETFIELD net/minecraft/world/phys/Vec3.y : D
+    ALOAD 39
+    GETFIELD net/minecraft/world/phys/Vec3.z : D
     INVOKEVIRTUAL net/minecraft/server/level/ServerPlayer.checkMovementStatistics (DDD)V
     ALOAD 0
     ALOAD 0
@@ -575,4 +533,4 @@
     PUTFIELD net/minecraft/server/network/ServerGamePacketListenerImpl.lastGoodZ : D
     RETURN
     MAXSTACK = 10
-    MAXLOCALS = 45
+    MAXLOCALS = 40

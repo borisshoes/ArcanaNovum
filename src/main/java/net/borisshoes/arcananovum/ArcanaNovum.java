@@ -1,6 +1,7 @@
 package net.borisshoes.arcananovum;
 
 import com.mojang.datafixers.util.Pair;
+import eu.pb4.polymer.core.api.item.PolymerItemUtils;
 import eu.pb4.sgui.api.elements.BookElementBuilder;
 import it.unimi.dsi.fastutil.longs.Long2IntOpenHashMap;
 import net.borisshoes.arcananovum.blocks.ItineranteurBlockEntity;
@@ -11,6 +12,7 @@ import net.borisshoes.arcananovum.core.ArcanaBlockEntity;
 import net.borisshoes.arcananovum.datastorage.AnchorData;
 import net.borisshoes.arcananovum.datastorage.ArcanaPlayerData;
 import net.borisshoes.arcananovum.gui.VirtualInventoryGui;
+import net.borisshoes.arcananovum.utils.ArcanaItemUtils;
 import net.borisshoes.borislib.BorisLib;
 import net.borisshoes.borislib.config.ConfigManager;
 import net.borisshoes.borislib.datastorage.DataAccess;
@@ -78,6 +80,7 @@ public class ArcanaNovum implements ModInitializer, ClientModInitializer {
       ServerPlayerEvents.COPY_FROM.register(PlayerDeathCallback::onPlayerCopy);
       ServerLifecycleEvents.SERVER_STARTING.register(ServerStartingCallback::serverStarting);
       ServerLifecycleEvents.SERVER_STARTED.register(ServerStartedCallback::serverStarted);
+      PolymerItemUtils.ITEM_MODIFICATION_EVENT.register(ArcanaItemUtils::keepLoreLineBreaks);
       
       LOGGER.info("Arcana Surges Through The World!");
    }

@@ -34,7 +34,7 @@ public class OverhealLoginCallback extends LoginCallback {
          float removed = Math.max(0, player.getAbsorptionAmount() - hearts);
          
          if(player.getAbsorptionAmount() != 0){
-            SoundUtils.playSongToPlayer(player, SoundEvents.AMETHYST_CLUSTER_FALL, .3f, .3f);
+            SoundUtils.playSongToPlayer(player, SoundEvents.AMETHYST_CLUSTER.fallSound().orElseThrow(), .3f, .3f);
          }
          MinecraftUtils.removeMaxAbsorption(player, SiphoningArrows.EFFECT_ID, hearts);
          player.setAbsorptionAmount(removed);

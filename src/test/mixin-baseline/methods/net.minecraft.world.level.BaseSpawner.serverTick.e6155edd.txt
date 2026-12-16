@@ -81,7 +81,7 @@
     INVOKEVIRTUAL net/minecraft/server/level/ServerLevel.registryAccess ()Lnet/minecraft/core/RegistryAccess;
     ALOAD 5
     INVOKEVIRTUAL net/minecraft/world/level/SpawnData.getEntityToSpawn ()Lnet/minecraft/nbt/CompoundTag;
-    INVOKESTATIC net/minecraft/world/level/storage/TagValueInput.create (Lnet/minecraft/util/ProblemReporter;Lnet/minecraft/core/HolderLookup$Provider;Lnet/minecraft/nbt/CompoundTag;)Lnet/minecraft/world/level/storage/ValueInput;
+    INVOKESTATIC net/minecraft/world/level/storage/TagValueInput.create (Lnet/minecraft/util/ProblemReporter;Lnet/minecraft/core/HolderGetter$Provider;Lnet/minecraft/nbt/CompoundTag;)Lnet/minecraft/world/level/storage/ValueInput;
     ASTORE 8
     ALOAD 8
     INVOKESTATIC net/minecraft/world/entity/EntityType.by (Lnet/minecraft/world/level/storage/ValueInput;)Ljava/util/Optional;

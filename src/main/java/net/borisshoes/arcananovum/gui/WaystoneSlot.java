@@ -16,7 +16,7 @@ public class WaystoneSlot extends Slot {
    private ResourceKey<Level> matchWorld = null;
    
    public WaystoneSlot(Container inventory, int index, int x, int y){
-      super(inventory, index, x, y);
+      super(inventory, index, x, y, Slot.Section.INPUT);
    }
    
    public WaystoneSlot withAttunement(boolean attunement){

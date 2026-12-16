@@ -52,9 +52,6 @@
    L1
     ALOAD 0
     GETFIELD net/minecraft/world/entity/monster/Vex$VexMoveControl.this$0 : Lnet/minecraft/world/entity/monster/Vex;
-    ALOAD 0
-    GETFIELD net/minecraft/world/entity/monster/Vex$VexMoveControl.this$0 : Lnet/minecraft/world/entity/monster/Vex;
-    INVOKEVIRTUAL net/minecraft/world/entity/monster/Vex.getDeltaMovement ()Lnet/minecraft/world/phys/Vec3;
     ALOAD 1
     ALOAD 0
     GETFIELD net/minecraft/world/entity/monster/Vex$VexMoveControl.speedModifier : D
@@ -63,8 +60,7 @@
     DLOAD 2
     DDIV
     INVOKEVIRTUAL net/minecraft/world/phys/Vec3.scale (D)Lnet/minecraft/world/phys/Vec3;
-    INVOKEVIRTUAL net/minecraft/world/phys/Vec3.add (Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/world/phys/Vec3;
-    INVOKEVIRTUAL net/minecraft/world/entity/monster/Vex.setDeltaMovement (Lnet/minecraft/world/phys/Vec3;)V
+    INVOKEVIRTUAL net/minecraft/world/entity/monster/Vex.addDeltaMovement (Lnet/minecraft/world/phys/Vec3;)V
     ALOAD 0
     GETFIELD net/minecraft/world/entity/monster/Vex$VexMoveControl.this$0 : Lnet/minecraft/world/entity/monster/Vex;
     INVOKEVIRTUAL net/minecraft/world/entity/monster/Vex.getTarget ()Lnet/minecraft/world/entity/LivingEntity;

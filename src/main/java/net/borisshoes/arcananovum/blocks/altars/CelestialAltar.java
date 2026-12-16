@@ -44,6 +44,7 @@ import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -76,7 +77,7 @@ public class CelestialAltar extends ArcanaBlock implements MultiblockCore {
       categories = new ArcaneTomeGui.TomeFilter[]{ArcanaRarity.getTomeFilter(rarity), ArcaneTomeGui.TomeFilter.BLOCKS, ArcaneTomeGui.TomeFilter.ALTARS};
       itemVersion = 0;
       vanillaItem = Items.PEARLESCENT_FROGLIGHT;
-      block = new CelestialAltarBlock(BlockBehaviour.Properties.of().noOcclusion().mapColor(MapColor.COLOR_PINK).lightLevel(CelestialAltarBlock::getLightLevel).strength(.3f, 1200.0f).lightLevel(state -> 15).sound(SoundType.FROGLIGHT));
+      block = new CelestialAltarBlock(BlockBehaviour.Properties.of().noOcclusion().mapColor(MapColor.COLOR_PINK).lightLevel(CelestialAltarBlock::getLightLevel).strength(.3f, 1200.0f).lightLevel(state -> 15).sound(BlockSoundSets.FROGLIGHT));
       item = new CelestialAltarItem(this.block);
       displayName = Component.translatableWithFallback("item." + MOD_ID + "." + ID, name).withStyle(ChatFormatting.BOLD, ChatFormatting.BLUE);
       researchTasks = new ResourceKey[]{ResearchTasks.OBTAIN_STARDUST, ResearchTasks.OBTAIN_NETHER_STAR, ResearchTasks.ADVANCEMENT_OBTAIN_CRYING_OBSIDIAN};

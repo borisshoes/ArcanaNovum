@@ -18,9 +18,10 @@
     GETFIELD net/minecraft/world/entity/player/Player.totalExperience : I
     ILOAD 1
     IADD
+    I2L
     ICONST_0
     LDC 2147483647
-    INVOKESTATIC net/minecraft/util/Mth.clamp (III)I
+    INVOKESTATIC java/lang/Math.clamp (JII)I
     PUTFIELD net/minecraft/world/entity/player/Player.totalExperience : I
    L0
     ALOAD 0
@@ -90,5 +91,5 @@
     GOTO L1
    L4
     RETURN
-    MAXSTACK = 4
+    MAXSTACK = 5
     MAXLOCALS = 3

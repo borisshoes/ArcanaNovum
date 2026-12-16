@@ -59,7 +59,7 @@ public class StormcallerAltarGui extends SimpleGui {
          setSlot(i, menuItem.setName(Component.literal("Altar of the Stormcaller").withStyle(ChatFormatting.DARK_GRAY)));
       }
       
-      GuiElementBuilder cooldownItem = new GuiElementBuilder(Items.CLOCK).hideDefaultTooltip();
+      GuiElementBuilder cooldownItem = new GuiElementBuilder(Items.CLOCK).hideDefaultTooltip().splitLines(false);
       if(blockEntity.getCooldown() <= 0){
          cooldownItem.setName((Component.literal("")
                .append(Component.literal("Altar Ready").withStyle(ChatFormatting.AQUA))));
@@ -73,7 +73,7 @@ public class StormcallerAltarGui extends SimpleGui {
       
       ItemStack lightItem = new ItemStack(Items.LIGHT);
       lightItem.set(DataComponents.BLOCK_STATE, BlockItemStateProperties.EMPTY.with(BlockStateProperties.LEVEL, duration));
-      GuiElementBuilder durationItem = GuiElementBuilder.from(lightItem).hideDefaultTooltip();
+      GuiElementBuilder durationItem = GuiElementBuilder.from(lightItem).hideDefaultTooltip().splitLines(false);
       durationItem.setName((Component.literal("")
             .append(Component.literal("Weather Duration").withStyle(ChatFormatting.YELLOW))));
       
@@ -109,7 +109,7 @@ public class StormcallerAltarGui extends SimpleGui {
          default -> "-";
       };
       Pair<Item, Integer> cost = StormcallerAltarBlockEntity.getCost();
-      GuiElementBuilder activateItem = new GuiElementBuilder(Items.LIGHTNING_ROD.weathering().unaffected());
+      GuiElementBuilder activateItem = new GuiElementBuilder(Items.LIGHTNING_ROD.weathering().unaffected()).setComponent(DataComponents.TOOLTIP_DISPLAY, GraphicalItem.NO_SPLIT_TOOLTIP);
       activateItem.setName((Component.literal("")
             .append(Component.literal("Activate Altar").withStyle(ChatFormatting.BLUE))));
       activateItem.addLoreLine(TextUtils.removeItalics((Component.literal("")

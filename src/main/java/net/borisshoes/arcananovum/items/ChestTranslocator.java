@@ -195,7 +195,7 @@ public class ChestTranslocator extends EnergyItem implements ArcanaItemContainer
    
    public class ChestTranslocatorItem extends ArcanaPolymerItem {
       public ChestTranslocatorItem(){
-         super(getThis());
+         super(getThis(), dispensed(getArcanaItemComponents(), ArcanaRegistry.CHEST_TRANSLOCATOR_DISPENSE_BEHAVIOR));
       }
       
       @Override
@@ -243,7 +243,7 @@ public class ChestTranslocator extends EnergyItem implements ArcanaItemContainer
                   putProperty(stack, STATE_TAG, NbtUtils.writeBlockState(state));
                   if(be instanceof Clearable clearable) clearable.clearContent();
                   world.setBlock(blockPos, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
-                  SoundUtils.playSound(world, blockPos, SoundEvents.WOOD_BREAK, SoundSource.BLOCKS, 1, 1);
+                  SoundUtils.playSound(world, blockPos, SoundEvents.WOOD.breakSound().orElseThrow(), SoundSource.BLOCKS, 1, 1);
                   setEnergy(stack, getMaxEnergy(stack));
                }else{
                   player.sendSystemMessage(Component.literal("Translocator Cooldown: " + cooldown + (cooldown != 1 ? " seconds" : " second")).withStyle(ChatFormatting.GOLD), true);
@@ -286,7 +286,7 @@ public class ChestTranslocator extends EnergyItem implements ArcanaItemContainer
                putProperty(stack, CONTENTS_TAG, new CompoundTag());
                putProperty(stack, STATE_TAG, new CompoundTag());
                ArcanaNovum.data(player).addXP(ArcanaNovum.CONFIG.getInt(ArcanaConfig.XP_CHEST_TRANSLOCATOR_USE)); // Add xp
-               SoundUtils.playSound(world, placePos, SoundEvents.WOOD_PLACE, SoundSource.BLOCKS, 1, 1);
+               SoundUtils.playSound(world, placePos, SoundEvents.WOOD.placeSound().orElseThrow(), SoundSource.BLOCKS, 1, 1);
             }else{
                player.sendSystemMessage(Component.literal("The chest cannot be placed here.").withStyle(ChatFormatting.RED, ChatFormatting.ITALIC), true);
                SoundUtils.playSongToPlayer(player, SoundEvents.FIRE_EXTINGUISH, 1, 1);

@@ -99,7 +99,7 @@ public class ArcanaEffectUtils extends ParticleEffectUtils {
       int oldStarTick = Math.min(tick - 1, totalStarTicks);
       int oldShownPoints = (int) Math.min(points.size(), pointsPerTick * oldStarTick);
       if(starTick < totalStarTicks && oldShownPoints != shownPoints){
-         SoundUtils.playSound(world, gateway.getBlockPos(), SoundEvents.AMETHYST_BLOCK_HIT, SoundSource.BLOCKS, 1.5f, 2f);
+         SoundUtils.playSound(world, gateway.getBlockPos(), SoundEvents.AMETHYST_BLOCK.hitSound().orElseThrow(), SoundSource.BLOCKS, 1.5f, 2f);
          SoundUtils.playSound(world, gateway.getBlockPos(), SoundEvents.END_PORTAL_FRAME_FILL, SoundSource.BLOCKS, 1f, 1f);
       }
       if(starTick == totalStarTicks - 1){
@@ -790,9 +790,9 @@ public class ArcanaEffectUtils extends ParticleEffectUtils {
       double innerRadius = 4.0;
       
       //MathHelper.clamp((tick-20.0) / (40.0-20.0),0,1)
-      circle(world, null, effectCenter, pink, innerRadius * Mth.clamp(tick / 60.0, 0, 1), 125, 1, 0, 0, theta);
-      circle(world, null, effectCenter, pink, outerRadius * Mth.clamp(tick / 60.0, 0, 1), 125, 1, 0, 0, theta);
-      circle(world, null, effectCenter, purple, itemCR * Mth.clamp(tick / 20.0, 0, 1), itemCI, 1, 0, 0, theta);
+      circle(world, null, effectCenter, pink, innerRadius * Math.clamp(tick / 60.0, 0, 1), 125, 1, 0, 0, theta);
+      circle(world, null, effectCenter, pink, outerRadius * Math.clamp(tick / 60.0, 0, 1), 125, 1, 0, 0, theta);
+      circle(world, null, effectCenter, purple, itemCR * Math.clamp(tick / 20.0, 0, 1), itemCI, 1, 0, 0, theta);
       
       if(tick > 260){
          circle(world, null, effectCenter, ParticleTypes.WITCH, (outerRadius + innerRadius) / 2, 50, 1, 0.1, 0, theta);
@@ -802,57 +802,57 @@ public class ArcanaEffectUtils extends ParticleEffectUtils {
          if(tick < 70) continue;
          
          Vec3 itemCenter = effectCenter.add(new Vec3(itemOutset, 0, 0).yRot(i));
-         circle(world, null, itemCenter, purple, itemCR * Mth.clamp((tick - 70.0) / 40.0, 0, 1), itemCI, 1, 0, 0, theta);
+         circle(world, null, itemCenter, purple, itemCR * Math.clamp((tick - 70.0) / 40.0, 0, 1), itemCI, 1, 0, 0, theta);
          
          if(tick < 90) continue;
          Vec3 centerLine1P1 = effectCenter.add(new Vec3((itemCR + 0.1) * .71, 0, itemCR * .71).yRot(i));
          Vec3 centerLine1P2 = effectCenter.add(new Vec3(nodeOutset - nodeCR * .71, 0, nodeOutset - nodeCR * .71).yRot(i));
-         line(world, null, centerLine1P1, centerLine1P2, blue, 15 + intBonus, 1, 0, 0, Mth.clamp((tick - 90.0) / 50.0, 0, 1));
+         line(world, null, centerLine1P1, centerLine1P2, blue, 15 + intBonus, 1, 0, 0, Math.clamp((tick - 90.0) / 50.0, 0, 1));
          
          Vec3 centerLine2P1 = effectCenter.add(new Vec3(itemCR + 0.1, 0, 0).yRot(i));
          Vec3 centerLine2P2 = effectCenter.add(new Vec3(itemOutset - itemCR, 0, 0).yRot(i));
-         line(world, null, centerLine2P1, centerLine2P2, blue, 10 + intBonus, 1, 0, 0, Mth.clamp((tick - 90.0) / 30.0, 0, 1));
+         line(world, null, centerLine2P1, centerLine2P2, blue, 10 + intBonus, 1, 0, 0, Math.clamp((tick - 90.0) / 30.0, 0, 1));
          
          if(tick < 110) continue;
          
          Vec3 crossLine1aP1 = effectCenter.add(new Vec3(itemOutset - (itemCR * .71 + 0.1), 0, itemCR * .71 + 0.1).yRot(i));
          Vec3 crossLine1bP1 = effectCenter.add(new Vec3(itemCR * .71, 0, itemOutset - itemCR * .71).yRot(i));
          Vec3 crossLine1P2 = effectCenter.add(new Vec3(itemOutset * .5, 0, itemOutset * .5).yRot(i));
-         line(world, null, crossLine1aP1, crossLine1P2, blue, 7 + intBonus, 1, 0, 0, Mth.clamp((tick - 110.0) / 50.0, 0, 1));
-         line(world, null, crossLine1bP1, crossLine1P2, blue, 7 + intBonus, 1, 0, 0, Mth.clamp((tick - 110.0) / 50.0, 0, 1));
+         line(world, null, crossLine1aP1, crossLine1P2, blue, 7 + intBonus, 1, 0, 0, Math.clamp((tick - 110.0) / 50.0, 0, 1));
+         line(world, null, crossLine1bP1, crossLine1P2, blue, 7 + intBonus, 1, 0, 0, Math.clamp((tick - 110.0) / 50.0, 0, 1));
          
          Vec3 crossLine2P1 = effectCenter.add(new Vec3(itemOutset, 0, itemCR + 0.1).yRot(i));
          Vec3 crossLine2P2 = effectCenter.add(new Vec3(nodeOutset + nodeCR * .71, 0, nodeOutset - nodeCR * .71).yRot(i));
-         line(world, null, crossLine2P1, crossLine2P2, blue, 7 + intBonus, 1, 0, 0, Mth.clamp((tick - 110.0) / 40.0, 0, 1));
+         line(world, null, crossLine2P1, crossLine2P2, blue, 7 + intBonus, 1, 0, 0, Math.clamp((tick - 110.0) / 40.0, 0, 1));
          
          Vec3 crossLine3P1 = effectCenter.add(new Vec3(itemCR + 0.1, 0, itemOutset).yRot(i));
          Vec3 crossLine3P2 = effectCenter.add(new Vec3(nodeOutset - nodeCR * .71, 0, nodeOutset + nodeCR * .71).yRot(i));
-         line(world, null, crossLine3P1, crossLine3P2, blue, 7 + intBonus, 1, 0, 0, Mth.clamp((tick - 110.0) / 40.0, 0, 1));
+         line(world, null, crossLine3P1, crossLine3P2, blue, 7 + intBonus, 1, 0, 0, Math.clamp((tick - 110.0) / 40.0, 0, 1));
          
          if(tick < 150) continue;
          
          Vec3 nodeCenter = effectCenter.add(new Vec3(nodeOutset, 0, nodeOutset).yRot(i));
-         circle(world, null, nodeCenter, purple, nodeCR * Mth.clamp((tick - 150.0) / 20.0, 0, 1), nodeCI, 1, 0, 0, theta);
+         circle(world, null, nodeCenter, purple, nodeCR * Math.clamp((tick - 150.0) / 20.0, 0, 1), nodeCI, 1, 0, 0, theta);
          
          Vec3 outerLine1P1 = effectCenter.add(new Vec3(itemOutset + itemCR + 0.1, 0, 0).yRot(i));
          Vec3 outerLine1P2 = effectCenter.add(new Vec3(outerRadius - 0.02, 0, 0).yRot(i));
-         line(world, null, outerLine1P1, outerLine1P2, blue, 3 + intBonus, 1, 0, 0, Mth.clamp((tick - 150.0) / 40.0, 0, 1));
+         line(world, null, outerLine1P1, outerLine1P2, blue, 3 + intBonus, 1, 0, 0, Math.clamp((tick - 150.0) / 40.0, 0, 1));
          
          double outerIZ = 0.5 * (-itemOutset + Math.sqrt(2 * outerRadius * outerRadius - itemOutset * itemOutset));
          double outerIX = outerIZ + itemOutset;
          Vec3 outerLine2P1 = effectCenter.add(new Vec3(itemOutset + itemCR * .71 + 0.1, 0, itemCR * .71 + 0.1).yRot(i));
          Vec3 outerLine2P2 = effectCenter.add(new Vec3(outerIX - 0.02, 0, outerIZ - 0.02).yRot(i));
-         line(world, null, outerLine2P1, outerLine2P2, blue, 5 + intBonus, 1, 0, 0, Mth.clamp((tick - 150.0) / 40.0, 0, 1));
+         line(world, null, outerLine2P1, outerLine2P2, blue, 5 + intBonus, 1, 0, 0, Math.clamp((tick - 150.0) / 40.0, 0, 1));
          
          Vec3 outerLine3P1 = effectCenter.add(new Vec3(itemOutset + itemCR * .71 + 0.1, 0, -(itemCR * .71 + 0.1)).yRot(i));
          Vec3 outerLine3P2 = effectCenter.add(new Vec3(outerIX - 0.02, 0, -(outerIZ - 0.02)).yRot(i));
-         line(world, null, outerLine3P1, outerLine3P2, blue, 5 + intBonus, 1, 0, 0, Mth.clamp((tick - 150.0) / 40.0, 0, 1));
+         line(world, null, outerLine3P1, outerLine3P2, blue, 5 + intBonus, 1, 0, 0, Math.clamp((tick - 150.0) / 40.0, 0, 1));
          
          if(tick < 160) continue;
          
          Vec3 outerLine4P1 = effectCenter.add(new Vec3(nodeOutset + nodeCR * .71 + 0.1, 0, nodeOutset + nodeCR * .71 + 0.1).yRot(i));
          Vec3 outerLine4P2 = effectCenter.add(new Vec3(innerRadius * .71 - 0.02, 0, innerRadius * .71 - 0.02).yRot(i));
-         line(world, null, outerLine4P1, outerLine4P2, blue, 3 + intBonus, 1, 0, 0, Mth.clamp((tick - 150.0) / 30.0, 0, 1));
+         line(world, null, outerLine4P1, outerLine4P2, blue, 3 + intBonus, 1, 0, 0, Math.clamp((tick - 150.0) / 30.0, 0, 1));
          
          if(tick < 450) continue;
          Vec3 itemSpot = effectCenter.add(new Vec3(itemOutset, 0, 0).yRot(i));

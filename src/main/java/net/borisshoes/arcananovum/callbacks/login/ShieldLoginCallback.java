@@ -39,7 +39,7 @@ public class ShieldLoginCallback extends LoginCallback {
             ArcanaNovum.data(player).addXP((int) (ArcanaNovum.CONFIG.getInt(ArcanaConfig.XP_SHIELD_OF_FORTITUDE_ABSORB_DAMAGE) * diff)); // Give XP
          }
          if(player.getAbsorptionAmount() != 0){
-            SoundUtils.playSongToPlayer(player, SoundEvents.AMETHYST_CLUSTER_FALL, .3f, .3f);
+            SoundUtils.playSongToPlayer(player, SoundEvents.AMETHYST_CLUSTER.fallSound().orElseThrow(), .3f, .3f);
          }
          MinecraftUtils.removeMaxAbsorption(player, ShieldOfFortitude.EFFECT_ID, hearts);
          player.setAbsorptionAmount(removed);

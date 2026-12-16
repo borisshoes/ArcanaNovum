@@ -32,11 +32,8 @@
     INVOKEVIRTUAL net/minecraft/world/phys/Vec3.scale (D)Lnet/minecraft/world/phys/Vec3;
     ASTORE 3
     ALOAD 1
-    ALOAD 1
-    INVOKEVIRTUAL net/minecraft/world/entity/Entity.getDeltaMovement ()Lnet/minecraft/world/phys/Vec3;
     ALOAD 3
-    INVOKEVIRTUAL net/minecraft/world/phys/Vec3.add (Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/world/phys/Vec3;
-    INVOKEVIRTUAL net/minecraft/world/entity/Entity.setDeltaMovement (Lnet/minecraft/world/phys/Vec3;)V
+    INVOKEVIRTUAL net/minecraft/world/entity/Entity.addDeltaMovement (Lnet/minecraft/world/phys/Vec3;)V
     RETURN
     MAXSTACK = 10
     MAXLOCALS = 4

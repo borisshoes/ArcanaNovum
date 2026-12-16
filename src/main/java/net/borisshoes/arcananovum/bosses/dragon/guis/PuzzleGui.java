@@ -11,7 +11,6 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.Item;
@@ -46,7 +45,7 @@ public class PuzzleGui extends SimpleGui {
       
       GuiHelper.outlineGUI(this, ArcanaColors.ARCANA_COLOR, Component.literal("Tower Reclamation").withStyle(ChatFormatting.LIGHT_PURPLE));
       
-      GuiElementBuilder targetGuiItem = new GuiElementBuilder(targetItem).hideDefaultTooltip();
+      GuiElementBuilder targetGuiItem = new GuiElementBuilder(targetItem).hideDefaultTooltip().splitLines(false);
       targetGuiItem.setName((Component.literal("")
             .append(Component.translatable(targetItem.getDescriptionId()).withStyle(ChatFormatting.AQUA, ChatFormatting.BOLD))));
       targetGuiItem.addLoreLine(TextUtils.removeItalics((Component.literal("")
@@ -55,7 +54,7 @@ public class PuzzleGui extends SimpleGui {
       
       for(int i = 46; i < 53; i++){
          int lvl = i-45;
-         GuiElementBuilder progressGuiItem = GuiElementBuilder.from(GraphicalItem.withColor(GraphicalItem.PAGE_BG,lvl <= level ? ArcanaColors.EQUAYUS_COLOR : ArcanaColors.DARK_COLOR)).hideDefaultTooltip();
+         GuiElementBuilder progressGuiItem = GuiElementBuilder.from(GraphicalItem.withColor(GraphicalItem.PAGE_BG,lvl <= level ? ArcanaColors.EQUAYUS_COLOR : ArcanaColors.DARK_COLOR)).hideDefaultTooltip().splitLines(false);
          progressGuiItem.setName((Component.literal("("+level+"/7)").withStyle(ChatFormatting.AQUA, ChatFormatting.BOLD)));
          setSlot(i,progressGuiItem);
       }
@@ -65,7 +64,7 @@ public class PuzzleGui extends SimpleGui {
          for(int j = 0; j < 7; j++){
             if(k < puzzleItems.size()){
                Item selectedItem = puzzleItems.get(k);
-               GuiElementBuilder puzzleItem = new GuiElementBuilder(selectedItem).hideDefaultTooltip();
+               GuiElementBuilder puzzleItem = new GuiElementBuilder(selectedItem).hideDefaultTooltip().splitLines(false);
                puzzleItem.setName((Component.literal("")
                      .append(Component.translatable(puzzleItems.get(k).getDescriptionId()).withStyle(ChatFormatting.YELLOW))));
                puzzleItem.setCallback((clickType) -> {
@@ -121,8 +120,8 @@ public class PuzzleGui extends SimpleGui {
    
       public static Puzzle generatePuzzle(int level){
          Puzzle puzzle = new Puzzle();
-         Item targetItem = targetItems[Mth.clamp(level-1,0,6)];
-         int numItems = itemsPerLevel[Mth.clamp(level-1,0,6)];
+         Item targetItem = targetItems[Math.clamp(level-1,0,6)];
+         int numItems = itemsPerLevel[Math.clamp(level-1,0,6)];
          ArrayList<Item> puzzleItems = new ArrayList<>();
          RandomSource random = RandomSource.create();
          

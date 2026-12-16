@@ -33,7 +33,6 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.protocol.game.ClientboundAnimatePacket;
@@ -201,7 +200,7 @@ public class BinaryBlades extends EnergyItem {
             List.of(new BlocksAttacks.DamageReduction(60.0F, Optional.empty(), 0.0F, reducePercentages[whiteDwarf])),
             new BlocksAttacks.ItemDamageFunction(1.0F, 1.0F, 1.0F),
             Optional.of(provider.getOrThrow(DamageTypeTags.BYPASSES_SHIELD)),
-            Optional.of(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.HEAVY_CORE_BREAK)),
+            SoundEvents.HEAVY_CORE.breakSound(),
             Optional.of(SoundEvents.SHIELD_BREAK)
       );
       return blockComp;

@@ -34,7 +34,7 @@ public class CeptyusStartEvent extends Event {
       if(!this.sentInvestigate && this.timeAlive % 20 == 0){
          Structure structure = player.level().structureManager().registryAccess().lookupOrThrow(Registries.STRUCTURE).getValue(BuiltinStructures.ANCIENT_CITY);
          StructureStart start = player.level().structureManager().getStructureAt(player.blockPosition(), structure);
-         if(!(start.isValid() && start.canBeReferenced())) return;
+         if(!(start != null && start.canBeReferenced())) return;
          for(StructurePiece piece : start.getPieces()){
             if(!(piece.getBoundingBox().isInside(player.blockPosition()))) continue;
             if(!(piece instanceof PoolElementStructurePiece poolPiece && poolPiece.getElement() instanceof SinglePoolElement elem))

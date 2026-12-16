@@ -26,7 +26,6 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.level.Level;
@@ -164,7 +163,7 @@ public class InterdictorBlockEntity extends BlockEntity implements PolymerObject
                this.level.getRandom().nextInt(4, 8), 1.0, ParticleTypes.WITCH,
                8, 1, 0, 0, false, 0, 20);
          SoundUtils.playSound(this.level, worldPosition, SoundEvents.TRIAL_SPAWNER_OMINOUS_ACTIVATE, SoundSource.BLOCKS, 0.3f, 0.5f + this.level.getRandom().nextFloat() * 0.3f);
-         SoundUtils.playSound(this.level, worldPosition, SoundEvents.AMETHYST_BLOCK_STEP, SoundSource.BLOCKS, 0.3f, 1.5f + this.level.getRandom().nextFloat() * 0.3f);
+         SoundUtils.playSound(this.level, worldPosition, SoundEvents.AMETHYST_BLOCK.stepSound().orElseThrow(), SoundSource.BLOCKS, 0.3f, 1.5f + this.level.getRandom().nextFloat() * 0.3f);
       }
    }
    
@@ -232,21 +231,21 @@ public class InterdictorBlockEntity extends BlockEntity implements PolymerObject
    
    public void setxRange(int xRange){
       int riftLvl = ArcanaAugments.getAugmentFromMap(this.augments, ArcanaAugments.NATAL_RIFT);
-      this.xRange = Mth.clamp(xRange, 1, getMaxRange(riftLvl));
+      this.xRange = Math.clamp(xRange, 1, getMaxRange(riftLvl));
       recalculateZone();
       setChanged();
    }
    
    public void setyRange(int yRange){
       int riftLvl = ArcanaAugments.getAugmentFromMap(this.augments, ArcanaAugments.NATAL_RIFT);
-      this.yRange = Mth.clamp(yRange, 1, getMaxRange(riftLvl));
+      this.yRange = Math.clamp(yRange, 1, getMaxRange(riftLvl));
       recalculateZone();
       setChanged();
    }
    
    public void setzRange(int zRange){
       int riftLvl = ArcanaAugments.getAugmentFromMap(this.augments, ArcanaAugments.NATAL_RIFT);
-      this.zRange = Mth.clamp(zRange, 1, getMaxRange(riftLvl));
+      this.zRange = Math.clamp(zRange, 1, getMaxRange(riftLvl));
       recalculateZone();
       setChanged();
    }

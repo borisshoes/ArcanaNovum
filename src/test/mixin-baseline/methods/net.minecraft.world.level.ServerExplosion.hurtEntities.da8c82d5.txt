@@ -194,18 +194,21 @@
     POP
    L10
     ALOAD 10
-    INSTANCEOF net/minecraft/world/entity/LivingEntity
+    INVOKEVIRTUAL net/minecraft/world/entity/Entity.isPushedByExplosions ()Z
     IFEQ L12
+    ALOAD 10
+    INSTANCEOF net/minecraft/world/entity/LivingEntity
+    IFEQ L13
     ALOAD 10
     CHECKCAST net/minecraft/world/entity/LivingEntity
     ASTORE 20
     ALOAD 20
     GETSTATIC net/minecraft/world/entity/ai/attributes/Attributes.EXPLOSION_KNOCKBACK_RESISTANCE : Lnet/minecraft/core/Holder;
     INVOKEVIRTUAL net/minecraft/world/entity/LivingEntity.getAttributeValue (Lnet/minecraft/core/Holder;)D
-    GOTO L13
-   L12
-    DCONST_0
+    GOTO L14
    L13
+    DCONST_0
+   L14
     DSTORE 18
     DCONST_1
     DLOAD 11
@@ -226,49 +229,51 @@
     INVOKEVIRTUAL net/minecraft/world/phys/Vec3.scale (D)Lnet/minecraft/world/phys/Vec3;
     ASTORE 22
     ALOAD 10
+    INVOKEVIRTUAL net/minecraft/world/entity/Entity.getControllingPassengerOrSelf ()Lnet/minecraft/world/entity/Entity;
+    ASTORE 24
+    ALOAD 24
+    INSTANCEOF net/minecraft/server/level/ServerPlayer
+    IFEQ L15
+    ALOAD 24
+    CHECKCAST net/minecraft/server/level/ServerPlayer
+    ASTORE 23
+    ALOAD 23
+    GETFIELD net/minecraft/server/level/ServerPlayer.connection : Lnet/minecraft/server/network/ServerGamePacketListenerImpl;
+    NEW net/minecraft/network/protocol/game/ClientboundAddEntityMotionPacket
+    DUP
+    ALOAD 10
+    INVOKEVIRTUAL net/minecraft/world/entity/Entity.getId ()I
+    ALOAD 22
+    INVOKESPECIAL net/minecraft/network/protocol/game/ClientboundAddEntityMotionPacket.<init> (ILnet/minecraft/world/phys/Vec3;)V
+    INVOKEVIRTUAL net/minecraft/server/network/ServerGamePacketListenerImpl.send (Lnet/minecraft/network/protocol/Packet;)V
+    ALOAD 10
+    INVOKEVIRTUAL net/minecraft/world/entity/Entity.canSimulateMovement ()Z
+    IFEQ L12
+    ALOAD 10
     ALOAD 22
     INVOKEVIRTUAL net/minecraft/world/entity/Entity.pushFromExplosion (Lnet/minecraft/world/phys/Vec3;)V
+    GOTO L12
+   L15
+    ALOAD 10
+    ALOAD 22
+    INVOKEVIRTUAL net/minecraft/world/entity/Entity.pushFromExplosion (Lnet/minecraft/world/phys/Vec3;)V
+   L12
     ALOAD 10
     GETSTATIC net/minecraft/tags/EntityTypeTags.REDIRECTABLE_PROJECTILE : Lnet/minecraft/tags/TagKey;
     INVOKEVIRTUAL net/minecraft/world/entity/Entity.is (Lnet/minecraft/tags/TagKey;)Z
-    IFEQ L14
+    IFEQ L16
     ALOAD 10
     INSTANCEOF net/minecraft/world/entity/projectile/Projectile
-    IFEQ L14
+    IFEQ L16
     ALOAD 10
     CHECKCAST net/minecraft/world/entity/projectile/Projectile
-    ASTORE 23
-    ALOAD 23
+    ASTORE 18
+    ALOAD 18
     ALOAD 0
     GETFIELD net/minecraft/world/level/ServerExplosion.damageSource : Lnet/minecraft/world/damagesource/DamageSource;
     INVOKEVIRTUAL net/minecraft/world/damagesource/DamageSource.getEntity ()Lnet/minecraft/world/entity/Entity;
     INVOKEVIRTUAL net/minecraft/world/entity/projectile/Projectile.setOwner (Lnet/minecraft/world/entity/Entity;)V
-    GOTO L15
-   L14
-    ALOAD 10
-    INSTANCEOF net/minecraft/world/entity/player/Player
-    IFEQ L15
-    ALOAD 10
-    CHECKCAST net/minecraft/world/entity/player/Player
-    ASTORE 24
-    ALOAD 24
-    INVOKEVIRTUAL net/minecraft/world/entity/player/Player.isSpectator ()Z
-    IFNE L15
-    ALOAD 24
-    INVOKEVIRTUAL net/minecraft/world/entity/player/Player.isCreative ()Z
-    IFEQ L16
-    ALOAD 24
-    INVOKEVIRTUAL net/minecraft/world/entity/player/Player.getAbilities ()Lnet/minecraft/world/entity/player/Abilities;
-    GETFIELD net/minecraft/world/entity/player/Abilities.flying : Z
-    IFNE L15
    L16
-    ALOAD 0
-    GETFIELD net/minecraft/world/level/ServerExplosion.hitPlayers : Ljava/util/Map;
-    ALOAD 24
-    ALOAD 22
-    INVOKEINTERFACE java/util/Map.put (Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object; (itf)
-    POP
-   L15
     ALOAD 10
     ALOAD 0
     GETFIELD net/minecraft/world/level/ServerExplosion.source : Lnet/minecraft/world/entity/Entity;

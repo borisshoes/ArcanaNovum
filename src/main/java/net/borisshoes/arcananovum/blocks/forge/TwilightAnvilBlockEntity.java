@@ -22,7 +22,6 @@ import net.minecraft.core.Vec3i;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.util.Mth;
 import net.minecraft.world.inventory.AnvilMenu;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.ItemStack;
@@ -211,7 +210,7 @@ public class TwilightAnvilBlockEntity extends BlockEntity implements PolymerObje
             }
          }
       }
-      int levelCost = (int) Mth.clamp(combinedRepairCost + (long) runningLevelCost, 0L, Integer.MAX_VALUE);
+      int levelCost = (int) Math.clamp(combinedRepairCost + (long) runningLevelCost, 0L, Integer.MAX_VALUE);
       if(runningLevelCost <= 0){
          output = ItemStack.EMPTY;
       }

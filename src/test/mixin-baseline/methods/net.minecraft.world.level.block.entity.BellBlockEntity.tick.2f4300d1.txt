@@ -40,9 +40,7 @@
     ALOAD 1
     GETSTATIC net/minecraft/sounds/SoundEvents.BELL_RESONATE : Lnet/minecraft/sounds/SoundEvent;
     GETSTATIC net/minecraft/sounds/SoundSource.BLOCKS : Lnet/minecraft/sounds/SoundSource;
-    FCONST_1
-    FCONST_1
-    INVOKEVIRTUAL net/minecraft/world/level/Level.playSound (Lnet/minecraft/world/entity/Entity;Lnet/minecraft/core/BlockPos;Lnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;FF)V
+    INVOKEVIRTUAL net/minecraft/world/level/Level.playSound (Lnet/minecraft/world/entity/Entity;Lnet/minecraft/core/BlockPos;Lnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;)V
    L2
     ALOAD 3
     GETFIELD net/minecraft/world/level/block/entity/BellBlockEntity.resonating : Z
@@ -70,5 +68,5 @@
     PUTFIELD net/minecraft/world/level/block/entity/BellBlockEntity.resonating : Z
    L3
     RETURN
-    MAXSTACK = 7
+    MAXSTACK = 5
     MAXLOCALS = 5

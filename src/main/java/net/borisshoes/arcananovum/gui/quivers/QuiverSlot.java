@@ -19,7 +19,7 @@ public class QuiverSlot extends Slot {
    private final boolean runic;
    
    public QuiverSlot(Container inventory, boolean runic, int index, int x, int y){
-      super(inventory, index, x, y);
+      super(inventory, index, x, y, Slot.Section.CONTAINER);
       this.runic = runic;
    }
    

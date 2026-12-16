@@ -189,7 +189,7 @@ public class SpawnerHarness extends ArcanaItem {
                   double breakChance = ArcanaNovum.CONFIG.getDouble(ArcanaConfig.SPAWNER_HARNESS_BREAK_PERCENT);
                   if(player.random.nextFloat() > breakChance || reinforced){ // Chance of the harness breaking after use
                      player.sendSystemMessage(Component.literal("The harness successfully places the spawner.").withStyle(ChatFormatting.DARK_AQUA, ChatFormatting.ITALIC), true);
-                     SoundUtils.playSongToPlayer((ServerPlayer) player, SoundEvents.CHAIN_PLACE, 1, .1f);
+                     SoundUtils.playSongToPlayer((ServerPlayer) player, SoundEvents.CHAIN.placeSound().orElseThrow(), 1, .1f);
                      putProperty(stack, SPAWNER_TAG, new CompoundTag());
                      buildItemLore(stack, player.level().getServer());
                   }else{
@@ -227,7 +227,7 @@ public class SpawnerHarness extends ArcanaItem {
                putProperty(stack, SPAWNER_TAG, spawnerNbt);
                world.destroyBlock(context.getClickedPos(), false);
                
-               SoundUtils.playSongToPlayer((ServerPlayer) player, SoundEvents.CHAIN_BREAK, 1, .1f);
+               SoundUtils.playSongToPlayer((ServerPlayer) player, SoundEvents.CHAIN.breakSound().orElseThrow(), 1, .1f);
                buildItemLore(stack, player.level().getServer());
                
                return InteractionResult.SUCCESS_SERVER;

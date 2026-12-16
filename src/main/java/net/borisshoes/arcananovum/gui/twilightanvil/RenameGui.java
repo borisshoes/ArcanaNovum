@@ -18,10 +18,9 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.StringUtil;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.Nullable;
-
-import java.util.List;
 
 public class RenameGui extends AnvilInputGui implements ContainerWatcher {
    private final TwilightAnvilBlockEntity blockEntity;
@@ -52,7 +51,7 @@ public class RenameGui extends AnvilInputGui implements ContainerWatcher {
       inv = new WatchedContainer(2);
       inv.addWatcher(this);
       
-      setSlot(0, new Slot(inv, 0, 0, 0));
+      setSlot(0, new Slot(inv, 0, 0, 0, Slot.Section.INPUT));
    }
    
    @Override
@@ -74,16 +73,13 @@ public class RenameGui extends AnvilInputGui implements ContainerWatcher {
       }else{
          newName = Component.literal(string);
          if(ArcanaItemUtils.isArcane(newItem)){
-            List<Component> textList = newName.toFlatList(newItem.getOrDefault(DataComponents.ITEM_NAME, Component.literal("")).getStyle().withItalic(false));
-            if(!textList.isEmpty()){
-               newName = textList.getFirst();
-            }
+            newName = Component.literal(string).withStyle(newItem.getOrDefault(DataComponents.ITEM_NAME, Component.literal("")).getStyle().withItalic(false));
             newItem.set(DataComponents.CUSTOM_NAME, newName);
          }else{
             newItem.set(DataComponents.CUSTOM_NAME, Component.literal(string));
          }
       }
-      GuiElementBuilder newElem = GuiElementBuilder.from(newItem);
+      GuiElementBuilder newElem = GuiElementBuilder.from(newItem).updateComponent(DataComponents.TOOLTIP_DISPLAY, TooltipDisplay.DEFAULT, ArcanaItemUtils::noSplitLines);
       newElem.setCallback((clickType) -> {
          if(item != null && !item.isEmpty() && !newItem.isEmpty()){
             if(newName.getString().isBlank()){

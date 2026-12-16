@@ -1,26 +1,19 @@
-// net/minecraft/world/entity/LivingEntity.applyItemBlocking(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/damagesource/DamageSource;F)F
-    FLOAD 3
-    FCONST_0
-    FCMPG
-    IFGT L0
-    FCONST_0
-    FRETURN
-   L0
+// net/minecraft/world/entity/LivingEntity.applyItemBlocking(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/damagesource/DamageSource;F)Ljava/util/Optional;
     ALOAD 0
     INVOKEVIRTUAL net/minecraft/world/entity/LivingEntity.getItemBlockingWith ()Lnet/minecraft/world/item/ItemStack;
     ASTORE 4
     ALOAD 4
-    IFNONNULL L1
-    FCONST_0
-    FRETURN
-   L1
+    IFNONNULL L0
+    INVOKESTATIC java/util/Optional.empty ()Ljava/util/Optional;
+    ARETURN
+   L0
     ALOAD 4
     GETSTATIC net/minecraft/core/component/DataComponents.BLOCKS_ATTACKS : Lnet/minecraft/core/component/DataComponentType;
     INVOKEVIRTUAL net/minecraft/world/item/ItemStack.get (Lnet/minecraft/core/component/DataComponentType;)Ljava/lang/Object;
     CHECKCAST net/minecraft/world/item/component/BlocksAttacks
     ASTORE 5
     ALOAD 5
-    IFNULL L2
+    IFNULL L1
     ALOAD 5
     INVOKEVIRTUAL net/minecraft/world/item/component/BlocksAttacks.bypassedBy ()Ljava/util/Optional;
     ALOAD 2
@@ -39,31 +32,31 @@
     INVOKEVIRTUAL java/util/Optional.orElse (Ljava/lang/Object;)Ljava/lang/Object;
     CHECKCAST java/lang/Boolean
     INVOKEVIRTUAL java/lang/Boolean.booleanValue ()Z
-    IFEQ L3
+    IFEQ L2
+   L1
+    INVOKESTATIC java/util/Optional.empty ()Ljava/util/Optional;
+    ARETURN
    L2
-    FCONST_0
-    FRETURN
-   L3
     ALOAD 2
     INVOKEVIRTUAL net/minecraft/world/damagesource/DamageSource.getDirectEntity ()Lnet/minecraft/world/entity/Entity;
     ASTORE 7
     ALOAD 7
     INSTANCEOF net/minecraft/world/entity/projectile/arrow/AbstractArrow
-    IFEQ L4
+    IFEQ L3
     ALOAD 7
     CHECKCAST net/minecraft/world/entity/projectile/arrow/AbstractArrow
     ASTORE 6
     ALOAD 6
     INVOKEVIRTUAL net/minecraft/world/entity/projectile/arrow/AbstractArrow.getPierceLevel ()B
-    IFLE L4
-    FCONST_0
-    FRETURN
-   L4
+    IFLE L3
+    INVOKESTATIC java/util/Optional.empty ()Ljava/util/Optional;
+    ARETURN
+   L3
     ALOAD 2
     INVOKEVIRTUAL net/minecraft/world/damagesource/DamageSource.getSourcePosition ()Lnet/minecraft/world/phys/Vec3;
     ASTORE 8
     ALOAD 8
-    IFNULL L5
+    IFNULL L4
     FCONST_0
     ALOAD 0
     INVOKEVIRTUAL net/minecraft/world/entity/LivingEntity.getYHeadRot ()F
@@ -89,17 +82,50 @@
     INVOKEVIRTUAL net/minecraft/world/phys/Vec3.dot (Lnet/minecraft/world/phys/Vec3;)D
     INVOKESTATIC java/lang/Math.acos (D)D
     DSTORE 6
-    GOTO L6
-   L5
+    GOTO L5
+   L4
     LDC 3.1415927410125732D
     DSTORE 6
+   L5
+    FLOAD 3
+    FCONST_0
+    FCMPG
+    IFGT L6
+    ALOAD 2
+    INVOKEVIRTUAL net/minecraft/world/damagesource/DamageSource.getWeaponItem ()Lnet/minecraft/world/item/ItemStack;
+    ASTORE 9
+    ALOAD 9
+    IFNULL L7
+    ALOAD 9
+    GETSTATIC net/minecraft/tags/ItemTags.KNOCKS_BACK_PLAYERS_EVEN_WITH_ZERO_DAMAGE : Lnet/minecraft/tags/TagKey;
+    INVOKEVIRTUAL net/minecraft/world/item/ItemStack.is (Lnet/minecraft/tags/TagKey;)Z
+    IFEQ L7
+    ALOAD 5
+    ALOAD 2
+    FCONST_1
+    DLOAD 6
+    INVOKEVIRTUAL net/minecraft/world/item/component/BlocksAttacks.resolveBlockedDamage (Lnet/minecraft/world/damagesource/DamageSource;FD)Ljava/util/Optional;
+    INVOKEDYNAMIC apply()Ljava/util/function/Function; [
+      // handle kind 0x6 : INVOKESTATIC
+      java/lang/invoke/LambdaMetafactory.metafactory(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+      // arguments:
+      (Ljava/lang/Object;)Ljava/lang/Object;,
+      // handle kind 0x6 : INVOKESTATIC
+      net/minecraft/world/entity/LivingEntity.lambda$applyItemBlocking$1(Ljava/lang/Float;)Ljava/lang/Float;,
+      (Ljava/lang/Float;)Ljava/lang/Float;
+    ]
+    INVOKEVIRTUAL java/util/Optional.map (Ljava/util/function/Function;)Ljava/util/Optional;
+    ARETURN
+   L7
+    INVOKESTATIC java/util/Optional.empty ()Ljava/util/Optional;
+    ARETURN
    L6
     ALOAD 5
     ALOAD 2
     FLOAD 3
     DLOAD 6
-    INVOKEVIRTUAL net/minecraft/world/item/component/BlocksAttacks.resolveBlockedDamage (Lnet/minecraft/world/damagesource/DamageSource;FD)F
-    FSTORE 9
+    INVOKEVIRTUAL net/minecraft/world/item/component/BlocksAttacks.resolveBlockedDamage (Lnet/minecraft/world/damagesource/DamageSource;FD)Ljava/util/Optional;
+    ASTORE 9
     ALOAD 5
     ALOAD 0
     INVOKEVIRTUAL net/minecraft/world/entity/LivingEntity.level ()Lnet/minecraft/world/level/Level;
@@ -107,22 +133,26 @@
     ALOAD 0
     ALOAD 0
     INVOKEVIRTUAL net/minecraft/world/entity/LivingEntity.getUsedItemHand ()Lnet/minecraft/world/InteractionHand;
-    FLOAD 9
-    INVOKEVIRTUAL net/minecraft/world/item/component/BlocksAttacks.hurtBlockingItem (Lnet/minecraft/world/level/Level;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/InteractionHand;F)V
-    FLOAD 9
+    ALOAD 9
     FCONST_0
-    FCMPL
-    IFLE L7
+    INVOKESTATIC java/lang/Float.valueOf (F)Ljava/lang/Float;
+    INVOKEVIRTUAL java/util/Optional.orElse (Ljava/lang/Object;)Ljava/lang/Object;
+    CHECKCAST java/lang/Float
+    INVOKEVIRTUAL java/lang/Float.floatValue ()F
+    INVOKEVIRTUAL net/minecraft/world/item/component/BlocksAttacks.hurtBlockingItem (Lnet/minecraft/world/level/Level;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/InteractionHand;F)V
+    ALOAD 9
+    INVOKEVIRTUAL java/util/Optional.isPresent ()Z
+    IFEQ L8
     ALOAD 2
     GETSTATIC net/minecraft/tags/DamageTypeTags.IS_PROJECTILE : Lnet/minecraft/tags/TagKey;
     INVOKEVIRTUAL net/minecraft/world/damagesource/DamageSource.is (Lnet/minecraft/tags/TagKey;)Z
-    IFNE L7
+    IFNE L8
     ALOAD 2
     INVOKEVIRTUAL net/minecraft/world/damagesource/DamageSource.getDirectEntity ()Lnet/minecraft/world/entity/Entity;
     ASTORE 10
     ALOAD 10
     INSTANCEOF net/minecraft/world/entity/LivingEntity
-    IFEQ L7
+    IFEQ L8
     ALOAD 10
     CHECKCAST net/minecraft/world/entity/LivingEntity
     ASTORE 11
@@ -131,18 +161,21 @@
     ALOAD 11
     ALOAD 2
     FLOAD 3
-    FLOAD 9
+    ALOAD 9
+    INVOKEVIRTUAL java/util/Optional.get ()Ljava/lang/Object;
+    CHECKCAST java/lang/Float
+    INVOKEVIRTUAL java/lang/Float.floatValue ()F
     FLOAD 3
     FCMPL
-    IFLT L8
+    IFLT L9
     ICONST_1
-    GOTO L9
-   L8
-    ICONST_0
+    GOTO L10
    L9
+    ICONST_0
+   L10
     INVOKEVIRTUAL net/minecraft/world/entity/LivingEntity.blockUsingItem (Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/damagesource/DamageSource;FZ)V
-   L7
-    FLOAD 9
-    FRETURN
+   L8
+    ALOAD 9
+    ARETURN
     MAXSTACK = 8
     MAXLOCALS = 12

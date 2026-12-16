@@ -67,8 +67,8 @@ public class LevitationHarnessGui extends SimpleGui implements ContainerWatcher 
       
       setUpdating();
       
-      setSlot(1, new Slot(inv, 0, 0, 0));
-      setSlot(3, new Slot(inv, 1, 0, 0));
+      setSlot(1, new Slot(inv, 0, 0, 0, Slot.Section.CONTAINER));
+      setSlot(3, new Slot(inv, 1, 0, 0, Slot.Section.CONTAINER));
       if(souls > -1){
          CompoundTag stoneData = ArcanaItem.getCompoundProperty(item, LevitationHarness.STONE_DATA_TAG);
          ItemStack stone;

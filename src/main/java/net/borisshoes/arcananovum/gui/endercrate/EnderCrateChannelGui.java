@@ -88,7 +88,7 @@ public class EnderCrateChannelGui extends SimpleGui implements ClickCooldown {
          setSlot(i, top.setCallback(click));
          setSlot(i + 18, bottom.setCallback(click));
          
-         GuiElementBuilder dye = GuiElementBuilder.from(GraphicalItem.with(EnderCrateChannel.colorToGraphicElement(color))).hideDefaultTooltip();
+         GuiElementBuilder dye = GuiElementBuilder.from(GraphicalItem.with(EnderCrateChannel.colorToGraphicElement(color))).hideDefaultTooltip().splitLines(false);
          MutableComponent dyeComp = color == null ? MinecraftUtils.getAtlasedTexture(Blocks.GLASS) : MinecraftUtils.getAtlasedTexture(Items.DYE.pick(color));
          dye.setName(Component.literal("")
                .append(Component.literal("Frequency " + (i + 1) + ": ").withStyle(ChatFormatting.DARK_PURPLE))
@@ -105,7 +105,7 @@ public class EnderCrateChannelGui extends SimpleGui implements ClickCooldown {
          setSlot(i + 9, dye.setCallback(click));
       }
       
-      GuiElementBuilder channelType = new GuiElementBuilder(channel.isLocked() ? Items.IRON_BARS : Items.ENDER_EYE).hideDefaultTooltip();
+      GuiElementBuilder channelType = new GuiElementBuilder(channel.isLocked() ? Items.IRON_BARS : Items.ENDER_EYE).hideDefaultTooltip().splitLines(false);
       if(channel.isLocked()){
          DefaultPlayerData playerData = DataAccess.getPlayer(channel.getIdLock(), BorisLib.PLAYER_DATA_KEY);
          if(playerData.getUsername().isEmpty()) playerData.tryResolve(BorisLib.SERVER);
@@ -139,7 +139,7 @@ public class EnderCrateChannelGui extends SimpleGui implements ClickCooldown {
       }
       setSlot(4, channelType);
       
-      GuiElementBuilder confirm = GuiElementBuilder.from(GraphicalItem.with(GraphicalItem.CONFIRM)).setName(Component.literal("Confirm Channel").withStyle(ChatFormatting.GREEN)).hideDefaultTooltip();
+      GuiElementBuilder confirm = GuiElementBuilder.from(GraphicalItem.with(GraphicalItem.CONFIRM)).setName(Component.literal("Confirm Channel").withStyle(ChatFormatting.GREEN)).hideDefaultTooltip().splitLines(false);
       confirm.addLoreLine(TextUtils.removeItalics((Component.literal("")
             .append(Component.literal("Click").withStyle(ChatFormatting.LIGHT_PURPLE))
             .append(Component.literal(" to confirm the channel").withStyle(ChatFormatting.DARK_AQUA)))));

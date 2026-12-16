@@ -46,7 +46,7 @@ public class ClockworkMultitoolEnderGui extends SimpleGui {
       setSlot(2, mid);
       setSlot(4, mid);
       
-      GuiElementBuilder echest = new GuiElementBuilder(Items.ENDER_CHEST).hideDefaultTooltip().setName(Items.ENDER_CHEST.getDefaultInstance().getItemName().copy().withStyle(ChatFormatting.DARK_AQUA));
+      GuiElementBuilder echest = new GuiElementBuilder(Items.ENDER_CHEST).hideDefaultTooltip().splitLines(false).setName(Items.ENDER_CHEST.getDefaultInstance().getItemName().copy().withStyle(ChatFormatting.DARK_AQUA));
       echest.addLoreLine(TextUtils.removeItalics((Component.literal("")
             .append(Component.literal("Click").withStyle(ChatFormatting.GREEN))
             .append(Component.literal(" to access your Ender Chest").withStyle(ChatFormatting.DARK_AQUA)))));
@@ -56,7 +56,7 @@ public class ClockworkMultitoolEnderGui extends SimpleGui {
       });
       setSlot(1, echest);
       
-      GuiElementBuilder crate = new GuiElementBuilder(Items.BARREL).hideDefaultTooltip().setName(ArcanaRegistry.ENDER_CRATE.getTranslatedName().withStyle(ChatFormatting.LIGHT_PURPLE));
+      GuiElementBuilder crate = new GuiElementBuilder(Items.BARREL).hideDefaultTooltip().splitLines(false).setName(ArcanaRegistry.ENDER_CRATE.getTranslatedName().withStyle(ChatFormatting.LIGHT_PURPLE));
       DyeColor[] colors = channel.getColors();
       MutableComponent channelComp = Component.literal("");
       if(channel.isLocked()){

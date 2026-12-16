@@ -50,7 +50,7 @@
     IFNE L2
     ALOAD 0
     LDC 10.0F
-    INVOKEVIRTUAL net/minecraft/world/entity/boss/wither/WitherBoss.heal (F)V
+    INVOKEVIRTUAL net/minecraft/world/entity/boss/wither/WitherBoss.healNaturally (F)V
    L2
     RETURN
    L0
@@ -373,6 +373,9 @@
    L16
     ILOAD 2
     IFEQ L14
+    ALOAD 0
+    INVOKEVIRTUAL net/minecraft/world/entity/boss/wither/WitherBoss.isSilent ()Z
+    IFNE L14
     ALOAD 1
     ACONST_NULL
     SIPUSH 1022
@@ -388,7 +391,7 @@
     IFNE L21
     ALOAD 0
     FCONST_1
-    INVOKEVIRTUAL net/minecraft/world/entity/boss/wither/WitherBoss.heal (F)V
+    INVOKEVIRTUAL net/minecraft/world/entity/boss/wither/WitherBoss.healNaturally (F)V
    L21
     ALOAD 0
     GETFIELD net/minecraft/world/entity/boss/wither/WitherBoss.bossEvent : Lnet/minecraft/server/level/ServerBossEvent;

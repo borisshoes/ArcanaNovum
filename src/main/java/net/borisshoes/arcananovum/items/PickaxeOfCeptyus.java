@@ -44,7 +44,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DropExperienceBlock;
-import net.minecraft.world.level.block.RedStoneOreBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.Nullable;
 
@@ -163,10 +162,7 @@ public class PickaxeOfCeptyus extends ArcanaItem {
          drops.addAll(Block.getDrops(world.getBlockState(blockPos), serverWorld, blockPos, null, player, veinPick));
          world.destroyBlock(blockPos, false, player);
          if(type instanceof DropExperienceBlock ore){
-            ore.spawnAfterBreak(world.getBlockState(blockPos), serverWorld, pos, veinPick, true);
-         }
-         if(type instanceof RedStoneOreBlock ore){
-            ore.spawnAfterBreak(world.getBlockState(blockPos), serverWorld, pos, veinPick, true);
+            ore.spawnAfterBreak(world.getBlockState(blockPos), serverWorld, pos, veinPick, true, player);
          }
          ArcanaNovum.data(player).addXP(ArcanaNovum.CONFIG.getInt(ArcanaConfig.XP_PICKAXE_OF_CEPTYUS_VEIN_MINE_BLOCK));
       }

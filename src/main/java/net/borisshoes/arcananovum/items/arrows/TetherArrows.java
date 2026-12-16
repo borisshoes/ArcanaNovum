@@ -25,7 +25,6 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.util.Mth;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
@@ -278,7 +277,7 @@ public class TetherArrows extends RunicArrow {
       
       // LivingEntity.computeModifiedFriction
       private static float modifiedFriction(float friction, float modifier){
-         return Mth.clamp(1.0F - (1.0F - friction) * modifier, 0.0F, 1.0F);
+         return Math.clamp(1.0F - (1.0F - friction) * modifier, 0.0F, 1.0F);
       }
       
       // The slowest launch that moves the entity distance blocks horizontally and height blocks up, arriving on the last tick of its flight.

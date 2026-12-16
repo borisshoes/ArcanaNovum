@@ -52,6 +52,7 @@ import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -84,7 +85,7 @@ public class AstralGateway extends ArcanaBlock {
       categories = new ArcaneTomeGui.TomeFilter[]{ArcanaRarity.getTomeFilter(rarity), ArcaneTomeGui.TomeFilter.BLOCKS};
       itemVersion = 0;
       vanillaItem = Items.END_PORTAL_FRAME;
-      block = new AstralGatewayBlock(BlockBehaviour.Properties.of().noOcclusion().requiresCorrectToolForDrops().strength(4.0f, 1200.0f).sound(SoundType.HEAVY_CORE));
+      block = new AstralGatewayBlock(BlockBehaviour.Properties.of().noOcclusion().requiresCorrectToolForDrops().strength(4.0f, 1200.0f).sound(BlockSoundSets.HEAVY_CORE));
       item = new AstralGatewayItem(block);
       displayName = Component.translatableWithFallback("item." + MOD_ID + "." + ID, name).withStyle(ChatFormatting.BOLD, ChatFormatting.WHITE);
       researchTasks = new ResourceKey[]{ResearchTasks.UNLOCK_EXOTIC_MATTER, ResearchTasks.UNLOCK_WAYSTONE, ResearchTasks.USE_ENDER_PEARL, ResearchTasks.USE_ENDER_EYE, ResearchTasks.OBTAIN_NETHERITE_INGOT, ResearchTasks.OBTAIN_NETHER_STAR, ResearchTasks.OBTAIN_STARDUST};

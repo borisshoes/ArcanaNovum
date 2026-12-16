@@ -30,7 +30,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.util.Mth;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
@@ -104,7 +103,7 @@ public class ConcussionArrows extends RunicArrow {
       float percentage = MinecraftUtils.getArrowPercentage(arrow);
       double maxRange = ArcanaNovum.CONFIG.getDouble(ArcanaConfig.CONCUSSION_ARROW_RANGE_MAX);
       double minRange = ArcanaNovum.CONFIG.getDouble(ArcanaConfig.CONCUSSION_ARROW_RANGE_MIN);
-      double range = Mth.clamp(percentage * maxRange, minRange, maxRange);
+      double range = Math.clamp(percentage * maxRange, minRange, Math.max(minRange, maxRange));
       float durMod = ArcanaNovum.CONFIG.getFloat(ArcanaConfig.CONCUSSION_ARROW_DURATION_MOD);
       float extraDuration = ArcanaNovum.CONFIG.getFloatList(ArcanaConfig.CONCUSSION_ARROW_SHELLSHOCK_BOOST_PER_LVL).get(levelBoost);
       

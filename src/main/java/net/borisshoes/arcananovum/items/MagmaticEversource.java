@@ -2,6 +2,7 @@ package net.borisshoes.arcananovum.items;
 
 import net.borisshoes.arcananovum.ArcanaConfig;
 import net.borisshoes.arcananovum.ArcanaNovum;
+import net.borisshoes.arcananovum.ArcanaRegistry;
 import net.borisshoes.arcananovum.achievements.ArcanaAchievements;
 import net.borisshoes.arcananovum.augments.ArcanaAugments;
 import net.borisshoes.arcananovum.blocks.GeomanticStele;
@@ -215,13 +216,13 @@ public class MagmaticEversource extends EnergyItem implements GeomanticStele.Int
       BlockState blockState = world.getBlockState(pos);
       Block block = blockState.getBlock();
       boolean bl = blockState.canBeReplaced(fluid);
-      bl2 = blockState.isAir() || bl || block instanceof LiquidBlockContainer && ((LiquidBlockContainer) block).canPlaceLiquid(player, world, pos, blockState, fluid);
+      bl2 = blockState.isAir() || bl || block instanceof LiquidBlockContainer && ((LiquidBlockContainer) block).canPlaceLiquid(player, world, pos, blockState, fluid.defaultFluidState());
       if(!bl2){
          return hitResult != null && placeFluid(fluid, player, world, hitResult.getBlockPos().relative(hitResult.getDirection()), null, silent);
       }
       if(block instanceof LiquidBlockContainer fluidFillable){
          if(fluid == Fluids.LAVA){
-            fluidFillable.placeLiquid(world, pos, blockState, flowableFluid.getSource(false));
+            fluidFillable.placeLiquid(world, pos, blockState, flowableFluid.getSource());
             if(!silent) world.playSound(player, pos, SoundEvents.BUCKET_EMPTY_LAVA, SoundSource.BLOCKS, 1.0f, 1.0f);
             world.gameEvent(player, GameEvent.FLUID_PLACE, pos);
             return true;
@@ -240,7 +241,7 @@ public class MagmaticEversource extends EnergyItem implements GeomanticStele.Int
    
    public class MagmaticEversourceItem extends ArcanaPolymerItem {
       public MagmaticEversourceItem(){
-         super(getThis());
+         super(getThis(), dispensed(getArcanaItemComponents(), ArcanaRegistry.MAGMATIC_EVERSOURCE_DISPENSE_BEHAVIOR));
       }
       
       @Override

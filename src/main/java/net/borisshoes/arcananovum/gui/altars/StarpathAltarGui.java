@@ -11,6 +11,7 @@ import net.borisshoes.borislib.utils.SoundUtils;
 import net.borisshoes.borislib.utils.TextUtils;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.server.level.ServerPlayer;
@@ -51,7 +52,7 @@ public class StarpathAltarGui extends SimpleGui {
          setSlot(i, GuiElementBuilder.from(GraphicalItem.withColor(GraphicalItem.MENU_TOP, ArcanaColors.STARPATH_COLOR)).setName(Component.literal("Starpath Altar").withStyle(ChatFormatting.DARK_PURPLE)));
       }
       
-      GuiElementBuilder cooldownItem = new GuiElementBuilder(Items.CLOCK).hideDefaultTooltip();
+      GuiElementBuilder cooldownItem = new GuiElementBuilder(Items.CLOCK).hideDefaultTooltip().splitLines(false);
       if(blockEntity.getCooldown() <= 0){
          cooldownItem.setName((Component.literal("")
                .append(Component.literal("Altar Ready").withStyle(ChatFormatting.AQUA))));
@@ -64,7 +65,7 @@ public class StarpathAltarGui extends SimpleGui {
       setSlot(0, cooldownItem);
       
       BlockPos target = blockEntity.getTarget();
-      GuiElementBuilder locationItem = new GuiElementBuilder(Items.FILLED_MAP).hideDefaultTooltip();
+      GuiElementBuilder locationItem = new GuiElementBuilder(Items.FILLED_MAP).hideDefaultTooltip().splitLines(false);
       locationItem.setName((Component.literal("")
             .append(Component.literal("Target Location").withStyle(ChatFormatting.GOLD))));
       locationItem.addLoreLine(TextUtils.removeItalics((Component.literal("")
@@ -96,7 +97,7 @@ public class StarpathAltarGui extends SimpleGui {
       int stacks = cost / 64;
       int leftover = cost % 64;
       Item costItem = StarpathAltarBlockEntity.getCost();
-      GuiElementBuilder activateItem = new GuiElementBuilder(costItem);
+      GuiElementBuilder activateItem = new GuiElementBuilder(costItem).setComponent(DataComponents.TOOLTIP_DISPLAY, GraphicalItem.NO_SPLIT_TOOLTIP);
       activateItem.setName((Component.literal("")
             .append(Component.literal("Activate Altar").withStyle(ChatFormatting.LIGHT_PURPLE))));
       activateItem.addLoreLine(TextUtils.removeItalics((Component.literal("")

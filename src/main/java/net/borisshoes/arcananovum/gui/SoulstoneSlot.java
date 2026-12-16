@@ -15,7 +15,7 @@ public class SoulstoneSlot extends Slot {
    public final String type;
    
    public SoulstoneSlot(Container inventory, int index, int x, int y, boolean requireAttuned, boolean requireSouls, @Nullable String type){
-      super(inventory, index, x, y);
+      super(inventory, index, x, y, Slot.Section.INPUT);
       this.attuned = requireAttuned;
       this.souls = requireSouls;
       this.type = type;

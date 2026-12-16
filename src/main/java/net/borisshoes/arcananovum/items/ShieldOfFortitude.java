@@ -23,6 +23,7 @@ import net.fabricmc.fabric.api.networking.v1.context.PacketContext;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.dispenser.DispenseBehaviorIds;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -174,6 +175,7 @@ public class ShieldOfFortitude extends ArcanaItem {
          super(getThis(),
                getEquipmentArcanaItemComponents()
                      .equippableUnswappable(EquipmentSlot.OFFHAND)
+                     .dispensed(DispenseBehaviorIds.EQUIPMENT)
                      .delayedComponent(DataComponents.BLOCKS_ATTACKS,
                            context -> new BlocksAttacks(
                                  0.25F,

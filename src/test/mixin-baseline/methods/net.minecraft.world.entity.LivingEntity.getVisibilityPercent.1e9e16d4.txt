@@ -85,7 +85,7 @@
     DLOAD 3
     DCONST_0
     LDC 10.0D
-    INVOKESTATIC net/minecraft/util/Mth.clamp (DDD)D
+    INVOKESTATIC java/lang/Math.clamp (DDD)D
     DRETURN
     MAXSTACK = 6
     MAXLOCALS = 10

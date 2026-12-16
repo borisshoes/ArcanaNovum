@@ -31,7 +31,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
@@ -96,7 +95,7 @@ public class GravitonArrows extends RunicArrow {
          int maxDur = ArcanaNovum.CONFIG.getInt(ArcanaConfig.GRAVITON_ARROW_DURATION_MAX);
          int minDur = ArcanaNovum.CONFIG.getInt(ArcanaConfig.GRAVITON_ARROW_DURATION_MIN);
          float percentage = MinecraftUtils.getArrowPercentage(arrow);
-         int duration = (int) Mth.clamp(percentage * maxDur, minDur, maxDur);
+         int duration = (int) Math.clamp(percentage * maxDur, minDur, Math.max(minDur, maxDur));
          double range = baseRange + addedRange;
          gravitonPulse(arrow, serverWorld, null, entityHitResult.getEntity(), duration, range, 0);
       }
@@ -110,7 +109,7 @@ public class GravitonArrows extends RunicArrow {
          int maxDur = ArcanaNovum.CONFIG.getInt(ArcanaConfig.GRAVITON_ARROW_DURATION_MAX);
          int minDur = ArcanaNovum.CONFIG.getInt(ArcanaConfig.GRAVITON_ARROW_DURATION_MIN);
          float percentage = MinecraftUtils.getArrowPercentage(arrow);
-         int duration = (int) Mth.clamp(percentage * maxDur, minDur, maxDur);
+         int duration = (int) Math.clamp(percentage * maxDur, minDur, Math.max(minDur, maxDur));
          double range = baseRange + addedRange;
          gravitonPulse(arrow, serverWorld, blockHitResult.getLocation(), null, duration, range, 0);
       }
@@ -128,7 +127,7 @@ public class GravitonArrows extends RunicArrow {
       List<Entity> entities = world.getEntities(entity, rangeBox, e -> !e.isSpectator() && e.distanceToSqr(pos) < 2 * range * range && !(e instanceof AbstractArrow));
       for(Entity entity1 : entities){
          Vec3 diff = entity1.position().subtract(pos);
-         double multiplier = Mth.clamp(diff.length() * .2, .03, 2);
+         double multiplier = Math.clamp(diff.length() * .2, .03, 2);
          Vec3 motion = diff.add(0, 0, 0).normalize().scale(-multiplier);
          entity1.setDeltaMovement(motion.x, motion.y, motion.z);
          if(entity1 instanceof ServerPlayer player){
@@ -138,7 +137,7 @@ public class GravitonArrows extends RunicArrow {
          if(entity1 instanceof LivingEntity e){
             if(e instanceof Mob) mobsHit++;
             
-            float torporAtDist = Mth.clamp(torporStr - torporFalloff * (float) diff.length(), 0, 1);
+            float torporAtDist = Math.clamp(torporStr - torporFalloff * (float) diff.length(), 0, 1);
             ConditionInstance torpor = new ConditionInstance(Conditions.TORPOR, arcanaId(ID), 20, torporAtDist, true, false, true, AttributeModifier.Operation.ADD_MULTIPLIED_BASE, null).withName(ArcanaRegistry.GRAVITON_ARROWS.getConditionName("graviton_arrows"));
             ConditionInstance gravitas = new ConditionInstance(Conditions.GRAVITAS, arcanaId(ID), 20, gravitasStr, true, false, true, AttributeModifier.Operation.ADD_VALUE, null).withName(ArcanaRegistry.GRAVITON_ARROWS.getConditionName("graviton_arrows"));
             Conditions.addCondition(world.getServer(), e, torpor);

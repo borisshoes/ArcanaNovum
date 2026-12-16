@@ -30,6 +30,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.HolderSet;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.TextColor;
@@ -43,6 +44,7 @@ import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.EnchantmentInstance;
@@ -81,7 +83,7 @@ public class MidnightEnchanterGui extends PagedGui<MidnightEnchanterGui.EnchantE
       curSort(BookSort.ALPHABETICAL);
       
       itemElemBuilder((pageItem, index) -> {
-         GuiElementBuilder enchantBook = new GuiElementBuilder(pageItem.selected ? Items.ENCHANTED_BOOK : Items.WRITTEN_BOOK).glow().hideDefaultTooltip();
+         GuiElementBuilder enchantBook = new GuiElementBuilder(pageItem.selected ? Items.ENCHANTED_BOOK : Items.WRITTEN_BOOK).glow().hideDefaultTooltip().splitLines(false);
          enchantBook.setName((Component.literal("")
                .append(Enchantment.getFullname(pageItem.enchantment, pageItem.level)).withStyle(ChatFormatting.AQUA)));
          if(pageItem.selected){
@@ -124,22 +126,22 @@ public class MidnightEnchanterGui extends PagedGui<MidnightEnchanterGui.EnchantE
       
       for(int i = 0; i < 9; i++){
          if(i == 0){
-            setSlot(i + 9, GuiElementBuilder.from(GraphicalItem.withColor(GraphicalItem.MENU_LEFT_CONNECTOR, ArcanaColors.ARCANA_COLOR)).hideDefaultTooltip().setName(name));
+            setSlot(i + 9, GuiElementBuilder.from(GraphicalItem.withColor(GraphicalItem.MENU_LEFT_CONNECTOR, ArcanaColors.ARCANA_COLOR)).hideDefaultTooltip().splitLines(false).setName(name));
          }else if(i == 8){
-            setSlot(i + 9, GuiElementBuilder.from(GraphicalItem.withColor(GraphicalItem.MENU_RIGHT_CONNECTOR, ArcanaColors.ARCANA_COLOR)).hideDefaultTooltip().setName(name));
+            setSlot(i + 9, GuiElementBuilder.from(GraphicalItem.withColor(GraphicalItem.MENU_RIGHT_CONNECTOR, ArcanaColors.ARCANA_COLOR)).hideDefaultTooltip().splitLines(false).setName(name));
          }else if(i == 3){
-            setSlot(i, GuiElementBuilder.from(GraphicalItem.withColor(GraphicalItem.MENU_TOP_RIGHT, ArcanaColors.ARCANA_COLOR)).hideDefaultTooltip().setName(name));
-            setSlot(i + 9, GuiElementBuilder.from(GraphicalItem.withColor(GraphicalItem.MENU_BOTTOM_CONNECTOR_DARK, color)).hideDefaultTooltip().setName(name));
+            setSlot(i, GuiElementBuilder.from(GraphicalItem.withColor(GraphicalItem.MENU_TOP_RIGHT, ArcanaColors.ARCANA_COLOR)).hideDefaultTooltip().splitLines(false).setName(name));
+            setSlot(i + 9, GuiElementBuilder.from(GraphicalItem.withColor(GraphicalItem.MENU_BOTTOM_CONNECTOR_DARK, color)).hideDefaultTooltip().splitLines(false).setName(name));
          }else if(i == 5){
-            setSlot(i, GuiElementBuilder.from(GraphicalItem.withColor(GraphicalItem.MENU_TOP_LEFT, ArcanaColors.ARCANA_COLOR)).hideDefaultTooltip().setName(name));
-            setSlot(i + 9, GuiElementBuilder.from(GraphicalItem.withColor(GraphicalItem.MENU_BOTTOM_CONNECTOR_DARK, color)).hideDefaultTooltip().setName(name));
+            setSlot(i, GuiElementBuilder.from(GraphicalItem.withColor(GraphicalItem.MENU_TOP_LEFT, ArcanaColors.ARCANA_COLOR)).hideDefaultTooltip().splitLines(false).setName(name));
+            setSlot(i + 9, GuiElementBuilder.from(GraphicalItem.withColor(GraphicalItem.MENU_BOTTOM_CONNECTOR_DARK, color)).hideDefaultTooltip().splitLines(false).setName(name));
          }else{
-            setSlot(i + 9, GuiElementBuilder.from(GraphicalItem.withColor(GraphicalItem.MENU_HORIZONTAL, color)).hideDefaultTooltip().setName(name));
+            setSlot(i + 9, GuiElementBuilder.from(GraphicalItem.withColor(GraphicalItem.MENU_HORIZONTAL, color)).hideDefaultTooltip().splitLines(false).setName(name));
          }
       }
       
       if(enchanted){
-         GuiElementBuilder essenceItem = GuiElementBuilder.from(MinecraftUtils.removeLore(ArcanaRegistry.NEBULOUS_ESSENCE.getDefaultInstance())).hideDefaultTooltip();
+         GuiElementBuilder essenceItem = GuiElementBuilder.from(MinecraftUtils.removeLore(ArcanaRegistry.NEBULOUS_ESSENCE.getDefaultInstance())).hideDefaultTooltip().splitLines(false);
          essenceItem.setName((Component.literal("")
                .append(Component.literal("Disenchant into Essence").withStyle(ChatFormatting.DARK_AQUA))));
          essenceItem.addLoreLine(TextUtils.removeItalics((Component.literal("")
@@ -180,7 +182,7 @@ public class MidnightEnchanterGui extends PagedGui<MidnightEnchanterGui.EnchantE
          setSlot(7, essenceItem);
          
          if(precision){
-            GuiElementBuilder disenchantBookItem = new GuiElementBuilder(Items.BOOK).hideDefaultTooltip();
+            GuiElementBuilder disenchantBookItem = new GuiElementBuilder(Items.BOOK).hideDefaultTooltip().splitLines(false);
             disenchantBookItem.setName((Component.literal("")
                   .append(Component.literal("Disenchant onto a Book").withStyle(ChatFormatting.BLUE))));
             disenchantBookItem.addLoreLine(TextUtils.removeItalics((Component.literal("")
@@ -213,7 +215,7 @@ public class MidnightEnchanterGui extends PagedGui<MidnightEnchanterGui.EnchantE
             });
             setSlot(6, disenchantBookItem);
             
-            GuiElementBuilder singularityItem = new GuiElementBuilder(Items.LECTERN).hideDefaultTooltip();
+            GuiElementBuilder singularityItem = new GuiElementBuilder(Items.LECTERN).hideDefaultTooltip().splitLines(false);
             singularityItem.setName((Component.literal("")
                   .append(Component.literal("Disenchant into a Singularity").withStyle(ChatFormatting.LIGHT_PURPLE))));
             singularityItem.addLoreLine(TextUtils.removeItalics((Component.literal("")
@@ -258,12 +260,12 @@ public class MidnightEnchanterGui extends PagedGui<MidnightEnchanterGui.EnchantE
             setSlot(8, singularityItem);
          }
       }else if(paperUpgrade){
-         GuiElementBuilder exoticPaper = GuiElementBuilder.from(MinecraftUtils.removeLore(ArcanaRegistry.EXOTIC_ARCANE_PAPER.getDefaultInstance()));
+         GuiElementBuilder exoticPaper = GuiElementBuilder.from(MinecraftUtils.removeLore(ArcanaRegistry.EXOTIC_ARCANE_PAPER.getDefaultInstance())).updateComponent(DataComponents.TOOLTIP_DISPLAY, TooltipDisplay.DEFAULT, ArcanaItemUtils::noSplitLines);
          setSlot(7, exoticPaper);
       }else{
          GuiElementBuilder essenceItem;
          if(bookshelves < 0){
-            essenceItem = new GuiElementBuilder(Items.ENDER_EYE).hideDefaultTooltip();
+            essenceItem = new GuiElementBuilder(Items.ENDER_EYE).hideDefaultTooltip().splitLines(false);
             essenceItem.setName((Component.literal("")
                   .append(Component.literal("Enlightened Enchantment").withStyle(ChatFormatting.DARK_AQUA))));
             essenceItem.addLoreLine(TextUtils.removeItalics((Component.literal("")
@@ -275,9 +277,9 @@ public class MidnightEnchanterGui extends PagedGui<MidnightEnchanterGui.EnchantE
                   .append(Component.literal("Regular Enchantment").withStyle(ChatFormatting.BLUE)))));
          }else{
             if(bookshelves == 0){
-               essenceItem = new GuiElementBuilder(Items.CHISELED_BOOKSHELF).hideDefaultTooltip().setCount(1);
+               essenceItem = new GuiElementBuilder(Items.CHISELED_BOOKSHELF).hideDefaultTooltip().splitLines(false).setCount(1);
             }else{
-               essenceItem = new GuiElementBuilder(Items.BOOKSHELF).hideDefaultTooltip().setCount(bookshelves);
+               essenceItem = new GuiElementBuilder(Items.BOOKSHELF).hideDefaultTooltip().splitLines(false).setCount(bookshelves);
             }
             essenceItem.setName((Component.literal("")
                   .append(Component.literal("Regular Enchantment").withStyle(ChatFormatting.BLUE))));
@@ -321,16 +323,16 @@ public class MidnightEnchanterGui extends PagedGui<MidnightEnchanterGui.EnchantE
       
       if(vanillaEnchantingMode){
          for(int i = 19; i < 26; i++){
-            GuiElementBuilder bgPane2 = GuiElementBuilder.from(GraphicalItem.withColor(GraphicalItem.PAGE_BG, ArcanaColors.DARK_COLOR)).hideDefaultTooltip();
+            GuiElementBuilder bgPane2 = GuiElementBuilder.from(GraphicalItem.withColor(GraphicalItem.PAGE_BG, ArcanaColors.DARK_COLOR)).hideDefaultTooltip().splitLines(false);
             bgPane2.setName(Component.empty()).hideTooltip();
             setSlot(i, bgPane2);
             setSlot(i + 9, bgPane2);
             setSlot(i + 18, bgPane2);
          }
-         setSlot(11, GuiElementBuilder.from(GraphicalItem.withColor(GraphicalItem.MENU_TOP_CONNECTOR, color)).hideDefaultTooltip().setName(name));
-         setSlot(20, GuiElementBuilder.from(GraphicalItem.withColor(GraphicalItem.MENU_VERTICAL, lapisLevel == 1 ? ArcanaColors.EQUAYUS_COLOR : color)).hideDefaultTooltip().setName(name));
-         setSlot(29, GuiElementBuilder.from(GraphicalItem.withColor(GraphicalItem.MENU_VERTICAL, lapisLevel == 2 ? ArcanaColors.EQUAYUS_COLOR : color)).hideDefaultTooltip().setName(name));
-         setSlot(38, GuiElementBuilder.from(GraphicalItem.withColor(GraphicalItem.MENU_VERTICAL, lapisLevel == 3 ? ArcanaColors.EQUAYUS_COLOR : color)).hideDefaultTooltip().setName(name));
+         setSlot(11, GuiElementBuilder.from(GraphicalItem.withColor(GraphicalItem.MENU_TOP_CONNECTOR, color)).hideDefaultTooltip().splitLines(false).setName(name));
+         setSlot(20, GuiElementBuilder.from(GraphicalItem.withColor(GraphicalItem.MENU_VERTICAL, lapisLevel == 1 ? ArcanaColors.EQUAYUS_COLOR : color)).hideDefaultTooltip().splitLines(false).setName(name));
+         setSlot(29, GuiElementBuilder.from(GraphicalItem.withColor(GraphicalItem.MENU_VERTICAL, lapisLevel == 2 ? ArcanaColors.EQUAYUS_COLOR : color)).hideDefaultTooltip().splitLines(false).setName(name));
+         setSlot(38, GuiElementBuilder.from(GraphicalItem.withColor(GraphicalItem.MENU_VERTICAL, lapisLevel == 3 ? ArcanaColors.EQUAYUS_COLOR : color)).hideDefaultTooltip().splitLines(false).setName(name));
          setSlot(47, GuiElementBuilder.from(GraphicalItem.withColor(GraphicalItem.MENU_BOTTOM_CONNECTOR, ArcanaColors.ARCANA_COLOR)).hideTooltip());
          
          RandomSource random = RandomSource.create();
@@ -345,7 +347,7 @@ public class MidnightEnchanterGui extends PagedGui<MidnightEnchanterGui.EnchantE
          for(int i = 0; i < enchPowers.length; i++){
             List<EnchantmentInstance> list;
             if(enchPowers[i] >= i + 1 && (list = this.generateEnchantments(getStack(), i, enchPowers[i], random, playerSeed)) != null && !list.isEmpty()){
-               GuiElementBuilder lapisItem = new GuiElementBuilder(Items.LAPIS_LAZULI).hideDefaultTooltip().setCount(i + 1);
+               GuiElementBuilder lapisItem = new GuiElementBuilder(Items.LAPIS_LAZULI).hideDefaultTooltip().splitLines(false).setCount(i + 1);
                lapisItem.setName((Component.literal("")
                      .append(Component.literal("Slot " + (i + 1)).withStyle(ChatFormatting.BLUE))));
                if(lapisLevel == i + 1){
@@ -370,7 +372,7 @@ public class MidnightEnchanterGui extends PagedGui<MidnightEnchanterGui.EnchantE
                for(int j = 0; j < list.size() && j < 5; j++){
                   EnchantmentInstance entry = list.get(j);
                   int slotInd = 21 + i * 9 + j;
-                  GuiElementBuilder enchantBook = new GuiElementBuilder(Items.ENCHANTED_BOOK).hideDefaultTooltip();
+                  GuiElementBuilder enchantBook = new GuiElementBuilder(Items.ENCHANTED_BOOK).hideDefaultTooltip().splitLines(false);
                   enchantBook.glow(false);
                   enchantBook.setName((Component.literal("")
                         .append(Enchantment.getFullname(entry.enchantment(), entry.level())).withStyle(ChatFormatting.AQUA)));
@@ -410,7 +412,7 @@ public class MidnightEnchanterGui extends PagedGui<MidnightEnchanterGui.EnchantE
       
       List<EnchantEntry> selected = getSelected();
       
-      GuiElementBuilder enchantItem = new GuiElementBuilder(Items.ENCHANTING_TABLE).hideDefaultTooltip();
+      GuiElementBuilder enchantItem = new GuiElementBuilder(Items.ENCHANTING_TABLE).hideDefaultTooltip().splitLines(false);
       if(paperUpgrade){
          enchantItem.setName((Component.literal("")
                .append(Component.literal("Enchant Exotic Arcane Paper").withStyle(ChatFormatting.LIGHT_PURPLE))));
@@ -523,7 +525,7 @@ public class MidnightEnchanterGui extends PagedGui<MidnightEnchanterGui.EnchantE
          buildPage();
       });
       
-      GuiElementBuilder xpItem = new GuiElementBuilder(Items.EXPERIENCE_BOTTLE).hideDefaultTooltip();
+      GuiElementBuilder xpItem = new GuiElementBuilder(Items.EXPERIENCE_BOTTLE).hideDefaultTooltip().splitLines(false);
       String costStr = bookshelves >= 0 && !paperUpgrade ? "Lapis" : "Essence";
       xpItem.setName((Component.literal("")
             .append(Component.literal("XP & " + costStr + " Cost").withStyle(ChatFormatting.GREEN))));

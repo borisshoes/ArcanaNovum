@@ -41,6 +41,7 @@ import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -72,7 +73,7 @@ public class RadiantFletchery extends ArcanaBlock implements MultiblockCore {
       categories = new ArcaneTomeGui.TomeFilter[]{ArcanaRarity.getTomeFilter(rarity), ArcaneTomeGui.TomeFilter.BLOCKS, ArcaneTomeGui.TomeFilter.FORGE};
       itemVersion = 0;
       vanillaItem = Items.FLETCHING_TABLE;
-      block = new RadiantFletcheryBlock(BlockBehaviour.Properties.of().noOcclusion().strength(2.5f, 1200.0f).sound(SoundType.WOOD));
+      block = new RadiantFletcheryBlock(BlockBehaviour.Properties.of().noOcclusion().strength(2.5f, 1200.0f).sound(BlockSoundSets.WOOD));
       item = new RadiantFletcheryItem(this.block);
       displayName = Component.translatableWithFallback("item." + MOD_ID + "." + ID, name).withStyle(ChatFormatting.BOLD, ChatFormatting.YELLOW);
       researchTasks = new ResourceKey[]{ResearchTasks.UNLOCK_RUNIC_MATRIX, ResearchTasks.ADVANCEMENT_SHOOT_ARROW, ResearchTasks.ADVANCEMENT_OL_BETSY, ResearchTasks.OBTAIN_TIPPED_ARROW, ResearchTasks.OBTAIN_SPECTRAL_ARROW, ResearchTasks.ADVANCEMENT_BREW_POTION, ResearchTasks.UNLOCK_STARLIGHT_FORGE};

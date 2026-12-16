@@ -8,15 +8,10 @@
     ALOAD 0
     GETFIELD net/minecraft/world/entity/animal/fish/AbstractFish$FishMoveControl.mob : Lnet/minecraft/world/entity/Mob;
     CHECKCAST net/minecraft/world/entity/animal/fish/AbstractFish
-    ALOAD 0
-    GETFIELD net/minecraft/world/entity/animal/fish/AbstractFish$FishMoveControl.mob : Lnet/minecraft/world/entity/Mob;
-    CHECKCAST net/minecraft/world/entity/animal/fish/AbstractFish
-    INVOKEVIRTUAL net/minecraft/world/entity/animal/fish/AbstractFish.getDeltaMovement ()Lnet/minecraft/world/phys/Vec3;
     DCONST_0
     LDC 0.005D
     DCONST_0
-    INVOKEVIRTUAL net/minecraft/world/phys/Vec3.add (DDD)Lnet/minecraft/world/phys/Vec3;
-    INVOKEVIRTUAL net/minecraft/world/entity/animal/fish/AbstractFish.setDeltaMovement (Lnet/minecraft/world/phys/Vec3;)V
+    INVOKEVIRTUAL net/minecraft/world/entity/animal/fish/AbstractFish.addDeltaMovement (DDD)V
    L0
     ALOAD 0
     GETFIELD net/minecraft/world/entity/animal/fish/AbstractFish$FishMoveControl.operation : Lnet/minecraft/world/entity/ai/control/MoveControl$Operation;
@@ -101,10 +96,6 @@
     ALOAD 0
     GETFIELD net/minecraft/world/entity/animal/fish/AbstractFish$FishMoveControl.mob : Lnet/minecraft/world/entity/Mob;
     CHECKCAST net/minecraft/world/entity/animal/fish/AbstractFish
-    ALOAD 0
-    GETFIELD net/minecraft/world/entity/animal/fish/AbstractFish$FishMoveControl.mob : Lnet/minecraft/world/entity/Mob;
-    CHECKCAST net/minecraft/world/entity/animal/fish/AbstractFish
-    INVOKEVIRTUAL net/minecraft/world/entity/animal/fish/AbstractFish.getDeltaMovement ()Lnet/minecraft/world/phys/Vec3;
     DCONST_0
     ALOAD 0
     GETFIELD net/minecraft/world/entity/animal/fish/AbstractFish$FishMoveControl.mob : Lnet/minecraft/world/entity/Mob;
@@ -118,8 +109,7 @@
     LDC 0.1D
     DMUL
     DCONST_0
-    INVOKEVIRTUAL net/minecraft/world/phys/Vec3.add (DDD)Lnet/minecraft/world/phys/Vec3;
-    INVOKEVIRTUAL net/minecraft/world/entity/animal/fish/AbstractFish.setDeltaMovement (Lnet/minecraft/world/phys/Vec3;)V
+    INVOKEVIRTUAL net/minecraft/world/entity/animal/fish/AbstractFish.addDeltaMovement (DDD)V
    L3
     DLOAD 2
     DCONST_0
@@ -161,5 +151,5 @@
     PUTFIELD net/minecraft/world/entity/animal/fish/AbstractFish.yBodyRot : F
    L5
     RETURN
-    MAXSTACK = 10
+    MAXSTACK = 9
     MAXLOCALS = 10

@@ -21,6 +21,8 @@ import net.borisshoes.borislib.utils.MinecraftUtils;
 import net.borisshoes.borislib.utils.TextUtils;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.dispenser.DispenseBehavior;
+import net.minecraft.core.dispenser.DispenseBehaviorIds;
 import net.minecraft.data.AtlasIds;
 import net.minecraft.nbt.*;
 import net.minecraft.network.chat.Component;
@@ -42,6 +44,9 @@ import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.EnchantmentInstance;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
+import net.minecraft.world.item.enchantment.Repairable;
+import net.minecraft.world.item.equipment.ArmorMaterial;
+import net.minecraft.world.item.equipment.ArmorType;
 import net.minecraft.world.item.equipment.Equippable;
 import net.minecraft.world.item.equipment.trim.ArmorTrim;
 import org.jetbrains.annotations.NotNull;
@@ -402,6 +407,19 @@ public abstract class ArcanaItem implements Comparable<ArcanaItem> {
    
    public Item.Properties getEquipmentArcanaItemComponents(){
       return getArcanaItemComponents().durability(8192).component(DataComponents.UNBREAKABLE, Unit.INSTANCE);
+   }
+   
+   public static Item.Properties dispensed(Item.Properties properties, ResourceKey<List<DispenseBehavior>> behavior){
+      return properties.delayedComponent(DataComponents.DISPENSE_BEHAVIOR, context -> context.get(behavior).orElse(null));
+   }
+   
+   public static Item.Properties humanoidArmorOptionalRepair(Item.Properties properties, ArmorMaterial material, ArmorType type){
+      return properties.durability(type.getDurability(material.durability()))
+            .attributes(material.createAttributes(type))
+            .enchantable(material.enchantmentValue())
+            .component(DataComponents.EQUIPPABLE, Equippable.builder(type.getSlot()).setEquipSound(material.equipSound()).setAsset(material.assetId()).build())
+            .dispensed(DispenseBehaviorIds.EQUIPMENT)
+            .delayedComponent(DataComponents.REPAIRABLE, context -> context.get(material.repairIngredient()).map(Repairable::new).orElse(null));
    }
    
    public static String getUUID(ItemStack item){

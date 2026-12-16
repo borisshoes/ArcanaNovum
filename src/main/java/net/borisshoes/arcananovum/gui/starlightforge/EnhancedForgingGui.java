@@ -26,7 +26,6 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.inventory.MenuType;
@@ -152,7 +151,7 @@ public class EnhancedForgingGui extends SimpleGui {
       setSlot(44, GuiElementBuilder.from(GraphicalItem.withColor(GraphicalItem.MENU_TOP, ArcanaColors.LAPIS_COLOR)).setName(Component.empty()).hideTooltip());
       setSlot(52, GuiElementBuilder.from(GraphicalItem.withColor(GraphicalItem.MENU_LEFT, ArcanaColors.LAPIS_COLOR)).setName(Component.empty()).hideTooltip());
       
-      GuiElementBuilder orderItem = GuiElementBuilder.from(Items.CLOCK.getDefaultInstance()).hideDefaultTooltip();
+      GuiElementBuilder orderItem = GuiElementBuilder.from(Items.CLOCK.getDefaultInstance()).hideDefaultTooltip().splitLines(false);
       orderItem.setName(Component.literal("Show Item Order").withStyle(ChatFormatting.YELLOW));
       orderItem.addLoreLine(TextUtils.removeItalics(Component.literal("").append(Component.literal("Click").withStyle(ChatFormatting.AQUA)).append(Component.literal(" to show the order of tiles.").withStyle(ChatFormatting.LIGHT_PURPLE))));
       orderItem.addLoreLine(Component.empty());
@@ -171,7 +170,7 @@ public class EnhancedForgingGui extends SimpleGui {
       });
       setSlot(8, orderItem);
       
-      GuiElementBuilder runItem = GuiElementBuilder.from(GraphicalItem.with(GraphicalItem.CONFIRM)).hideDefaultTooltip();
+      GuiElementBuilder runItem = GuiElementBuilder.from(GraphicalItem.with(GraphicalItem.CONFIRM)).hideDefaultTooltip().splitLines(false);
       runItem.setName(Component.literal("Activate Forge").withStyle(ChatFormatting.YELLOW));
       runItem.addLoreLine(TextUtils.removeItalics(Component.literal("").append(Component.literal("Click").withStyle(ChatFormatting.AQUA)).append(Component.literal(" to activate the forge.").withStyle(ChatFormatting.LIGHT_PURPLE))));
       if(showCodes){
@@ -210,7 +209,7 @@ public class EnhancedForgingGui extends SimpleGui {
       int tileCost = game.getTileChangeCost();
       int totalCost = game.getTotalCost();
       
-      GuiElementBuilder stardustItem = GuiElementBuilder.from(MinecraftUtils.removeLore(ArcanaRegistry.STARDUST.getDefaultInstance())).hideDefaultTooltip();
+      GuiElementBuilder stardustItem = GuiElementBuilder.from(MinecraftUtils.removeLore(ArcanaRegistry.STARDUST.getDefaultInstance())).hideDefaultTooltip().splitLines(false);
       stardustItem.setName(Component.literal("")
             .append(Component.literal("Requires ").withStyle(ChatFormatting.YELLOW))
             .append(Component.literal("" + totalCost).withStyle(ChatFormatting.GOLD))
@@ -244,7 +243,7 @@ public class EnhancedForgingGui extends SimpleGui {
       });
       setSlot(35, stardustItem);
       
-      GuiElementBuilder placementItem = GuiElementBuilder.from(GraphicalItem.with(this.selectedItem.displayElement)).hideDefaultTooltip();
+      GuiElementBuilder placementItem = GuiElementBuilder.from(GraphicalItem.with(this.selectedItem.displayElement)).hideDefaultTooltip().splitLines(false);
       placementItem.setName(Component.literal("")
             .append(Component.literal("Change tile to ").withStyle(ChatFormatting.YELLOW))
             .append(this.selectedItem.name));
@@ -259,7 +258,7 @@ public class EnhancedForgingGui extends SimpleGui {
       placementItem.addLoreLine(Component.literal(""));
       placementItem.addLoreLine(TextUtils.removeItalics(Component.literal("").append(Component.literal("Click or Right Click").withStyle(ChatFormatting.AQUA)).append(Component.literal(" to cycle tile types.").withStyle(ChatFormatting.LIGHT_PURPLE))));
       placementItem.addLoreLine(TextUtils.removeItalics(Component.literal("").append(Component.literal("Shift Click").withStyle(ChatFormatting.AQUA)).append(Component.literal(" a tile to convert it.").withStyle(ChatFormatting.LIGHT_PURPLE))));
-      placementItem.setCount(Mth.clamp(this.selectedItem.placementCost, 1, 99));
+      placementItem.setCount(Math.clamp(this.selectedItem.placementCost, 1, 99));
       placementItem.setCallback((clickType) -> {
          if(animated || endingAnim != -1) return;
          if(clickType.isRight){
@@ -532,7 +531,7 @@ enum EFItem {
    }
    
    public static GuiElementBuilder getGuiElement(EFItem item){
-      GuiElementBuilder elem = GuiElementBuilder.from(GraphicalItem.with(item.displayElement)).hideDefaultTooltip();
+      GuiElementBuilder elem = GuiElementBuilder.from(GraphicalItem.with(item.displayElement)).hideDefaultTooltip().splitLines(false);
       elem.setName(item.name);
       
       for(Component text : item.description){

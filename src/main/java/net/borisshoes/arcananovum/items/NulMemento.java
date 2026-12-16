@@ -712,7 +712,9 @@ public class NulMemento extends EnergyItem {
       public ItemStack getPolymerItemStack(ItemStack itemStack, TooltipFlag tooltipType, PacketContext context, HolderLookup.Provider lookup){
          ItemStack baseStack = super.getPolymerItemStack(itemStack, tooltipType, context, lookup);
          Equippable equippableComponent = baseStack.get(DataComponents.EQUIPPABLE);
-         Equippable newComp = Equippable.builder(equippableComponent.slot()).setEquipSound(equippableComponent.equipSound()).build();
+         Equippable.Builder newCompBuilder = Equippable.builder(equippableComponent.slot());
+         equippableComponent.equipSound().ifPresentOrElse(newCompBuilder::setEquipSound, newCompBuilder::noEquidSound);
+         Equippable newComp = newCompBuilder.build();
          baseStack.set(DataComponents.EQUIPPABLE, newComp);
          return baseStack;
       }

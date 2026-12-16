@@ -11,14 +11,17 @@ import net.borisshoes.arcananovum.blocks.astralgateway.GatewayState;
 import net.borisshoes.arcananovum.gui.WaystoneSlot;
 import net.borisshoes.arcananovum.gui.starlightforge.StardustSlot;
 import net.borisshoes.arcananovum.utils.ArcanaColors;
+import net.borisshoes.arcananovum.utils.ArcanaItemUtils;
 import net.borisshoes.borislib.gui.GraphicalItem;
 import net.borisshoes.borislib.utils.MinecraftUtils;
 import net.borisshoes.borislib.utils.TextUtils;
 import net.minecraft.ChatFormatting;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 
@@ -119,7 +122,7 @@ public class AstralGatewayGui extends SimpleGui {
          setSlot(1, forceClose);
       }else{
          GatewayMode mode = gateway.getBlockState().getValue(AstralGateway.AstralGatewayBlock.MODE);
-         GuiElementBuilder modeSwitch = new GuiElementBuilder();
+         GuiElementBuilder modeSwitch = new GuiElementBuilder().setComponent(DataComponents.TOOLTIP_DISPLAY, GraphicalItem.NO_SPLIT_TOOLTIP);
          modeSwitch.setName(Component.literal("Gateway Mode").withStyle(ChatFormatting.GREEN));
          modeSwitch.addLoreLine(Component.literal("Click ").withStyle(ChatFormatting.AQUA).append(Component.literal("to cycle the gateway mode").withStyle(ChatFormatting.DARK_PURPLE)));
          modeSwitch.addLoreLine(Component.literal("Shift Click ").withStyle(ChatFormatting.DARK_AQUA).append(Component.literal("to reverse-cycle the gateway mode").withStyle(ChatFormatting.DARK_PURPLE)));
@@ -150,7 +153,7 @@ public class AstralGatewayGui extends SimpleGui {
       long stardust = gateway.getStardust();
       int stardustPerMin = gateway.getStardustPerMinute();
       int openingStardust = gateway.getOpeningStardust();
-      GuiElementBuilder stardustCount = GuiElementBuilder.from(MinecraftUtils.removeLore(ArcanaRegistry.STARDUST.getDefaultInstance()));
+      GuiElementBuilder stardustCount = GuiElementBuilder.from(MinecraftUtils.removeLore(ArcanaRegistry.STARDUST.getDefaultInstance())).updateComponent(DataComponents.TOOLTIP_DISPLAY, TooltipDisplay.DEFAULT, ArcanaItemUtils::noSplitLines);
       stardustCount.setName(Component.literal("Stored Stardust: " + TextUtils.readableInt((int) Math.min(stardust, Integer.MAX_VALUE))).withStyle(ChatFormatting.GOLD));
       stardustCount.addLoreLine(Component.literal("Maintaining the Gateway takes ").withStyle(ChatFormatting.YELLOW)
             .append(Component.literal("" + stardustPerMin).withStyle(ChatFormatting.GOLD))
@@ -179,7 +182,7 @@ public class AstralGatewayGui extends SimpleGui {
          setSlot(4, slot);
       }else if(!hasFrame){
          clearSlot(4);
-         GuiElementBuilder frameFind = new GuiElementBuilder(Items.SPYGLASS).hideDefaultTooltip();
+         GuiElementBuilder frameFind = new GuiElementBuilder(Items.SPYGLASS).hideDefaultTooltip().splitLines(false);
          frameFind.setName(Component.literal("No Valid Frame").withStyle(ChatFormatting.RED));
          frameFind.addLoreLine(Component.literal("Click ").withStyle(ChatFormatting.AQUA).append(Component.literal("to have the Gateway search for a frame").withStyle(ChatFormatting.YELLOW)));
          frameFind.setCallback((type) -> {

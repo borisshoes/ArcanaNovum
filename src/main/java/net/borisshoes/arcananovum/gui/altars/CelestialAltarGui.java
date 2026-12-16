@@ -56,7 +56,7 @@ public class CelestialAltarGui extends SimpleGui {
          setSlot(i, menuItem.setName(Component.literal("Celestial Altar").withStyle(mode == 0 ? ChatFormatting.YELLOW : ChatFormatting.AQUA)));
       }
       
-      GuiElementBuilder cooldownItem = new GuiElementBuilder(Items.CLOCK).hideDefaultTooltip();
+      GuiElementBuilder cooldownItem = new GuiElementBuilder(Items.CLOCK).hideDefaultTooltip().splitLines(false);
       if(blockEntity.getCooldown() <= 0){
          cooldownItem.setName((Component.literal("")
                .append(Component.literal("Altar Ready").withStyle(ChatFormatting.YELLOW))));
@@ -70,7 +70,7 @@ public class CelestialAltarGui extends SimpleGui {
       
       ItemStack lightItem = new ItemStack(Items.LIGHT);
       lightItem.set(DataComponents.BLOCK_STATE, BlockItemStateProperties.EMPTY.with(BlockStateProperties.LEVEL, lightLvl[phase]));
-      GuiElementBuilder phaseItem = GuiElementBuilder.from(lightItem).hideDefaultTooltip();
+      GuiElementBuilder phaseItem = GuiElementBuilder.from(lightItem).hideDefaultTooltip().splitLines(false);
       
       if(mode == 0){
          String phaseStr = switch(phase){
@@ -126,7 +126,7 @@ public class CelestialAltarGui extends SimpleGui {
       setSlot(2, phaseItem);
       
       
-      GuiElementBuilder activateItem = new GuiElementBuilder(mode == 0 ? Items.GLOWSTONE : Items.SEA_LANTERN);
+      GuiElementBuilder activateItem = new GuiElementBuilder(mode == 0 ? Items.GLOWSTONE : Items.SEA_LANTERN).setComponent(DataComponents.TOOLTIP_DISPLAY, GraphicalItem.NO_SPLIT_TOOLTIP);
       Pair<Item, Integer> cost = CelestialAltarBlockEntity.getCost();
       activateItem.setName((Component.literal("")
             .append(Component.literal("Activate Altar").withStyle(mode == 0 ? ChatFormatting.GOLD : ChatFormatting.BLUE))));

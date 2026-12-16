@@ -5,6 +5,7 @@ import com.mojang.serialization.MapCodec;
 import eu.pb4.polymer.core.api.block.PolymerBlockUtils;
 import eu.pb4.polymer.core.api.entity.PolymerEntityUtils;
 import eu.pb4.polymer.core.api.item.PolymerCreativeModeTabUtils;
+import eu.pb4.polymer.core.api.utils.PolymerSyncedObject;
 import eu.pb4.polymer.resourcepack.api.PolymerResourcePackUtils;
 import eu.pb4.polymer.resourcepack.extras.api.ResourcePackExtras;
 import io.github.ladysnake.pal.AbilitySource;
@@ -34,6 +35,7 @@ import net.borisshoes.arcananovum.core.MultiblockCore;
 import net.borisshoes.arcananovum.core.polymer.BlockPartItem;
 import net.borisshoes.arcananovum.datagen.DefaultRecipeGenerator;
 import net.borisshoes.arcananovum.datastorage.ArcanaPlayerData;
+import net.borisshoes.arcananovum.dispenser.*;
 import net.borisshoes.arcananovum.effects.DeathWardEffect;
 import net.borisshoes.arcananovum.effects.EnsnarementEffect;
 import net.borisshoes.arcananovum.effects.GreaterInvisibilityEffect;
@@ -69,6 +71,8 @@ import net.minecraft.core.MappedRegistry;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.dispenser.DispenseBehavior;
+import net.minecraft.core.dispenser.DropItemDispenseBehavior;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -158,6 +162,16 @@ public class ArcanaRegistry {
    
    // Enchantments
    public static final ResourceKey<Enchantment> FATE_ANCHOR = ResourceKey.create(Registries.ENCHANTMENT, arcanaId("fate_anchor"));
+   
+   // Dispense Behaviors
+   public static final ResourceKey<List<DispenseBehavior>> AQUATIC_EVERSOURCE_DISPENSE_BEHAVIOR = ResourceKey.create(Registries.DISPENSE_BEHAVIOR, arcanaId("aquatic_eversource"));
+   public static final ResourceKey<List<DispenseBehavior>> MAGMATIC_EVERSOURCE_DISPENSE_BEHAVIOR = ResourceKey.create(Registries.DISPENSE_BEHAVIOR, arcanaId("magmatic_eversource"));
+   public static final ResourceKey<List<DispenseBehavior>> CINDERS_CHARM_DISPENSE_BEHAVIOR = ResourceKey.create(Registries.DISPENSE_BEHAVIOR, arcanaId("cinders_charm"));
+   public static final ResourceKey<List<DispenseBehavior>> WILD_GROWTH_CHARM_DISPENSE_BEHAVIOR = ResourceKey.create(Registries.DISPENSE_BEHAVIOR, arcanaId("wild_growth_charm"));
+   public static final ResourceKey<List<DispenseBehavior>> EVERLASTING_ROCKET_DISPENSE_BEHAVIOR = ResourceKey.create(Registries.DISPENSE_BEHAVIOR, arcanaId("everlasting_rocket"));
+   public static final ResourceKey<List<DispenseBehavior>> ESSENCE_EGG_DISPENSE_BEHAVIOR = ResourceKey.create(Registries.DISPENSE_BEHAVIOR, arcanaId("essence_egg"));
+   public static final ResourceKey<List<DispenseBehavior>> CONTAINMENT_CIRCLET_DISPENSE_BEHAVIOR = ResourceKey.create(Registries.DISPENSE_BEHAVIOR, arcanaId("containment_circlet"));
+   public static final ResourceKey<List<DispenseBehavior>> CHEST_TRANSLOCATOR_DISPENSE_BEHAVIOR = ResourceKey.create(Registries.DISPENSE_BEHAVIOR, arcanaId("chest_translocator"));
    
    public static final ResourceKey<? extends Registry<EquipmentAsset>> EQUIPMENT_ASSET_REGISTRY_KEY = ResourceKey.createRegistryKey(Identifier.withDefaultNamespace("equipment_asset"));
    
@@ -414,6 +428,16 @@ public class ArcanaRegistry {
    public static final MapCodec<? extends LootItemFunction> ARCANE_NOTES_LOOT_FUNCTION = registerLootFunction("arcane_notes", ArcaneNotesLootFunction.CODEC);
    public static final MapCodec<? extends LootItemFunction> ARCANA_BLOCK_ENTITY_LOOT_FUNCTION = registerLootFunction("arcana_block_entity", ArcanaBlockEntityLootFunction.CODEC);
    public static final MapCodec<? extends LootItemFunction> FOUND_ARCANA_ITEM_LOOT_FUNCTION = registerLootFunction("found_arcana_item", FoundArcanaItemLootFunction.CODEC);
+   
+   // Dispense Behavior Types
+   public static final MapCodec<? extends DispenseBehavior> AQUATIC_EVERSOURCE_DISPENSE_BEHAVIOR_TYPE = registerDispenseBehaviorType("aquatic_eversource", AquaticEversourceDispenseBehavior.MAP_CODEC);
+   public static final MapCodec<? extends DispenseBehavior> MAGMATIC_EVERSOURCE_DISPENSE_BEHAVIOR_TYPE = registerDispenseBehaviorType("magmatic_eversource", MagmaticEversourceDispenseBehavior.MAP_CODEC);
+   public static final MapCodec<? extends DispenseBehavior> CINDERS_CHARM_DISPENSE_BEHAVIOR_TYPE = registerDispenseBehaviorType("cinders_charm", CindersCharmDispenseBehavior.MAP_CODEC);
+   public static final MapCodec<? extends DispenseBehavior> WILD_GROWTH_CHARM_DISPENSE_BEHAVIOR_TYPE = registerDispenseBehaviorType("wild_growth_charm", WildGrowthCharmDispenseBehavior.MAP_CODEC);
+   public static final MapCodec<? extends DispenseBehavior> EVERLASTING_ROCKET_DISPENSE_BEHAVIOR_TYPE = registerDispenseBehaviorType("everlasting_rocket", EverlastingRocketDispenseBehavior.MAP_CODEC);
+   public static final MapCodec<? extends DispenseBehavior> ESSENCE_EGG_DISPENSE_BEHAVIOR_TYPE = registerDispenseBehaviorType("essence_egg", EssenceEggDispenseBehavior.MAP_CODEC);
+   public static final MapCodec<? extends DispenseBehavior> CONTAINMENT_CIRCLET_DISPENSE_BEHAVIOR_TYPE = registerDispenseBehaviorType("containment_circlet", ContainmentCircletDispenseBehavior.MAP_CODEC);
+   public static final MapCodec<? extends DispenseBehavior> CHEST_TRANSLOCATOR_DISPENSE_BEHAVIOR_TYPE = registerDispenseBehaviorType("chest_translocator", ChestTranslocatorDispenseBehavior.MAP_CODEC);
    
    // PlayerAbilityLib Identifiers
    public static final AbilitySource LEVITATION_HARNESS_ABILITY = Pal.getAbilitySource(arcanaId(LEVITATION_HARNESS.getId()), AbilitySource.CONSUMABLE);
@@ -753,6 +777,12 @@ public class ArcanaRegistry {
    
    private static MapCodec<? extends LootItemFunction> registerLootFunction(String id, MapCodec<? extends LootItemFunction> codec){
       return Registry.register(BuiltInRegistries.LOOT_FUNCTION_TYPE, arcanaId(id), codec);
+   }
+   
+   private static MapCodec<? extends DispenseBehavior> registerDispenseBehaviorType(String id, MapCodec<? extends DispenseBehavior> codec){
+      MapCodec<? extends DispenseBehavior> type = Registry.register(BuiltInRegistries.DISPENSE_BEHAVIOR_TYPE, arcanaId(id), codec);
+      PolymerSyncedObject.setSyncedObject(BuiltInRegistries.DISPENSE_BEHAVIOR_TYPE, type, (object, context) -> DropItemDispenseBehavior.MAP_CODEC);
+      return type;
    }
    
    private static LoginCallback registerCallback(LoginCallback callback){

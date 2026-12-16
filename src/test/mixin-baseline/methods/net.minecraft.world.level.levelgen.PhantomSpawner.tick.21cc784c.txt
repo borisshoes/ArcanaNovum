@@ -104,9 +104,10 @@
     GETSTATIC net/minecraft/stats/Stats.TIME_SINCE_REST : Lnet/minecraft/resources/Identifier;
     INVOKEVIRTUAL net/minecraft/stats/StatType.get (Ljava/lang/Object;)Lnet/minecraft/stats/Stat;
     INVOKEVIRTUAL net/minecraft/stats/ServerStatsCounter.getValue (Lnet/minecraft/stats/Stat;)I
+    I2L
     ICONST_1
     LDC 2147483647
-    INVOKESTATIC net/minecraft/util/Mth.clamp (III)I
+    INVOKESTATIC java/lang/Math.clamp (JII)I
     ISTORE 9
     SIPUSH 24000
     ISTORE 10

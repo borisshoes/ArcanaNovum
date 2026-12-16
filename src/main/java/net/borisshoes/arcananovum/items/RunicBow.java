@@ -188,7 +188,7 @@ public class RunicBow extends ArcanaItem {
                
                RunicArrow runicArrow = ArcanaItemUtils.identifyRunicArrow(arrowStack);
                if(runicArrow instanceof PhotonicArrows photonArrows){
-                  sound = SoundEvents.AMETHYST_BLOCK_HIT;
+                  sound = SoundEvents.AMETHYST_BLOCK.hitSound().orElseThrow().value();
                   volume = 1.2f;
                }
                

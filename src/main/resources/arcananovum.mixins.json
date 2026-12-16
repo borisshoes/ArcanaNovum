@@ -20,7 +20,6 @@
     "ConditionsMixin",
     "CreeperMixin",
     "DamageSourceMixin",
-    "DispenseItemBehaviorMixin",
     "EnchantmentHelperMixin",
     "EnchantmentMixin",
     "EntityAccessor",

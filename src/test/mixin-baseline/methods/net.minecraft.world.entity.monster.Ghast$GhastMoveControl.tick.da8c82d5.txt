@@ -64,9 +64,6 @@
     IFEQ L3
     ALOAD 0
     GETFIELD net/minecraft/world/entity/monster/Ghast$GhastMoveControl.mob : Lnet/minecraft/world/entity/Mob;
-    ALOAD 0
-    GETFIELD net/minecraft/world/entity/monster/Ghast$GhastMoveControl.mob : Lnet/minecraft/world/entity/Mob;
-    INVOKEVIRTUAL net/minecraft/world/entity/Mob.getDeltaMovement ()Lnet/minecraft/world/phys/Vec3;
     ALOAD 1
     INVOKEVIRTUAL net/minecraft/world/phys/Vec3.normalize ()Lnet/minecraft/world/phys/Vec3;
     ALOAD 0
@@ -78,8 +75,7 @@
     LDC 3.0D
     DDIV
     INVOKEVIRTUAL net/minecraft/world/phys/Vec3.scale (D)Lnet/minecraft/world/phys/Vec3;
-    INVOKEVIRTUAL net/minecraft/world/phys/Vec3.add (Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/world/phys/Vec3;
-    INVOKEVIRTUAL net/minecraft/world/entity/Mob.setDeltaMovement (Lnet/minecraft/world/phys/Vec3;)V
+    INVOKEVIRTUAL net/minecraft/world/entity/Mob.addDeltaMovement (Lnet/minecraft/world/phys/Vec3;)V
     GOTO L2
    L3
     ALOAD 0

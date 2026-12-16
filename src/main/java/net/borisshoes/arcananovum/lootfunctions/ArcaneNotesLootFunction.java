@@ -18,6 +18,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.storage.loot.LootContext;
+import net.minecraft.world.level.storage.loot.ValidationContext;
 import net.minecraft.world.level.storage.loot.functions.LootItemConditionalFunction;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 
@@ -58,6 +59,10 @@ public class ArcaneNotesLootFunction extends LootItemConditionalFunction {
    @Override
    public MapCodec<? extends LootItemConditionalFunction> codec(){
       return (MapCodec<ArcaneNotesLootFunction>) ArcanaRegistry.ARCANE_NOTES_LOOT_FUNCTION;
+   }
+   
+   @Override
+   protected void validateCustom(ValidationContext context){
    }
    
    @Override

@@ -1,6 +1,5 @@
 package net.borisshoes.arcananovum.callbacks;
 
-import net.minecraft.util.Mth;
 import net.minecraft.network.chat.Component;
 import net.minecraft.data.AtlasIds;
 import net.minecraft.ChatFormatting;
@@ -35,7 +34,7 @@ public class VengeanceTotemTimerCallback extends TickTimerCallback {
       ServerPlayer player1 = player.level().getServer().getPlayerList().getPlayer(player.getUUID());
       if(player1 == null) return;
       int segments = 10;
-      int filled = Mth.clamp((int) Math.ceil((double) segments * getTimer() / duration), 0, segments);
+      int filled = Math.clamp((int) Math.ceil((double) segments * getTimer() / duration), 0, segments);
       player1.sendSystemMessage(Component.literal("")
             .append(MinecraftUtils.getAtlasedTexture(AtlasIds.ITEMS, ArcanaRegistry.arcanaId("item/" + TotemOfVengeance.ID)))
             .append(Component.literal(" " + "█".repeat(filled)).withStyle(ChatFormatting.DARK_RED))

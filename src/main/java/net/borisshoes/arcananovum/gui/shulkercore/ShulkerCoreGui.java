@@ -60,7 +60,7 @@ public class ShulkerCoreGui extends SimpleGui implements ContainerWatcher {
       setSlot(4, pane.setName(Component.literal(paneText).withStyle(textColor)));
       
       setUpdating();
-      setSlot(2, new Slot(inv, 0, 0, 0));
+      setSlot(2, new Slot(inv, 0, 0, 0, Slot.Section.CONTAINER));
       if(hasStone){
          CompoundTag stoneData = ArcanaItem.getCompoundProperty(item, ShulkerCore.STONE_DATA_TAG);
          ItemStack stone;

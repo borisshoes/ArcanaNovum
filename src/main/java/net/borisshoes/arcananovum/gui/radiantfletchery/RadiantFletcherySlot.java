@@ -12,7 +12,7 @@ public class RadiantFletcherySlot extends Slot {
    private final int mode; // 0 - arrow, 1 - potion, 2 - output
    
    public RadiantFletcherySlot(Container inventory, int index, int x, int y, int mode){
-      super(inventory, index, x, y);
+      super(inventory, index, x, y, Slot.Section.INPUT);
       this.mode = mode;
    }
    

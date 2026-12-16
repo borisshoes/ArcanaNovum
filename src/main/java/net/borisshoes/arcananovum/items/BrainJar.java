@@ -32,7 +32,6 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.util.Mth;
 import net.minecraft.world.Container;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -331,7 +330,7 @@ public class BrainJar extends EnergyItem implements GeomanticStele.Interaction {
             int repairAmount = (int) Math.ceil((EnchantmentHelper.modifyDurabilityToRepairFromXp(world, tool, 1) * repairMod));
             if(durability <= 0 || !tool.isDamageableItem())
                continue;
-            int newDura = Mth.clamp(durability - repairAmount, 0, Integer.MAX_VALUE);
+            int newDura = Math.clamp(durability - repairAmount, 0, Integer.MAX_VALUE);
             if(tools.get(tool) != null){
                ArcanaAchievements.progress(tools.get(tool), ArcanaAchievements.CERTIFIED_REPAIR, durability - newDura);
                ArcanaNovum.data(tools.get(tool)).addXP(ArcanaNovum.CONFIG.getInt(ArcanaConfig.XP_BRAIN_JAR_MEND_PER_XP));
@@ -406,7 +405,7 @@ public class BrainJar extends EnergyItem implements GeomanticStele.Interaction {
                   int repairAmount = (int) Math.ceil(EnchantmentHelper.modifyDurabilityToRepairFromXp(player.level(), tool, 1) * repairMod);
                   if(durability <= 0 || !tool.isDamageableItem())
                      continue;
-                  int newDura = Mth.clamp(durability - repairAmount, 0, Integer.MAX_VALUE);
+                  int newDura = Math.clamp(durability - repairAmount, 0, Integer.MAX_VALUE);
                   ArcanaAchievements.progress(player, ArcanaAchievements.CERTIFIED_REPAIR, durability - newDura);
                   addEnergy(stack, -1);
                   ArcanaNovum.data(player).addXP(ArcanaNovum.CONFIG.getInt(ArcanaConfig.XP_BRAIN_JAR_MEND_PER_XP));

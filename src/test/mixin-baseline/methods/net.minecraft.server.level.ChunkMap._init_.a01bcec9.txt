@@ -69,7 +69,9 @@
     INVOKESPECIAL it/unimi/dsi/fastutil/longs/LongLinkedOpenHashSet.<init> ()V
     PUTFIELD net/minecraft/server/level/ChunkMap.chunksToEagerlySave : Lit/unimi/dsi/fastutil/longs/LongSet;
     ALOAD 0
-    INVOKESTATIC com/google/common/collect/Queues.newConcurrentLinkedQueue ()Ljava/util/concurrent/ConcurrentLinkedQueue;
+    NEW java/util/concurrent/ConcurrentLinkedQueue
+    DUP
+    INVOKESPECIAL java/util/concurrent/ConcurrentLinkedQueue.<init> ()V
     PUTFIELD net/minecraft/server/level/ChunkMap.unloadQueue : Ljava/util/Queue;
     ALOAD 0
     NEW java/util/concurrent/atomic/AtomicInteger
@@ -90,43 +92,20 @@
     ALOAD 1
     INVOKEVIRTUAL net/minecraft/server/level/ServerLevel.getSeed ()J
     LSTORE 15
-    ALOAD 8
-    INSTANCEOF net/minecraft/world/level/levelgen/NoiseBasedChunkGenerator
-    IFEQ L0
-    ALOAD 8
-    CHECKCAST net/minecraft/world/level/levelgen/NoiseBasedChunkGenerator
-    ASTORE 17
     ALOAD 0
     ALOAD 14
     GETSTATIC net/minecraft/core/registries/Registries.NOISE : Lnet/minecraft/resources/ResourceKey;
-    INVOKEINTERFACE net/minecraft/core/RegistryAccess.lookupOrThrow (Lnet/minecraft/resources/ResourceKey;)Lnet/minecraft/core/Registry; (itf)
+    INVOKEINTERFACE net/minecraft/core/HolderLookup$Provider.lookupOrThrow (Lnet/minecraft/resources/ResourceKey;)Lnet/minecraft/core/HolderLookup$RegistryLookup; (itf)
     LLOAD 15
-    ALOAD 17
-    INVOKEVIRTUAL net/minecraft/world/level/levelgen/NoiseBasedChunkGenerator.generatorSettings ()Lnet/minecraft/core/Holder;
-    INVOKEINTERFACE net/minecraft/core/Holder.value ()Ljava/lang/Object; (itf)
-    CHECKCAST net/minecraft/world/level/levelgen/NoiseGeneratorSettings
-    INVOKESTATIC net/minecraft/world/level/levelgen/RandomState.create (Lnet/minecraft/core/HolderGetter;JLnet/minecraft/world/level/levelgen/NoiseGeneratorSettings;)Lnet/minecraft/world/level/levelgen/RandomState;
+    ALOAD 8
+    ALOAD 1
+    INVOKESTATIC net/minecraft/world/level/levelgen/RandomState.createForGenerator (Lnet/minecraft/core/HolderGetter;JLnet/minecraft/world/level/chunk/ChunkGenerator;Lnet/minecraft/world/level/LevelHeightAccessor;)Lnet/minecraft/world/level/levelgen/RandomState;
     PUTFIELD net/minecraft/server/level/ChunkMap.randomState : Lnet/minecraft/world/level/levelgen/RandomState;
-    GOTO L1
-   L0
-    ALOAD 0
-    ALOAD 14
-    GETSTATIC net/minecraft/core/registries/Registries.NOISE : Lnet/minecraft/resources/ResourceKey;
-    INVOKEINTERFACE net/minecraft/core/RegistryAccess.lookupOrThrow (Lnet/minecraft/resources/ResourceKey;)Lnet/minecraft/core/Registry; (itf)
-    LLOAD 15
-    ICONST_0
-    GETSTATIC net/minecraft/world/level/block/Blocks.STONE : Lnet/minecraft/world/level/block/Block;
-    INVOKEVIRTUAL net/minecraft/world/level/block/Block.defaultBlockState ()Lnet/minecraft/world/level/block/state/BlockState;
-    BIPUSH 63
-    INVOKESTATIC net/minecraft/world/level/levelgen/NoiseRouterData.none ()Lnet/minecraft/world/level/levelgen/NoiseRouter;
-    INVOKESTATIC net/minecraft/world/level/levelgen/RandomState.create (Lnet/minecraft/core/HolderGetter;JZLnet/minecraft/world/level/block/state/BlockState;ILnet/minecraft/world/level/levelgen/NoiseRouter;)Lnet/minecraft/world/level/levelgen/RandomState;
-    PUTFIELD net/minecraft/server/level/ChunkMap.randomState : Lnet/minecraft/world/level/levelgen/RandomState;
-   L1
     ALOAD 0
     ALOAD 8
     ALOAD 14
     GETSTATIC net/minecraft/core/registries/Registries.STRUCTURE_SET : Lnet/minecraft/resources/ResourceKey;
-    INVOKEINTERFACE net/minecraft/core/RegistryAccess.lookupOrThrow (Lnet/minecraft/resources/ResourceKey;)Lnet/minecraft/core/Registry; (itf)
+    INVOKEINTERFACE net/minecraft/core/HolderLookup$Provider.lookupOrThrow (Lnet/minecraft/resources/ResourceKey;)Lnet/minecraft/core/HolderLookup$RegistryLookup; (itf)
     ALOAD 0
     GETFIELD net/minecraft/server/level/ChunkMap.randomState : Lnet/minecraft/world/level/levelgen/RandomState;
     LLOAD 15
@@ -208,9 +187,7 @@
     ILOAD 12
     ALOAD 14
     ALOAD 1
-    INVOKEVIRTUAL net/minecraft/server/level/ServerLevel.getServer ()Lnet/minecraft/server/MinecraftServer;
-    ALOAD 1
-    INVOKESPECIAL net/minecraft/world/entity/ai/village/poi/PoiManager.<init> (Lnet/minecraft/world/level/chunk/storage/RegionStorageInfo;Ljava/nio/file/Path;Lcom/mojang/datafixers/DataFixer;ZLnet/minecraft/core/RegistryAccess;Lnet/minecraft/world/level/chunk/storage/ChunkIOErrorReporter;Lnet/minecraft/world/level/LevelHeightAccessor;)V
+    INVOKESPECIAL net/minecraft/world/entity/ai/village/poi/PoiManager.<init> (Lnet/minecraft/world/level/chunk/storage/RegionStorageInfo;Ljava/nio/file/Path;Lcom/mojang/datafixers/DataFixer;ZLnet/minecraft/core/HolderGetter$Provider;Lnet/minecraft/server/level/ServerLevel;)V
     PUTFIELD net/minecraft/server/level/ChunkMap.poiManager : Lnet/minecraft/world/entity/ai/village/poi/PoiManager;
     ALOAD 0
     ILOAD 11
@@ -237,5 +214,5 @@
     INVOKESPECIAL net/minecraft/world/level/chunk/status/WorldGenContext.<init> (Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/level/chunk/ChunkGenerator;Lnet/minecraft/world/level/levelgen/structure/templatesystem/StructureTemplateManager;Lnet/minecraft/server/level/ThreadedLevelLightEngine;Ljava/util/concurrent/Executor;Lnet/minecraft/world/level/chunk/LevelChunk$UnsavedListener;)V
     PUTFIELD net/minecraft/server/level/ChunkMap.worldGenContext : Lnet/minecraft/world/level/chunk/status/WorldGenContext;
     RETURN
-    MAXSTACK = 10
+    MAXSTACK = 9
     MAXLOCALS = 19

@@ -14,7 +14,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityReference;
@@ -316,8 +315,8 @@ public class DragonAbilities {
          ArrayList<BlockPos> poses = makeSpawnLocations(goons.length,50,endWorld);
          for(int i=0;i<goons.length;i++){
             goons[i] = new Enderman(EntityTypes.ENDERMAN, endWorld);
-            goons[i].getAttribute(Attributes.MAX_HEALTH).setBaseValue(Mth.clamp(20 + 4*nearbyPlayers300.size(),40,100));
-            goons[i].setHealth(Mth.clamp(20 + 4*nearbyPlayers300.size(),40,100));
+            goons[i].getAttribute(Attributes.MAX_HEALTH).setBaseValue(Math.clamp(20 + 4*nearbyPlayers300.size(),40,100));
+            goons[i].setHealth(Math.clamp(20 + 4*nearbyPlayers300.size(),40,100));
             goons[i].getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(8f);
             BlockPos pos = poses.get(i);
             goons[i].setPosRaw(pos.getX(),pos.getY(),pos.getZ());

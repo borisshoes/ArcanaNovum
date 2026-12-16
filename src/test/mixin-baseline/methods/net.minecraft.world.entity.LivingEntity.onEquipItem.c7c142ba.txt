@@ -34,27 +34,20 @@
     INVOKEVIRTUAL net/minecraft/world/item/equipment/Equippable.slot ()Lnet/minecraft/world/entity/EquipmentSlot;
     IF_ACMPNE L4
     ALOAD 0
-    INVOKEVIRTUAL net/minecraft/world/entity/LivingEntity.level ()Lnet/minecraft/world/level/Level;
-    ACONST_NULL
-    ALOAD 0
-    INVOKEVIRTUAL net/minecraft/world/entity/LivingEntity.getX ()D
-    ALOAD 0
-    INVOKEVIRTUAL net/minecraft/world/entity/LivingEntity.getY ()D
-    ALOAD 0
-    INVOKEVIRTUAL net/minecraft/world/entity/LivingEntity.getZ ()D
-    ALOAD 0
     ALOAD 1
-    ALOAD 3
     ALOAD 4
-    INVOKEVIRTUAL net/minecraft/world/entity/LivingEntity.getEquipSound (Lnet/minecraft/world/entity/EquipmentSlot;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/equipment/Equippable;)Lnet/minecraft/core/Holder;
+    INVOKEVIRTUAL net/minecraft/world/entity/LivingEntity.getEquipSound (Lnet/minecraft/world/entity/EquipmentSlot;Lnet/minecraft/world/item/equipment/Equippable;)Ljava/util/Optional;
     ALOAD 0
-    INVOKEVIRTUAL net/minecraft/world/entity/LivingEntity.getSoundSource ()Lnet/minecraft/sounds/SoundSource;
-    FCONST_1
-    FCONST_1
-    ALOAD 0
-    GETFIELD net/minecraft/world/entity/LivingEntity.random : Lnet/minecraft/util/RandomSource;
-    INVOKEINTERFACE net/minecraft/util/RandomSource.nextLong ()J (itf)
-    INVOKEVIRTUAL net/minecraft/world/level/Level.playSeededSound (Lnet/minecraft/world/entity/Entity;DDDLnet/minecraft/core/Holder;Lnet/minecraft/sounds/SoundSource;FFJ)V
+    INVOKEDYNAMIC accept(Lnet/minecraft/world/entity/LivingEntity;)Ljava/util/function/Consumer; [
+      // handle kind 0x6 : INVOKESTATIC
+      java/lang/invoke/LambdaMetafactory.metafactory(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+      // arguments:
+      (Ljava/lang/Object;)V,
+      // handle kind 0x5 : INVOKEVIRTUAL
+      net/minecraft/world/entity/LivingEntity.lambda$onEquipItem$0(Lnet/minecraft/core/Holder;)V,
+      (Lnet/minecraft/core/Holder;)V
+    ]
+    INVOKEVIRTUAL java/util/Optional.ifPresent (Ljava/util/function/Consumer;)V
    L4
     ALOAD 0
     ALOAD 1
@@ -71,5 +64,5 @@
     INVOKEVIRTUAL net/minecraft/world/entity/LivingEntity.gameEvent (Lnet/minecraft/core/Holder;)V
    L5
     RETURN
-    MAXSTACK = 14
+    MAXSTACK = 3
     MAXLOCALS = 5

@@ -212,7 +212,7 @@ public class ContainmentCirclet extends ArcanaItem {
    
    public class ContainmentCircletItem extends ArcanaPolymerItem {
       public ContainmentCircletItem(){
-         super(getThis());
+         super(getThis(), dispensed(getArcanaItemComponents(), ArcanaRegistry.CONTAINMENT_CIRCLET_DISPENSE_BEHAVIOR));
       }
       
       @Override

@@ -9,7 +9,7 @@ import net.minecraft.world.item.enchantment.EnchantmentHelper;
 public class MidnightEnchanterSlot extends Slot {
    
    public MidnightEnchanterSlot(Container inventory, int index, int x, int y){
-      super(inventory, index, x, y);
+      super(inventory, index, x, y, Slot.Section.INPUT);
    }
    
    @Override

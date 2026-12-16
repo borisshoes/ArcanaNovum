@@ -259,8 +259,7 @@ public class LevitationHarness extends EnergyItem {
    
    public class LevitationHarnessItem extends ArcanaPolymerItem {
       public LevitationHarnessItem(){
-         super(getThis(), getEquipmentArcanaItemComponents()
-               .humanoidArmor(ArcanaRegistry.NON_PROTECTIVE_ARMOR_MATERIAL, ArmorType.CHESTPLATE)
+         super(getThis(), humanoidArmorOptionalRepair(getEquipmentArcanaItemComponents(), ArcanaRegistry.NON_PROTECTIVE_ARMOR_MATERIAL, ArmorType.CHESTPLATE)
                .component(DataComponents.DYED_COLOR, new DyedItemColor(0x966996))
          );
       }
@@ -271,7 +270,9 @@ public class LevitationHarness extends EnergyItem {
          Equippable equippableComponent = baseStack.get(DataComponents.EQUIPPABLE);
          ArcanaSkin skin = ArcanaItem.getSkin(itemStack, context);
          Identifier modelId = skin != null && skin.hasEquipmentAsset() ? skin.getModelId() : ArcanaRegistry.arcanaId(ID);
-         Equippable newComp = Equippable.builder(equippableComponent.slot()).setEquipSound(equippableComponent.equipSound()).setAsset(ResourceKey.create(EQUIPMENT_ASSET_REGISTRY_KEY, modelId)).build();
+         Equippable.Builder newCompBuilder = Equippable.builder(equippableComponent.slot()).setAsset(ResourceKey.create(EQUIPMENT_ASSET_REGISTRY_KEY, modelId));
+         equippableComponent.equipSound().ifPresentOrElse(newCompBuilder::setEquipSound, newCompBuilder::noEquidSound);
+         Equippable newComp = newCompBuilder.build();
          baseStack.set(DataComponents.EQUIPPABLE, newComp);
          return baseStack;
       }

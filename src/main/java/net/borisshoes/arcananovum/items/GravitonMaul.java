@@ -44,7 +44,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.BlockTags;
-import net.minecraft.util.Mth;
 import net.minecraft.world.Container;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -244,7 +243,7 @@ public class GravitonMaul extends ArcanaItem {
          drops.addAll(Block.getDrops(world.getBlockState(blockPos), serverWorld, blockPos, null, player, veinAxe));
          world.destroyBlock(blockPos, false, player);
          if(type instanceof DropExperienceBlock experienceBlock){
-            experienceBlock.spawnAfterBreak(world.getBlockState(blockPos), serverWorld, pos, veinAxe, true);
+            experienceBlock.spawnAfterBreak(world.getBlockState(blockPos), serverWorld, pos, veinAxe, true, player);
          }
       }
       for(ItemStack stack : drops){
@@ -353,14 +352,14 @@ public class GravitonMaul extends ArcanaItem {
          if(player.onGround()){
             if(player.getTicksUsingItem() >= 11){
                double rangePerSpeed = ArcanaNovum.CONFIG.getDouble(ArcanaConfig.GRAVITON_MAUL_SLAM_RANGE_PER_SPEED);
-               double impactVel = -Mth.clamp(BorisLib.PLAYER_MOVEMENT_TRACKER.get(player).velocity().y(), -3, -0.5);
+               double impactVel = -Math.clamp(BorisLib.PLAYER_MOVEMENT_TRACKER.get(player).velocity().y(), -3, -0.5);
                double radius = 3 + rangePerSpeed * impactVel; // 3.5 - 6 block range
                float dmgPerSpeed = ArcanaNovum.CONFIG.getFloat(ArcanaConfig.GRAVITON_MAUL_SLAM_DMG_PER_SPEED);
                float dmg = (float) (2f + dmgPerSpeed * impactVel);
                double totalDmg = 0;
                for(Entity affectedEntity : getAffectedEntities(player, false, radius)){
                   Vec3 diff = player.position().subtract(affectedEntity.position());
-                  double multiplier = Mth.clamp(diff.length() * .2, .03, 2);
+                  double multiplier = Math.clamp(diff.length() * .2, .03, 2);
                   Vec3 motion = diff.normalize().multiply(-multiplier, 0, -multiplier).add(0, radius * 0.15, 0);
                   affectedEntity.push(motion.x, motion.y, motion.z);
                   if(affectedEntity instanceof ServerPlayer affectedPlayer){
@@ -393,7 +392,7 @@ public class GravitonMaul extends ArcanaItem {
          
          for(Entity affectedEntity : getAffectedEntities(player, false, vortexRange)){
             Vec3 diff = affectedEntity.position().subtract(player.position().add(0, 0.1, 0));
-            double multiplier = Mth.clamp(diff.length() * vortexSuck, .03, 2);
+            double multiplier = Math.clamp(diff.length() * vortexSuck, .03, 2);
             Vec3 motion = diff.add(0, 0, 0).normalize().scale(-multiplier);
             affectedEntity.setDeltaMovement(motion.x, motion.y, motion.z);
             if(affectedEntity instanceof ServerPlayer affectedPlayer){

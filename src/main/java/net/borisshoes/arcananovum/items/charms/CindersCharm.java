@@ -3,6 +3,7 @@ package net.borisshoes.arcananovum.items.charms;
 import com.mojang.datafixers.util.Pair;
 import net.borisshoes.arcananovum.ArcanaConfig;
 import net.borisshoes.arcananovum.ArcanaNovum;
+import net.borisshoes.arcananovum.ArcanaRegistry;
 import net.borisshoes.arcananovum.achievements.ArcanaAchievements;
 import net.borisshoes.arcananovum.augments.ArcanaAugments;
 import net.borisshoes.arcananovum.blocks.GeomanticStele;
@@ -590,7 +591,7 @@ public class CindersCharm extends EnergyItem implements LeftClickItem, Geomantic
    
    public class CindersCharmItem extends ArcanaPolymerItem {
       public CindersCharmItem(){
-         super(getThis());
+         super(getThis(), dispensed(getArcanaItemComponents(), ArcanaRegistry.CINDERS_CHARM_DISPENSE_BEHAVIOR));
       }
       
       @Override

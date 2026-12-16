@@ -60,6 +60,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.CustomModelData;
+import net.minecraft.world.item.component.FireworkExplosion;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -68,6 +69,7 @@ import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTypes;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -109,7 +111,7 @@ public class EnderCrate extends ArcanaBlock {
       categories = new ArcaneTomeGui.TomeFilter[]{ArcanaRarity.getTomeFilter(rarity), ArcaneTomeGui.TomeFilter.BLOCKS};
       itemVersion = 0;
       vanillaItem = Items.ENDER_CHEST;
-      block = new EnderCrateBlock(BlockBehaviour.Properties.of().noOcclusion().requiresCorrectToolForDrops().strength(4.0f, 1200.0f).sound(SoundType.WOOD));
+      block = new EnderCrateBlock(BlockBehaviour.Properties.of().noOcclusion().requiresCorrectToolForDrops().strength(4.0f, 1200.0f).sound(BlockSoundSets.WOOD));
       item = new EnderCrateItem(block);
       displayName = Component.translatableWithFallback("item." + MOD_ID + "." + ID, name).withStyle(ChatFormatting.BOLD, ChatFormatting.LIGHT_PURPLE);
       researchTasks = new ResourceKey[]{ResearchTasks.OBTAIN_EYE_OF_ENDER, ResearchTasks.USE_ENDER_CHEST};
@@ -338,7 +340,7 @@ public class EnderCrate extends ArcanaBlock {
       
       @Override
       protected FluidState getFluidState(BlockState blockState){
-         return blockState.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(blockState);
+         return blockState.getValue(WATERLOGGED) ? Fluids.WATER.getSource() : super.getFluidState(blockState);
       }
       
       @Override
@@ -514,7 +516,7 @@ public class EnderCrate extends ArcanaBlock {
             if(color == null){
                text.append(Component.literal("░").withColor(0xc7fcfb));
             }else{
-               text.append(Component.literal("█").withColor(color.getFireworkColor()));
+               text.append(Component.literal("█").withColor(FireworkExplosion.defaultFireworkTint(color)));
             }
          }
          

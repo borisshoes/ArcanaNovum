@@ -18,7 +18,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.phys.BlockHitResult;
@@ -73,7 +72,7 @@ public class SmokeArrows extends RunicArrow {
          float percentage = MinecraftUtils.getArrowPercentage(arrow);
          double maxRange = ArcanaNovum.CONFIG.getDouble(ArcanaConfig.SMOKE_ARROW_RANGE_MAX);
          double minRange = ArcanaNovum.CONFIG.getDouble(ArcanaConfig.SMOKE_ARROW_RANGE_MIN);
-         float range = (float) Mth.clamp(percentage * maxRange, minRange, maxRange);
+         float range = (float) Math.clamp(percentage * maxRange, minRange, Math.max(minRange, maxRange));
          int gasLvl = arrow.getAugment(ArcanaAugments.TEAR_GAS);
          ArcanaRegistry.AREA_EFFECTS.getValue(ArcanaRegistry.SMOKE_ARROW_AREA_EFFECT_TRACKER.getId()).addSource(SmokeArrowAreaEffectTracker.source(arrow.getOwner(), entityHitResult.getEntity(), null, null, range, gasLvl));
       }
@@ -85,7 +84,7 @@ public class SmokeArrows extends RunicArrow {
          float percentage = MinecraftUtils.getArrowPercentage(arrow);
          double maxRange = ArcanaNovum.CONFIG.getDouble(ArcanaConfig.SMOKE_ARROW_RANGE_MAX);
          double minRange = ArcanaNovum.CONFIG.getDouble(ArcanaConfig.SMOKE_ARROW_RANGE_MIN);
-         float range = (float) Mth.clamp(percentage * maxRange, minRange, maxRange);
+         float range = (float) Math.clamp(percentage * maxRange, minRange, Math.max(minRange, maxRange));
          int gasLvl = arrow.getAugment(ArcanaAugments.TEAR_GAS);
          ArcanaRegistry.AREA_EFFECTS.getValue(ArcanaRegistry.SMOKE_ARROW_AREA_EFFECT_TRACKER.getId()).addSource(SmokeArrowAreaEffectTracker.source(arrow.getOwner(), null, blockHitResult.getBlockPos(), serverWorld, range, gasLvl));
       }

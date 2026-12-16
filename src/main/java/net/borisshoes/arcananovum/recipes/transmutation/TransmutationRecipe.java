@@ -153,6 +153,6 @@ public abstract class TransmutationRecipe {
       boolean matches = reagent.stream().anyMatch(e ->
             ((e.left().isPresent() && stack.is(e.left().get())) || (e.right().isPresent() && stack.is(e.right().get()))));
       if(!matches) return null;
-      return stack.copyWithCount(Mth.ceil(Mth.clamp(count * costMod, 1, stack.getMaxStackSize())));
+      return stack.copyWithCount(Mth.ceil(Math.clamp(count * costMod, 1, stack.getMaxStackSize())));
    }
 }

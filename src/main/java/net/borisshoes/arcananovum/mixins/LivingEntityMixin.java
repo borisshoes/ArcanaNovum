@@ -47,7 +47,6 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.stats.Stats;
 import net.minecraft.tags.DamageTypeTags;
-import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.CombatEntry;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
@@ -77,6 +76,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Optional;
 import java.util.function.Consumer;
 
 import static net.borisshoes.arcananovum.ArcanaRegistry.arcanaId;
@@ -138,8 +138,9 @@ public abstract class LivingEntityMixin {
       VengeanceTotemTimerCallback.onEntityDeath((LivingEntity) (Object) this);
    }
    
-   @ModifyExpressionValue(method = "applyItemBlocking", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/component/BlocksAttacks;resolveBlockedDamage(Lnet/minecraft/world/damagesource/DamageSource;FD)F"))
-   private float arcananovum$whiteDwarfBlock(float original, ServerLevel world, DamageSource source, float damage, @Local ItemStack blockStack){
+   // Ordinal 1 is the real block. Ordinal 0 only checks whether a zero damage hit from a knockback weapon was blocked
+   @ModifyExpressionValue(method = "applyItemBlocking", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/component/BlocksAttacks;resolveBlockedDamage(Lnet/minecraft/world/damagesource/DamageSource;FD)Ljava/util/Optional;", ordinal = 1))
+   private Optional<Float> arcananovum$whiteDwarfBlock(Optional<Float> original, ServerLevel world, DamageSource source, float damage, @Local ItemStack blockStack){
       LivingEntity entity = (LivingEntity) (Object) this;
       ItemStack mainhand = entity.getMainHandItem();
       if(!(ArcanaItemUtils.identifyItem(mainhand) instanceof BinaryBlades blades)) return original;
@@ -147,21 +148,22 @@ public abstract class LivingEntityMixin {
       if(whiteDwarf < 1) return original;
       int energy = EnergyItem.getEnergy(mainhand);
       float damagePerEnergy = ArcanaNovum.CONFIG.getFloat(ArcanaConfig.BINARY_BLADES_WHITE_DWARF_DMG_PER_ENERGY_BLOCK);
-      float dmgReduction = Math.min(energy * damagePerEnergy, original);
+      float dmgReduction = Math.min(energy * damagePerEnergy, original.orElse(0f));
       if(dmgReduction > 0){
          int delay = ArcanaNovum.CONFIG.getInt(ArcanaConfig.BINARY_BLADES_ENERGY_GRACE_PERIOD);
          ArcanaItem.putProperty(mainhand, BinaryBlades.LAST_HIT_TAG, delay);
          blades.addEnergy(mainhand, (int) (-dmgReduction / damagePerEnergy));
-         return dmgReduction;
+         return Optional.of(dmgReduction);
       }else{
-         return 0;
+         return Optional.empty();
       }
    }
    
    
    // Mixin for Shield of Fortitude giving absorption hearts
    @Inject(method = "applyItemBlocking", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/component/BlocksAttacks;hurtBlockingItem(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/InteractionHand;F)V"))
-   private void arcananovum$shieldAbsorb(ServerLevel world, DamageSource source, float amount, CallbackInfoReturnable<Float> cir, @Local ItemStack shieldStack, @Local(name = "damageBlocked") float blocked){
+   private void arcananovum$shieldAbsorb(ServerLevel world, DamageSource source, float amount, CallbackInfoReturnable<Optional<Float>> cir, @Local ItemStack shieldStack, @Local(name = "damageBlocked") Optional<Float> damageBlocked){
+      float blocked = damageBlocked.orElse(0f);
       if(blocked <= 0) return; // hurtBlockingItem also runs for hits from outside the blocking angle
       LivingEntity entity = (LivingEntity) (Object) this;
       ArcanaItem arcaneItem;
@@ -178,24 +180,10 @@ public abstract class LivingEntityMixin {
       }
    }
    
-   @Inject(method = "hurtServer", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/Level;getGameTime()J"))
+   @Inject(method = "hurtServer", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;setLastDamageSource(Lnet/minecraft/world/damagesource/DamageSource;)V"))
    private void arcananovum$playerDamaged(ServerLevel world, DamageSource source, float amount, CallbackInfoReturnable<Boolean> cir){
       LivingEntity entity = (LivingEntity) (Object) this;
       if(entity instanceof ServerPlayer player){
-         Inventory inv = player.getInventory();
-         for(int i = 0; i < inv.getContainerSize(); i++){
-            ItemStack item = inv.getItem(i);
-            if(item.isEmpty()){
-               continue;
-            }
-            
-            boolean isArcane = ArcanaItemUtils.isArcane(item);
-            if(!isArcane)
-               continue; // Item not arcane, skip
-            
-            
-         }
-         
          // Stall Levitation Harness
          ItemStack chestItem = entity.getItemBySlot(EquipmentSlot.CHEST);
          if(ArcanaItemUtils.isArcane(chestItem) && player.getAbilities().flying){
@@ -496,7 +484,7 @@ public abstract class LivingEntityMixin {
             for(Entity entity1 : entities){
                if(EnergyItem.getEnergy(chestItem) < 50) break;
                Vec3 diff = entity1.position().subtract(pos);
-               double multiplier = buffetPower * Mth.clamp(buffetRange * .75 - diff.length() * .5, .1, 3);
+               double multiplier = buffetPower * Math.clamp(buffetRange * .75 - diff.length() * .5, .1, 3);
                Vec3 motion = diff.multiply(1, 0, 1).add(0, 1, 0).normalize().scale(multiplier);
                if(entity1 instanceof ServerPlayer otherPlayer){
                   if(buffetLvl >= 2){

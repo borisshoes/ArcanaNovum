@@ -119,7 +119,7 @@ public class ArcaneNotesItem extends NormalPolymerItem {
       if(arcanaItem != null && user instanceof ServerPlayer player){
          boolean alreadyUnlocked = ArcanaNovum.data(player).hasResearched(arcanaItem);
          if(alreadyUnlocked){
-            SoundUtils.playSongToPlayer(player, SoundEvents.AZALEA_BREAK, 2, 0.6f);
+            SoundUtils.playSongToPlayer(player, SoundEvents.AZALEA.breakSound().orElseThrow(), 2, 0.6f);
             SoundUtils.playSongToPlayer(player, SoundEvents.ENCHANTMENT_TABLE_USE, 1, 0.5f);
             
             ItemStack paper = new ItemStack(ArcanaRarity.getArcanePaper(arcanaItem.getRarity()));

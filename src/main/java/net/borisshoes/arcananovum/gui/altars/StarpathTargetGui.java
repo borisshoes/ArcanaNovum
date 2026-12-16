@@ -34,13 +34,13 @@ public class StarpathTargetGui extends AnvilInputGui {
       
       setTitle(Component.literal(this.targetMode ? "Input Coordinates" : "Input Name"));
       if(targetMode){
-         GuiElementBuilder locationItem = new GuiElementBuilder(Items.FILLED_MAP).hideDefaultTooltip();
+         GuiElementBuilder locationItem = new GuiElementBuilder(Items.FILLED_MAP).hideDefaultTooltip().splitLines(false);
          locationItem.setName((Component.literal("Enter a Location").withStyle(ChatFormatting.GOLD)));
          locationItem.addLoreLine(TextUtils.removeItalics((Component.literal("")
                .append(Component.literal("Use format: x,y,z").withStyle(ChatFormatting.YELLOW)))));
          setSlot(0, locationItem);
       }else{
-         GuiElementBuilder locationItem = new GuiElementBuilder(Items.WRITABLE_BOOK).hideDefaultTooltip();
+         GuiElementBuilder locationItem = new GuiElementBuilder(Items.WRITABLE_BOOK).hideDefaultTooltip().splitLines(false);
          locationItem.setName((Component.literal("Enter a Name").withStyle(ChatFormatting.GOLD)));
          setSlot(0, locationItem);
       }
@@ -77,7 +77,7 @@ public class StarpathTargetGui extends AnvilInputGui {
             });
             setSlot(2,elem);
          }else{
-            elem = GuiElementBuilder.from(GraphicalItem.with(GraphicalItem.CONFIRM)).hideDefaultTooltip().setName(Component.literal("Valid Location: " + parsed.toShortString()).withStyle(ChatFormatting.DARK_AQUA));
+            elem = GuiElementBuilder.from(GraphicalItem.with(GraphicalItem.CONFIRM)).hideDefaultTooltip().splitLines(false).setName(Component.literal("Valid Location: " + parsed.toShortString()).withStyle(ChatFormatting.DARK_AQUA));
             elem.setCallback((clickType) -> {
                onCompletion.accept(parsed);
                this.close();

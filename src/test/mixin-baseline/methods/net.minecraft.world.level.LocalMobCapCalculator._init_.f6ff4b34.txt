@@ -7,7 +7,9 @@
     INVOKESPECIAL it/unimi/dsi/fastutil/longs/Long2ObjectOpenHashMap.<init> ()V
     PUTFIELD net/minecraft/world/level/LocalMobCapCalculator.playersNearChunk : Lit/unimi/dsi/fastutil/longs/Long2ObjectMap;
     ALOAD 0
-    INVOKESTATIC com/google/common/collect/Maps.newHashMap ()Ljava/util/HashMap;
+    NEW java/util/HashMap
+    DUP
+    INVOKESPECIAL java/util/HashMap.<init> ()V
     PUTFIELD net/minecraft/world/level/LocalMobCapCalculator.playerMobCounts : Ljava/util/Map;
     ALOAD 0
     ALOAD 1

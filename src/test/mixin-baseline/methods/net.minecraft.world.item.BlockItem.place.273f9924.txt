@@ -99,26 +99,32 @@
     INVOKEVIRTUAL net/minecraft/advancements/triggers/ItemUsedOnLocationTrigger.trigger (Lnet/minecraft/server/level/ServerPlayer;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/item/ItemInstance;)V
    L5
     ALOAD 8
-    INVOKEVIRTUAL net/minecraft/world/level/block/state/BlockState.getSoundType ()Lnet/minecraft/world/level/block/SoundType;
+    ALOAD 5
+    INVOKEVIRTUAL net/minecraft/world/level/block/state/BlockState.getSounds (Lnet/minecraft/world/level/LevelReader;)Lnet/minecraft/world/level/block/sounds/BlockSoundSet;
     ASTORE 9
+    ALOAD 0
+    ALOAD 9
+    INVOKEVIRTUAL net/minecraft/world/item/BlockItem.getPlaceSound (Lnet/minecraft/world/level/block/sounds/BlockSoundSet;)Lnet/minecraft/core/Holder;
+    ASTORE 10
+    ALOAD 10
+    IFNULL L6
     ALOAD 5
     ALOAD 6
     ALOAD 4
-    ALOAD 0
-    ALOAD 8
-    INVOKEVIRTUAL net/minecraft/world/item/BlockItem.getPlaceSound (Lnet/minecraft/world/level/block/state/BlockState;)Lnet/minecraft/sounds/SoundEvent;
+    ALOAD 10
     GETSTATIC net/minecraft/sounds/SoundSource.BLOCKS : Lnet/minecraft/sounds/SoundSource;
     ALOAD 9
-    INVOKEVIRTUAL net/minecraft/world/level/block/SoundType.getVolume ()F
+    INVOKEVIRTUAL net/minecraft/world/level/block/sounds/BlockSoundSet.volume ()F
     FCONST_1
     FADD
     FCONST_2
     FDIV
     ALOAD 9
-    INVOKEVIRTUAL net/minecraft/world/level/block/SoundType.getPitch ()F
+    INVOKEVIRTUAL net/minecraft/world/level/block/sounds/BlockSoundSet.pitch ()F
     LDC 0.8F
     FMUL
-    INVOKEVIRTUAL net/minecraft/world/level/Level.playSound (Lnet/minecraft/world/entity/Entity;Lnet/minecraft/core/BlockPos;Lnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;FF)V
+    INVOKEVIRTUAL net/minecraft/world/level/Level.playSound (Lnet/minecraft/world/entity/Entity;Lnet/minecraft/core/BlockPos;Lnet/minecraft/core/Holder;Lnet/minecraft/sounds/SoundSource;FF)V
+   L6
     ALOAD 5
     GETSTATIC net/minecraft/world/level/gameevent/GameEvent.BLOCK_PLACE : Lnet/minecraft/core/Holder$Reference;
     ALOAD 4
@@ -133,4 +139,4 @@
     GETSTATIC net/minecraft/world/InteractionResult.SUCCESS : Lnet/minecraft/world/InteractionResult$Success;
     ARETURN
     MAXSTACK = 8
-    MAXLOCALS = 10
+    MAXLOCALS = 11

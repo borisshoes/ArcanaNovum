@@ -43,7 +43,7 @@ public class TransmutationAltarGui extends SimpleGui {
          setSlot(i, GuiElementBuilder.from(GraphicalItem.withColor(GraphicalItem.MENU_TOP, ArcanaColors.EQUAYUS_COLOR)).setName(Component.literal("Transmutation Altar").withStyle(ChatFormatting.BLUE)));
       }
       
-      GuiElementBuilder cooldownItem = new GuiElementBuilder(Items.CLOCK).hideDefaultTooltip();
+      GuiElementBuilder cooldownItem = new GuiElementBuilder(Items.CLOCK).hideDefaultTooltip().splitLines(false);
       if(blockEntity.getCooldown() <= 0){
          cooldownItem.setName((Component.literal("")
                .append(Component.literal("Altar Ready").withStyle(ChatFormatting.AQUA))));
@@ -55,7 +55,7 @@ public class TransmutationAltarGui extends SimpleGui {
       }
       setSlot(0, cooldownItem);
       
-      GuiElementBuilder recipeItem = GuiElementBuilder.from(GraphicalItem.with(ArcanaRegistry.TRANSMUTATION_BOOK)).hideDefaultTooltip();
+      GuiElementBuilder recipeItem = GuiElementBuilder.from(GraphicalItem.with(ArcanaRegistry.TRANSMUTATION_BOOK)).hideDefaultTooltip().splitLines(false);
       recipeItem.setName((Component.literal("")
             .append(Component.literal("Transmutation Recipes").withStyle(ChatFormatting.DARK_AQUA))));
       recipeItem.addLoreLine(TextUtils.removeItalics((Component.literal("")

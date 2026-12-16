@@ -322,8 +322,12 @@ public class NulConstructEntity extends Monster implements PolymerEntity, Ranged
    }
    
    @Override
-   public boolean canBeAffected(MobEffectInstance effect){
+   public boolean addEffect(MobEffectInstance effect, @Nullable Entity source){
       return false;
+   }
+   
+   @Override
+   public void forceAddEffect(MobEffectInstance effect, @Nullable Entity source){
    }
    
    @Override
@@ -1345,7 +1349,7 @@ public class NulConstructEntity extends Monster implements PolymerEntity, Ranged
          List<Entity> entities = world.getEntities(this, getBoundingBox().inflate(2 * BLAST_RANGE), e -> !e.isSpectator() && e.distanceTo(this) <= BLAST_RANGE && (e instanceof LivingEntity));
          for(Entity entity1 : entities){
             Vec3 diff = entity1.position().subtract(pos);
-            double multiplier = Mth.clamp(BLAST_RANGE * .75 - diff.length() * .5, .1, 3);
+            double multiplier = Math.clamp(BLAST_RANGE * .75 - diff.length() * .5, .1, 3);
             Vec3 motion = diff.multiply(1, 0, 1).add(0, 0.5, 0).normalize().scale(multiplier);
             entity1.setDeltaMovement(motion.x, motion.y, motion.z);
             entity1.hurtServer(world, ArcanaDamageTypes.of(this.level(), ArcanaDamageTypes.NUL, this), 4f);

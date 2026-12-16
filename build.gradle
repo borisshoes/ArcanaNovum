@@ -96,7 +96,6 @@ dependencies {
     include(implementation("eu.pb4:polymer-autohost:${project.polymer_version}"))
     include(implementation("eu.pb4:factorytools:${project.factorytools_version}"))
     include(implementation("xyz.nucleoid:server-translations-api:${project.translation_version}"))
-    include(implementation("me.lucko:fabric-permissions-api:${project.fabric_permissions_api_version}"))
 
     include(implementation("io.github.ladysnake:PlayerAbilityLib:${pal_version}"))
 

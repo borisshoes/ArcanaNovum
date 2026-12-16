@@ -44,7 +44,7 @@ import net.borisshoes.borislib.utils.TextUtils;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
-import net.minecraft.commands.Commands;
+import net.minecraft.commands.suggestions.SuggestionContext;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
@@ -61,6 +61,7 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.network.Filterable;
+import net.minecraft.server.permissions.Permissions;
 import net.minecraft.server.players.ProfileResolver;
 import net.minecraft.stats.Stat;
 import net.minecraft.stats.Stats;
@@ -314,7 +315,7 @@ public class ArcanaCommands {
             boolean first = true;
             for(String line : lines){
                if(arcanaItem != null){
-                  String displayName = TextUtils.textToCode(Component.literal(arcanaItem.getNameString()).toFlatList(arcanaItem.getDisplayName().getStyle()).getFirst()).replace(";", "");
+                  String displayName = TextUtils.textToCode(Component.literal(arcanaItem.getNameString()).withStyle(arcanaItem.getDisplayName().getStyle())).replace(";", "");
                   if(first){
                      loreData.add(List.of(arcanaItem.getDisplayName(), Component.literal("\nRarity: ").withStyle(ChatFormatting.BLACK).append(ArcanaRarity.getColoredLabel(arcanaItem.getRarity(), false)), Component.literal("\n" + line).withStyle(ChatFormatting.BLACK)));
                      out.println("list.add(List.of(" + displayName + ",Component.literal(\"\\nRarity: \").withStyle(ChatFormatting.BLACK).append(ArcanaRarity.getColoredLabel(getRarity(),false)),Component.literal(\"\\n" + line.replace("\n", "\\n") + "\").withStyle(ChatFormatting.BLACK)));");
@@ -515,7 +516,7 @@ public class ArcanaCommands {
                   chestInventory.setItem(36, ArcanaRegistry.ARCANE_SINGULARITY.getNewItem());
                }
                
-               GuiElementBuilder recipeItem = new GuiElementBuilder(Items.PAPER).hideDefaultTooltip();
+               GuiElementBuilder recipeItem = new GuiElementBuilder(Items.PAPER).hideDefaultTooltip().splitLines(false);
                HashMap<String, Pair<Integer, ItemStack>> ingredList = recipe.getIngredientList();
                recipeItem.setName(Component.literal("Total Ingredients").withStyle(ChatFormatting.DARK_PURPLE));
                recipeItem.addLoreLine(TextUtils.removeItalics(Component.literal("-----------------------").withStyle(ChatFormatting.LIGHT_PURPLE)));
@@ -557,7 +558,7 @@ public class ArcanaCommands {
             loreBook.set(DataComponents.CUSTOM_NAME, arcanaItem.getTranslatedName().append(Component.literal(" Lore")));
             chestInventory.setItem(16, loreBook);
             
-            GuiElementBuilder categoriesItem = new GuiElementBuilder(Items.PAPER).hideDefaultTooltip();
+            GuiElementBuilder categoriesItem = new GuiElementBuilder(Items.PAPER).hideDefaultTooltip().splitLines(false);
             categoriesItem.setName(Component.literal("Item Categories").withStyle(ChatFormatting.LIGHT_PURPLE));
             for(ArcaneTomeGui.TomeFilter category : arcanaItem.getCategories()){
                categoriesItem.addLoreLine(TextUtils.removeItalics(category.getColoredLabel()));
@@ -566,7 +567,7 @@ public class ArcanaCommands {
             
             
             List<ResearchTask> allTasks = ResearchTasks.getUniqueTasks(arcanaItem.getResearchTasks()).stream().toList();
-            GuiElementBuilder researchItem = new GuiElementBuilder(Items.MAP).hideDefaultTooltip();
+            GuiElementBuilder researchItem = new GuiElementBuilder(Items.MAP).hideDefaultTooltip().splitLines(false);
             researchItem.setName(Component.literal("Item Research").withStyle(ChatFormatting.YELLOW));
             boolean colorSwitch = false;
             for(ResearchTask researchTask : allTasks){
@@ -911,7 +912,7 @@ public class ArcanaCommands {
       }
    }
    
-   public static CompletableFuture<Suggestions> getItemSuggestions(CommandContext<CommandSourceStack> context, SuggestionsBuilder builder){
+   public static CompletableFuture<Suggestions> getItemSuggestions(CommandContext<? extends SuggestionContext> context, SuggestionsBuilder builder){
       String start = builder.getRemaining().toLowerCase(Locale.ROOT);
       Set<String> items = new HashSet<>();
       ArcanaRegistry.ARCANA_ITEMS.registryKeySet().forEach(key -> items.add(key.identifier().getPath()));
@@ -919,7 +920,7 @@ public class ArcanaCommands {
       return builder.buildFuture();
    }
    
-   public static CompletableFuture<Suggestions> getResearchSuggestions(CommandContext<CommandSourceStack> context, SuggestionsBuilder builder){
+   public static CompletableFuture<Suggestions> getResearchSuggestions(CommandContext<? extends SuggestionContext> context, SuggestionsBuilder builder){
       String start = builder.getRemaining().toLowerCase(Locale.ROOT);
       Set<String> items = new HashSet<>();
       ArcanaRegistry.ARCANA_ITEMS.registryKeySet().forEach(key -> items.add(key.identifier().getPath()));
@@ -928,19 +929,18 @@ public class ArcanaCommands {
       return builder.buildFuture();
    }
    
-   public static CompletableFuture<Suggestions> getAchievementSuggestions(CommandContext<CommandSourceStack> context, SuggestionsBuilder builder){
+   public static CompletableFuture<Suggestions> getAchievementSuggestions(CommandContext<? extends SuggestionContext> context, SuggestionsBuilder builder){
       String start = builder.getRemaining().toLowerCase(Locale.ROOT);
       Set<String> items = ArcanaAchievements.ARCANA_ACHIEVEMENTS.keySet();
       items.stream().filter(s -> s.startsWith(start)).forEach(builder::suggest);
       return builder.buildFuture();
    }
    
-   public static CompletableFuture<Suggestions> getAugmentSuggestions(CommandContext<CommandSourceStack> context, SuggestionsBuilder builder){
-      CommandSourceStack src = context.getSource();
+   public static CompletableFuture<Suggestions> getAugmentSuggestions(CommandContext<? extends SuggestionContext> context, SuggestionsBuilder builder){
       String start = builder.getRemaining().toLowerCase(Locale.ROOT);
       ArcanaItem arcanaItem;
-      if(src.isPlayer() && src.getPlayer() != null){
-         ItemStack handItem = src.getPlayer().getMainHandItem();
+      if(context.getSource().entity() instanceof ServerPlayer player){
+         ItemStack handItem = player.getMainHandItem();
          arcanaItem = ArcanaItemUtils.identifyItem(handItem);
       }else{
          arcanaItem = null;
@@ -1545,8 +1545,7 @@ public class ArcanaCommands {
                DragonBossFight.teleportPlayer(p, true);
             }
          }else{
-            
-            DragonBossFight.teleportPlayer(player, Commands.LEVEL_GAMEMASTERS.check(player.permissions()));
+            DragonBossFight.teleportPlayer(player, player.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER));
          }
          logCommandSuccess(context);
          return 0;
@@ -1853,7 +1852,7 @@ public class ArcanaCommands {
          Structure structure = player.level().structureManager().registryAccess().lookupOrThrow(Registries.STRUCTURE).getValue(BuiltinStructures.ANCIENT_CITY);
          StructureStart start = player.level().structureManager().getStructureAt(player.blockPosition(), structure);
          boolean hasAequalis = ArcanaItemUtils.hasItemInInventory(player, ArcanaRegistry.AEQUALIS_SCIENTIA.getItem());
-         boolean validStructure = start.isValid() && start.canBeReferenced();
+         boolean validStructure = start != null && start.canBeReferenced();
          int cTimer = data.getLastCeptyusAttempt();
          boolean cDone = data.completedCeptyus();
          boolean cBlocked = !data.canAttemptCeptyus();

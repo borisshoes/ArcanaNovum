@@ -31,15 +31,15 @@ public class GeomanticSteleGui extends SimpleGui {
       
       MutableComponent curRange = Component.literal("Range: " + xRange + ", " + yRange + ", " + zRange);
       
-      GuiElementBuilder geoStele = GuiElementBuilder.from(ArcanaRegistry.GEOMANTIC_STELE.getPrefItemNoLore()).hideDefaultTooltip();
+      GuiElementBuilder geoStele = GuiElementBuilder.from(ArcanaRegistry.GEOMANTIC_STELE.getPrefItemNoLore()).hideDefaultTooltip().splitLines(false);
       geoStele.addLoreLine(curRange.withStyle(ChatFormatting.GRAY));
       this.setSlot(4, geoStele);
       this.setSlot(3, GuiElementBuilder.from(GraphicalItem.withColor(GraphicalItem.MENU_LEFT_CONNECTOR_LIGHT, ArcanaColors.EQUAYUS_COLOR)).setName(Component.literal("")).hideTooltip().addLoreLine(curRange.withStyle(ChatFormatting.GRAY)));
       this.setSlot(5, GuiElementBuilder.from(GraphicalItem.withColor(GraphicalItem.MENU_RIGHT_CONNECTOR_LIGHT, ArcanaColors.EQUAYUS_COLOR)).setName(Component.literal("")).hideTooltip().addLoreLine(curRange.withStyle(ChatFormatting.GRAY)));
       
-      GuiElementBuilder xUp = GuiElementBuilder.from(GraphicalItem.withColor(GraphicalItem.ARROW_UP, TextColor.GRAY.getValue())).hideDefaultTooltip();
-      GuiElementBuilder yUp = GuiElementBuilder.from(GraphicalItem.withColor(GraphicalItem.ARROW_UP, TextColor.GRAY.getValue())).hideDefaultTooltip();
-      GuiElementBuilder zUp = GuiElementBuilder.from(GraphicalItem.withColor(GraphicalItem.ARROW_UP, TextColor.GRAY.getValue())).hideDefaultTooltip();
+      GuiElementBuilder xUp = GuiElementBuilder.from(GraphicalItem.withColor(GraphicalItem.ARROW_UP, TextColor.GRAY.getValue())).hideDefaultTooltip().splitLines(false);
+      GuiElementBuilder yUp = GuiElementBuilder.from(GraphicalItem.withColor(GraphicalItem.ARROW_UP, TextColor.GRAY.getValue())).hideDefaultTooltip().splitLines(false);
+      GuiElementBuilder zUp = GuiElementBuilder.from(GraphicalItem.withColor(GraphicalItem.ARROW_UP, TextColor.GRAY.getValue())).hideDefaultTooltip().splitLines(false);
       xUp.setName(Component.literal("Increase X Range").withStyle(ChatFormatting.GRAY));
       yUp.setName(Component.literal("Increase Y Range").withStyle(ChatFormatting.GRAY));
       zUp.setName(Component.literal("Increase Z Range").withStyle(ChatFormatting.GRAY));
@@ -89,9 +89,9 @@ public class GeomanticSteleGui extends SimpleGui {
       setSlot(1, yUp);
       setSlot(2, zUp);
       
-      GuiElementBuilder xDown = GuiElementBuilder.from(GraphicalItem.withColor(GraphicalItem.ARROW_DOWN, TextColor.DARK_GRAY.getValue())).hideDefaultTooltip();
-      GuiElementBuilder yDown = GuiElementBuilder.from(GraphicalItem.withColor(GraphicalItem.ARROW_DOWN, TextColor.DARK_GRAY.getValue())).hideDefaultTooltip();
-      GuiElementBuilder zDown = GuiElementBuilder.from(GraphicalItem.withColor(GraphicalItem.ARROW_DOWN, TextColor.DARK_GRAY.getValue())).hideDefaultTooltip();
+      GuiElementBuilder xDown = GuiElementBuilder.from(GraphicalItem.withColor(GraphicalItem.ARROW_DOWN, TextColor.DARK_GRAY.getValue())).hideDefaultTooltip().splitLines(false);
+      GuiElementBuilder yDown = GuiElementBuilder.from(GraphicalItem.withColor(GraphicalItem.ARROW_DOWN, TextColor.DARK_GRAY.getValue())).hideDefaultTooltip().splitLines(false);
+      GuiElementBuilder zDown = GuiElementBuilder.from(GraphicalItem.withColor(GraphicalItem.ARROW_DOWN, TextColor.DARK_GRAY.getValue())).hideDefaultTooltip().splitLines(false);
       xDown.setName(Component.literal("Decrease X Range").withStyle(ChatFormatting.DARK_GRAY));
       yDown.setName(Component.literal("Decrease Y Range").withStyle(ChatFormatting.DARK_GRAY));
       zDown.setName(Component.literal("Decrease Z Range").withStyle(ChatFormatting.DARK_GRAY));

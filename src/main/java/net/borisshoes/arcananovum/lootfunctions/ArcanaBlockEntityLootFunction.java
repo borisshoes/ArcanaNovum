@@ -7,6 +7,7 @@ import net.borisshoes.arcananovum.core.ArcanaBlockEntity;
 import net.minecraft.core.Holder;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.storage.loot.LootContext;
+import net.minecraft.world.level.storage.loot.ValidationContext;
 import net.minecraft.world.level.storage.loot.functions.LootItemConditionalFunction;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
@@ -28,6 +29,10 @@ public class ArcanaBlockEntityLootFunction extends LootItemConditionalFunction {
    @Override
    public MapCodec<? extends LootItemConditionalFunction> codec(){
       return (MapCodec<? extends LootItemConditionalFunction>) ArcanaRegistry.ARCANA_BLOCK_ENTITY_LOOT_FUNCTION;
+   }
+   
+   @Override
+   protected void validateCustom(ValidationContext context){
    }
    
    @Override

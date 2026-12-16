@@ -42,6 +42,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Vec3i;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.*;
 import net.minecraft.server.level.ServerPlayer;
@@ -51,6 +52,7 @@ import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.level.levelgen.WorldOptions;
 import org.apache.commons.lang3.function.TriConsumer;
 
@@ -109,7 +111,7 @@ public class ArcaneTomeGui extends PagedMultiGui {
    public ArcaneTomeGui addModes(TriConsumer<CompendiumEntry, Integer, ClickType> compendiumClickHandler, TriConsumer<ArcanaAchievement, Integer, ClickType> achievementClickHandler, TriConsumer<ArcanaPlayerData, Integer, ClickType> leaderboardClickHandler, TriConsumer<ResearchTask, Integer, ClickType> researchClickHandler){
       addMode(new ArrayList<CompendiumEntry>(),
             (item, index) -> {
-               GuiElementBuilder builder = GuiElementBuilder.from(item.getDisplayStack()).glow();
+               GuiElementBuilder builder = GuiElementBuilder.from(item.getDisplayStack()).updateComponent(DataComponents.TOOLTIP_DISPLAY, TooltipDisplay.DEFAULT, ArcanaItemUtils::noSplitLines).glow();
                if(item instanceof IngredientCompendiumEntry ice && ice.hasBookLore() && this instanceof ArcaneTomeGui){
                   builder.addLoreLine(Component.literal(""));
                   builder.addLoreLine(TextUtils.removeItalics(Component.literal("")
@@ -130,7 +132,7 @@ public class ArcaneTomeGui extends PagedMultiGui {
                ItemStack displayItem = achievement.getDisplayItem();
                ArcanaItem.putProperty(displayItem, ArcaneTome.DISPLAY_TAG, achievement.getArcanaItem().getId());
                GuiElementBuilder achievementItem = GuiElementBuilder.from(displayItem);
-               achievementItem.hideDefaultTooltip().setName(Component.literal("").withStyle(ChatFormatting.LIGHT_PURPLE).append(achievement.getTranslatedName()).append(" - ").append(achievement.getArcanaItem().getTranslatedName()))
+               achievementItem.hideDefaultTooltip().splitLines(false).setName(Component.literal("").withStyle(ChatFormatting.LIGHT_PURPLE).append(achievement.getTranslatedName()).append(" - ").append(achievement.getArcanaItem().getTranslatedName()))
                      .addLoreLine(TextUtils.removeItalics(Component.literal("")
                            .append(Component.literal(TextUtils.readableInt(achievement.xpReward)).withStyle(ChatFormatting.AQUA))
                            .append(Component.literal(" XP").withStyle(ChatFormatting.DARK_AQUA))
@@ -187,7 +189,7 @@ public class ArcaneTomeGui extends PagedMultiGui {
                   playerItem = new GuiElementBuilder(Items.BARRIER);
                   playerItem.setName(Component.literal("<UNKNOWN>").withStyle(ChatFormatting.LIGHT_PURPLE));
                }
-               playerItem.hideDefaultTooltip();
+               playerItem.hideDefaultTooltip().splitLines(false);
                
                playerItem.addLoreLine(TextUtils.removeItalics((Component.literal("").append(Component.literal("Arcana Level: ").withStyle(ChatFormatting.DARK_PURPLE)).append(Component.literal("" + playerLevel).withStyle(ChatFormatting.LIGHT_PURPLE)))));
                if(playerLevel == 100){
@@ -227,7 +229,7 @@ public class ArcaneTomeGui extends PagedMultiGui {
                boolean acquired = task.isAcquired(player);
                boolean hasPreReqs = task.satisfiedPreReqs(player);
                boolean hasPrePreReqs = task.satisfiedPrePreReqs(player);
-               GuiElementBuilder taskItem = GuiElementBuilder.from(task.getDisplayItem()).hideDefaultTooltip().setCount(1).glow(acquired);
+               GuiElementBuilder taskItem = GuiElementBuilder.from(task.getDisplayItem()).hideDefaultTooltip().splitLines(false).setCount(1).glow(acquired);
                taskItem.setName(MutableComponent.create(task.getName().getContents()).withStyle(ChatFormatting.YELLOW, ChatFormatting.UNDERLINE));
                
                if(acquired){
@@ -419,7 +421,7 @@ public class ArcaneTomeGui extends PagedMultiGui {
       setSlot(27, GuiElementBuilder.from(GraphicalItem.withColor(GraphicalItem.MENU_LEFT_CONNECTOR, ArcanaColors.ARCANA_COLOR)).hideTooltip());
       setSlot(35, GuiElementBuilder.from(GraphicalItem.withColor(GraphicalItem.MENU_RIGHT_CONNECTOR, ArcanaColors.ARCANA_COLOR)).hideTooltip());
       
-      GuiElementBuilder head = new GuiElementBuilder(Items.PLAYER_HEAD).setProfile(player.getUUID()).hideDefaultTooltip();
+      GuiElementBuilder head = new GuiElementBuilder(Items.PLAYER_HEAD).setProfile(player.getUUID()).hideDefaultTooltip().splitLines(false);
       head.setName((Component.literal("").append(Component.literal(player.getScoreboardName() + "'s ").withStyle(ChatFormatting.AQUA)).append(Component.literal("Arcane Profile").withStyle(ChatFormatting.DARK_PURPLE))));
       head.addLoreLine(TextUtils.removeItalics((Component.literal("").append(Component.literal("Click").withStyle(ChatFormatting.YELLOW)).append(Component.literal(" for a brief overview of Arcana Novum!").withStyle(ChatFormatting.LIGHT_PURPLE)))));
       head.setCallback((type) -> {
@@ -430,7 +432,7 @@ public class ArcaneTomeGui extends PagedMultiGui {
       });
       setSlot(4, head);
       
-      GuiElementBuilder book = new GuiElementBuilder(Items.WRITTEN_BOOK);
+      GuiElementBuilder book = new GuiElementBuilder(Items.WRITTEN_BOOK).setComponent(DataComponents.TOOLTIP_DISPLAY, GraphicalItem.NO_SPLIT_TOOLTIP);
       book.setName(Component.literal("Arcana Items").withStyle(ChatFormatting.DARK_PURPLE));
       book.addLoreLine(TextUtils.removeItalics(Component.literal("")
             .append(Component.literal("Click ").withStyle(ChatFormatting.YELLOW))
@@ -443,7 +445,7 @@ public class ArcaneTomeGui extends PagedMultiGui {
       
       int level = profile.getLevel();
       String readableXP = TextUtils.readableInt(LevelUtils.getCurLevelXp(profile.getXP()));
-      GuiElementBuilder lectern = new GuiElementBuilder(Items.LECTERN);
+      GuiElementBuilder lectern = new GuiElementBuilder(Items.LECTERN).setComponent(DataComponents.TOOLTIP_DISPLAY, GraphicalItem.NO_SPLIT_TOOLTIP);
       lectern.setName(Component.literal("Arcana Level").withStyle(ChatFormatting.DARK_GREEN));
       lectern.addLoreLine(TextUtils.removeItalics(Component.literal("Arcana Level: " + level).withStyle(ChatFormatting.GREEN)));
       if(level == 100){
@@ -465,16 +467,16 @@ public class ArcaneTomeGui extends PagedMultiGui {
       
       if(level == 100){
          for(int i = 11; i <= 16; i++){
-            setSlot(i, new GuiElementBuilder(Items.EXPERIENCE_BOTTLE).setName(Component.literal("XP: " + TextUtils.readableInt(profile.getXP())).withStyle(ChatFormatting.GREEN)));
+            setSlot(i, new GuiElementBuilder(Items.EXPERIENCE_BOTTLE).setComponent(DataComponents.TOOLTIP_DISPLAY, GraphicalItem.NO_SPLIT_TOOLTIP).setName(Component.literal("XP: " + TextUtils.readableInt(profile.getXP())).withStyle(ChatFormatting.GREEN)));
          }
       }else{
          int filled = (int) Math.round((double) LevelUtils.getCurLevelXp(profile.getXP()) / LevelUtils.nextLevelNewXp(profile.getLevel()) * 6.0);
          for(int i = 11; i <= 16; i++){
             if(i >= filled + 11){
-               setSlot(i, new GuiElementBuilder(Items.GLASS_BOTTLE).setName(Component.literal("XP: " + readableXP + "/" + TextUtils.readableInt(LevelUtils.nextLevelNewXp(profile.getLevel()))).withStyle(ChatFormatting.GREEN)));
+               setSlot(i, new GuiElementBuilder(Items.GLASS_BOTTLE).setComponent(DataComponents.TOOLTIP_DISPLAY, GraphicalItem.NO_SPLIT_TOOLTIP).setName(Component.literal("XP: " + readableXP + "/" + TextUtils.readableInt(LevelUtils.nextLevelNewXp(profile.getLevel()))).withStyle(ChatFormatting.GREEN)));
                
             }else{
-               setSlot(i, new GuiElementBuilder(Items.EXPERIENCE_BOTTLE).setName(Component.literal("XP: " + readableXP + "/" + TextUtils.readableInt(LevelUtils.nextLevelNewXp(profile.getLevel()))).withStyle(ChatFormatting.GREEN)));
+               setSlot(i, new GuiElementBuilder(Items.EXPERIENCE_BOTTLE).setComponent(DataComponents.TOOLTIP_DISPLAY, GraphicalItem.NO_SPLIT_TOOLTIP).setName(Component.literal("XP: " + readableXP + "/" + TextUtils.readableInt(LevelUtils.nextLevelNewXp(profile.getLevel()))).withStyle(ChatFormatting.GREEN)));
             }
          }
       }
@@ -482,7 +484,7 @@ public class ArcaneTomeGui extends PagedMultiGui {
       int totalSkillPoints = profile.getTotalSkillPoints();
       int spentSkillPoints = profile.getSpentSkillPoints();
       int bonusSkillPoints = profile.getBonusSkillPoints();
-      GuiElementBuilder shelf = new GuiElementBuilder(Items.BOOKSHELF);
+      GuiElementBuilder shelf = new GuiElementBuilder(Items.BOOKSHELF).setComponent(DataComponents.TOOLTIP_DISPLAY, GraphicalItem.NO_SPLIT_TOOLTIP);
       shelf.setName(Component.literal("Skill Points").withStyle(ChatFormatting.DARK_AQUA));
       shelf.addLoreLine(TextUtils.removeItalics(Component.literal("Total Skill Points: " + totalSkillPoints).withStyle(ChatFormatting.AQUA)));
       shelf.addLoreLine(TextUtils.removeItalics(Component.literal("Available Points: " + (totalSkillPoints - spentSkillPoints)).withStyle(ChatFormatting.AQUA)));
@@ -507,16 +509,16 @@ public class ArcaneTomeGui extends PagedMultiGui {
       int books = (int) ((double) spentSkillPoints / totalSkillPoints * 6.0);
       for(int i = 20; i <= 25; i++){
          if(i >= books + 20){
-            setSlot(i, new GuiElementBuilder(Items.BOOK).setName(Component.literal("Allocated Skill Points: " + spentSkillPoints + "/" + totalSkillPoints).withStyle(ChatFormatting.DARK_AQUA)));
+            setSlot(i, new GuiElementBuilder(Items.BOOK).setComponent(DataComponents.TOOLTIP_DISPLAY, GraphicalItem.NO_SPLIT_TOOLTIP).setName(Component.literal("Allocated Skill Points: " + spentSkillPoints + "/" + totalSkillPoints).withStyle(ChatFormatting.DARK_AQUA)));
             
          }else{
-            setSlot(i, new GuiElementBuilder(Items.ENCHANTED_BOOK).setName(Component.literal("Allocated Skill Points: " + spentSkillPoints + "/" + totalSkillPoints).withStyle(ChatFormatting.DARK_AQUA)));
+            setSlot(i, new GuiElementBuilder(Items.ENCHANTED_BOOK).setComponent(DataComponents.TOOLTIP_DISPLAY, GraphicalItem.NO_SPLIT_TOOLTIP).setName(Component.literal("Allocated Skill Points: " + spentSkillPoints + "/" + totalSkillPoints).withStyle(ChatFormatting.DARK_AQUA)));
          }
       }
       
       int resolve = profile.getAugmentLevel(ArcanaAugments.RESOLVE);
       int maxConc = LevelUtils.concFromLevel(profile.getLevel(), resolve);
-      GuiElementBuilder crystal = new GuiElementBuilder(Items.END_CRYSTAL);
+      GuiElementBuilder crystal = new GuiElementBuilder(Items.END_CRYSTAL).setComponent(DataComponents.TOOLTIP_DISPLAY, GraphicalItem.NO_SPLIT_TOOLTIP);
       crystal.setName(Component.literal("Arcane Concentration").withStyle(ChatFormatting.BLUE));
       crystal.addLoreLine(TextUtils.removeItalics(Component.literal("Concentration: " + ArcanaItemUtils.getUsedConcentration(player) + "/" + maxConc).withStyle(ChatFormatting.AQUA)));
       crystal.addLoreLine(TextUtils.removeItalics(Component.literal("")));
@@ -538,11 +540,11 @@ public class ArcaneTomeGui extends PagedMultiGui {
       for(int i = 38; i <= 43; i++){
          MutableComponent comp = Component.literal("Concentration: " + conc + "/" + maxConc);
          if(overConc){
-            setSlot(i, new GuiElementBuilder(Items.FIRE_CHARGE).setName(comp.withStyle(ChatFormatting.RED)));
+            setSlot(i, new GuiElementBuilder(Items.FIRE_CHARGE).setComponent(DataComponents.TOOLTIP_DISPLAY, GraphicalItem.NO_SPLIT_TOOLTIP).setName(comp.withStyle(ChatFormatting.RED)));
          }else if(i >= used + 38){
-            setSlot(i, new GuiElementBuilder(Items.SLIME_BALL).setName(comp.withStyle(ChatFormatting.AQUA)));
+            setSlot(i, new GuiElementBuilder(Items.SLIME_BALL).setComponent(DataComponents.TOOLTIP_DISPLAY, GraphicalItem.NO_SPLIT_TOOLTIP).setName(comp.withStyle(ChatFormatting.AQUA)));
          }else{
-            setSlot(i, new GuiElementBuilder(Items.MAGMA_CREAM).setName(comp.withStyle(ChatFormatting.AQUA)));
+            setSlot(i, new GuiElementBuilder(Items.MAGMA_CREAM).setComponent(DataComponents.TOOLTIP_DISPLAY, GraphicalItem.NO_SPLIT_TOOLTIP).setName(comp.withStyle(ChatFormatting.AQUA)));
          }
          
       }
@@ -566,7 +568,7 @@ public class ArcaneTomeGui extends PagedMultiGui {
       
       GuiHelper.outlineGUI(this, ArcanaColors.ARCANA_COLOR, Component.empty());
       
-      GuiElementBuilder head = new GuiElementBuilder(Items.PLAYER_HEAD).setProfile(player.getUUID()).hideDefaultTooltip();
+      GuiElementBuilder head = new GuiElementBuilder(Items.PLAYER_HEAD).setProfile(player.getUUID()).hideDefaultTooltip().splitLines(false);
       head.setName((Component.literal("").append(Component.literal("Arcana Items").withStyle(ChatFormatting.DARK_PURPLE))));
       if(forTome){
          head.addLoreLine(TextUtils.removeItalics((Component.literal("").append(Component.literal("Click here").withStyle(ChatFormatting.AQUA)).append(Component.literal(" to return to the Profile Page").withStyle(ChatFormatting.LIGHT_PURPLE)))));
@@ -590,7 +592,7 @@ public class ArcaneTomeGui extends PagedMultiGui {
       
       GuiHelper.outlineGUI(this, ArcanaColors.ARCANA_COLOR, Component.empty());
       
-      GuiElementBuilder head = new GuiElementBuilder(Items.PLAYER_HEAD).setProfile(player.getUUID()).hideDefaultTooltip();
+      GuiElementBuilder head = new GuiElementBuilder(Items.PLAYER_HEAD).setProfile(player.getUUID()).hideDefaultTooltip().splitLines(false);
       head.setName((Component.literal("").append(Component.literal("Arcana Achievements").withStyle(ChatFormatting.DARK_PURPLE))));
       head.addLoreLine(TextUtils.removeItalics((Component.literal("").append(Component.literal("Click here").withStyle(ChatFormatting.AQUA)).append(Component.literal(" to return to the Profile Page").withStyle(ChatFormatting.LIGHT_PURPLE)))));
       head.addLoreLine(TextUtils.removeItalics((Component.literal("").append(Component.literal("Right Click here").withStyle(ChatFormatting.GREEN)).append(Component.literal(" to go to the Items Page").withStyle(ChatFormatting.LIGHT_PURPLE)))));
@@ -616,7 +618,7 @@ public class ArcaneTomeGui extends PagedMultiGui {
       
       GuiHelper.outlineGUI(this, ArcanaColors.ARCANA_COLOR, Component.empty());
       
-      GuiElementBuilder head = new GuiElementBuilder(Items.PLAYER_HEAD).setProfile(player.getUUID()).hideDefaultTooltip();
+      GuiElementBuilder head = new GuiElementBuilder(Items.PLAYER_HEAD).setProfile(player.getUUID()).hideDefaultTooltip().splitLines(false);
       head.setName((Component.literal("").append(Component.literal(player.getScoreboardName()).withStyle(ChatFormatting.AQUA))));
       head.addLoreLine(TextUtils.removeItalics((Component.literal("").append(Component.literal("Arcana Level: ").withStyle(ChatFormatting.DARK_PURPLE)).append(Component.literal("" + profile.getLevel()).withStyle(ChatFormatting.LIGHT_PURPLE)))));
       if(profile.getLevel() == 100){
@@ -682,7 +684,7 @@ public class ArcaneTomeGui extends PagedMultiGui {
       GuiElementBuilder structure = getMultiblockItem();
       if(structure != null && !forAnvil) setSlot(0, structure);
       
-      GuiElementBuilder book = new GuiElementBuilder(Items.WRITTEN_BOOK).hideDefaultTooltip();
+      GuiElementBuilder book = new GuiElementBuilder(Items.WRITTEN_BOOK).hideDefaultTooltip().splitLines(false);
       book.setName(Component.literal("Item Lore").withStyle(ChatFormatting.DARK_PURPLE));
       book.addLoreLine(TextUtils.removeItalics(Component.literal("")
             .append(Component.literal("Click ").withStyle(ChatFormatting.YELLOW))
@@ -709,7 +711,7 @@ public class ArcaneTomeGui extends PagedMultiGui {
       });
       if(!forAnvil) setSlot(6, book);
       
-      GuiElementBuilder table = new GuiElementBuilder(Items.CRAFTING_TABLE).hideDefaultTooltip();
+      GuiElementBuilder table = new GuiElementBuilder(Items.CRAFTING_TABLE).hideDefaultTooltip().splitLines(false);
       table.setName(Component.literal("Item Recipe").withStyle(ChatFormatting.DARK_PURPLE));
       table.addLoreLine(TextUtils.removeItalics(Component.literal("")
             .append(Component.literal("Click ").withStyle(ChatFormatting.GREEN))
@@ -725,7 +727,7 @@ public class ArcaneTomeGui extends PagedMultiGui {
       });
       if(!forAnvil) setSlot(2, table);
       
-      GuiElementBuilder item = GuiElementBuilder.from(selectedArcanaItem.getPrefItem()).glow();
+      GuiElementBuilder item = GuiElementBuilder.from(selectedArcanaItem.getPrefItem()).updateComponent(DataComponents.TOOLTIP_DISPLAY, TooltipDisplay.DEFAULT, ArcanaItemUtils::noSplitLines).glow();
       item.setCallback((type) -> {
          if(forTome) buildGui(TomeMode.COMPENDIUM);
       });
@@ -734,7 +736,7 @@ public class ArcaneTomeGui extends PagedMultiGui {
       GuiElementBuilder notes = getNotesItem();
       if(notes != null && forTome) setSlot(8, notes);
       
-      GuiElementBuilder augmentPane = GuiElementBuilder.from(GraphicalItem.withColor(GraphicalItem.PAGE_BG, ArcanaColors.PAGE_COLOR)).hideDefaultTooltip();
+      GuiElementBuilder augmentPane = GuiElementBuilder.from(GraphicalItem.withColor(GraphicalItem.PAGE_BG, ArcanaColors.PAGE_COLOR)).hideDefaultTooltip().splitLines(false);
       augmentPane.setName(Component.literal("Augments:").withStyle(ChatFormatting.DARK_PURPLE));
       augmentPane.addLoreLine(TextUtils.removeItalics(Component.literal("Unlocked augments can be applied to enhance Arcana Items!").withStyle(ChatFormatting.LIGHT_PURPLE)));
       
@@ -752,7 +754,7 @@ public class ArcaneTomeGui extends PagedMultiGui {
          int augmentLvl = profile.getAugmentLevel(augment);
          
          GuiElementBuilder augmentItem1 = GuiElementBuilder.from(augment.getDisplayItem());
-         augmentItem1.hideDefaultTooltip().setName(augment.getTranslatedName().withStyle(ChatFormatting.DARK_PURPLE)).addLoreLine(TextUtils.removeItalics(augment.getTierDisplay()));
+         augmentItem1.hideDefaultTooltip().splitLines(false).setName(augment.getTranslatedName().withStyle(ChatFormatting.DARK_PURPLE)).addLoreLine(TextUtils.removeItalics(augment.getTierDisplay()));
          
          List<Component> descLines = augment.getDescription();
          for(Component descLine : descLines){
@@ -768,7 +770,7 @@ public class ArcaneTomeGui extends PagedMultiGui {
          GuiElementBuilder augmentItem2 = new GuiElementBuilder(concrete);
          
          if(augmentLvl == tiers.length){
-            augmentItem2.hideDefaultTooltip().setName(
+            augmentItem2.hideDefaultTooltip().splitLines(false).setName(
                   Component.literal("Level ").withStyle(ChatFormatting.DARK_PURPLE)
                         .append(Component.literal("" + augmentLvl).withStyle(ChatFormatting.LIGHT_PURPLE))
                         .append(Component.literal(" Unlocked").withStyle(ChatFormatting.DARK_PURPLE)));
@@ -776,7 +778,7 @@ public class ArcaneTomeGui extends PagedMultiGui {
                   .append(Component.literal("Max Level").withStyle(ChatFormatting.AQUA))));
             augmentItem2.glow();
          }else{
-            augmentItem2.hideDefaultTooltip().setName(titleText);
+            augmentItem2.hideDefaultTooltip().splitLines(false).setName(titleText);
             augmentItem2.addLoreLine(TextUtils.removeItalics(Component.literal("")
                   .append(Component.literal("Next Level: ").withStyle(ChatFormatting.BLUE))
                   .append(Component.literal((augmentLvl + 1) + "").withStyle(ChatFormatting.DARK_AQUA))
@@ -809,7 +811,7 @@ public class ArcaneTomeGui extends PagedMultiGui {
          setSlot(28 + augmentSlots[i], augmentItem2);
       }
       
-      GuiElementBuilder achievePane = GuiElementBuilder.from(GraphicalItem.withColor(GraphicalItem.PAGE_BG, ArcanaColors.PAGE_COLOR)).hideDefaultTooltip();
+      GuiElementBuilder achievePane = GuiElementBuilder.from(GraphicalItem.withColor(GraphicalItem.PAGE_BG, ArcanaColors.PAGE_COLOR)).hideDefaultTooltip().splitLines(false);
       achievePane.setName(Component.literal("Achievements:").withStyle(ChatFormatting.DARK_PURPLE));
       achievePane.addLoreLine(TextUtils.removeItalics(Component.literal("Earning Achievements Grants Skill Points and XP!").withStyle(ChatFormatting.LIGHT_PURPLE)));
       
@@ -825,7 +827,7 @@ public class ArcaneTomeGui extends PagedMultiGui {
          clearSlot(46 + achieveSlots[i]);
          
          GuiElementBuilder achievementItem = GuiElementBuilder.from(achievement.getDisplayItem());
-         achievementItem.hideDefaultTooltip().setName(achievement.getTranslatedName().withStyle(ChatFormatting.LIGHT_PURPLE))
+         achievementItem.hideDefaultTooltip().splitLines(false).setName(achievement.getTranslatedName().withStyle(ChatFormatting.LIGHT_PURPLE))
                .addLoreLine(TextUtils.removeItalics(Component.literal("")
                      .append(Component.literal(TextUtils.readableInt(achievement.xpReward)).withStyle(ChatFormatting.AQUA))
                      .append(Component.literal(" XP").withStyle(ChatFormatting.DARK_AQUA))
@@ -893,7 +895,7 @@ public class ArcaneTomeGui extends PagedMultiGui {
       ArcanaItem arcanaItem = ArcanaRegistry.ARCANA_ITEMS.getValue(selectedRecipe.getOutputId());
       if(arcanaItem != null){
          this.selectedArcanaItem = arcanaItem;
-         GuiElementBuilder book = new GuiElementBuilder(Items.WRITTEN_BOOK).hideDefaultTooltip();
+         GuiElementBuilder book = new GuiElementBuilder(Items.WRITTEN_BOOK).hideDefaultTooltip().splitLines(false);
          book.setName(Component.literal("Item Lore").withStyle(ChatFormatting.DARK_PURPLE));
          book.addLoreLine(TextUtils.removeItalics(Component.literal("")
                .append(Component.literal("Click ").withStyle(ChatFormatting.YELLOW))
@@ -921,7 +923,7 @@ public class ArcaneTomeGui extends PagedMultiGui {
          setSlot(2, book);
       }
       
-      GuiElementBuilder outputElem = GuiElementBuilder.from(output);
+      GuiElementBuilder outputElem = GuiElementBuilder.from(output).updateComponent(DataComponents.TOOLTIP_DISPLAY, TooltipDisplay.DEFAULT, ArcanaItemUtils::noSplitLines);
       outputElem.setCallback((type) -> {
          if(forTome) buildGui(TomeMode.COMPENDIUM);
       });
@@ -936,9 +938,9 @@ public class ArcaneTomeGui extends PagedMultiGui {
       ArcanaIngredient[][] ingredients = selectedRecipe.getIngredients();
       for(int i = 0; i < 25; i++){
          ItemStack ingredient = ingredients[i / 5][i % 5].ingredientAsStack();
-         GuiElementBuilder craftingElement = GuiElementBuilder.from(ingredient);
+         GuiElementBuilder craftingElement = GuiElementBuilder.from(ingredient).updateComponent(DataComponents.TOOLTIP_DISPLAY, TooltipDisplay.DEFAULT, ArcanaItemUtils::noSplitLines);
          if(ingredients[i / 5][i % 5] instanceof ExplainIngredient){
-            craftingElement.hideDefaultTooltip();
+            craftingElement.hideDefaultTooltip().splitLines(false);
          }
          ArcanaItem arcaneIngredient = ArcanaItemUtils.identifyItem(ingredient);
          if(arcaneIngredient != null){
@@ -953,7 +955,7 @@ public class ArcaneTomeGui extends PagedMultiGui {
          setSlot(CRAFTING_SLOTS[i], craftingElement);
       }
       
-      GuiElementBuilder recipeItem = new GuiElementBuilder(Items.PAPER).hideDefaultTooltip();
+      GuiElementBuilder recipeItem = new GuiElementBuilder(Items.PAPER).hideDefaultTooltip().splitLines(false);
       HashMap<String, Pair<Integer, ItemStack>> ingredList = selectedRecipe.getIngredientList();
       recipeItem.setName(Component.literal("Total Ingredients").withStyle(ChatFormatting.DARK_PURPLE));
       recipeItem.addLoreLine(TextUtils.removeItalics(Component.literal("-----------------------").withStyle(ChatFormatting.LIGHT_PURPLE)));
@@ -963,7 +965,7 @@ public class ArcaneTomeGui extends PagedMultiGui {
       recipeItem.addLoreLine(TextUtils.removeItalics(Component.literal("")));
       int slotCount = 0;
       for(ArcanaItem item : selectedRecipe.getForgeRequirementList()){
-         GuiElementBuilder reqItem = GuiElementBuilder.from(item.getPrefItemNoLore()).hideDefaultTooltip().glow();
+         GuiElementBuilder reqItem = GuiElementBuilder.from(item.getPrefItemNoLore()).hideDefaultTooltip().splitLines(false).glow();
          MutableComponent requiresText = Component.literal("")
                .append(Component.literal("Requires").withStyle(ChatFormatting.GREEN))
                .append(Component.literal(" a ").withStyle(ChatFormatting.DARK_PURPLE))
@@ -1059,13 +1061,13 @@ public class ArcaneTomeGui extends PagedMultiGui {
       
       GuiHelper.outlineGUI(this, ArcanaColors.ARCANA_COLOR, Component.empty());
       
-      GuiElementBuilder itemElem = GuiElementBuilder.from(selectedArcanaItem.getPrefItem()).glow();
+      GuiElementBuilder itemElem = GuiElementBuilder.from(selectedArcanaItem.getPrefItem()).updateComponent(DataComponents.TOOLTIP_DISPLAY, TooltipDisplay.DEFAULT, ArcanaItemUtils::noSplitLines).glow();
       itemElem.setCallback((type) -> {
          if(forTome) buildGui(TomeMode.COMPENDIUM);
       });
       setSlot(4, itemElem);
       
-      GuiElementBuilder filterBuilt = GuiElementBuilder.from(GraphicalItem.with(GraphicalItem.FILTER)).hideDefaultTooltip();
+      GuiElementBuilder filterBuilt = GuiElementBuilder.from(GraphicalItem.with(GraphicalItem.FILTER)).hideDefaultTooltip().splitLines(false);
       String filterStr = hideCompletedResearch ? " to show all research." : " to hide completed research.";
       filterBuilt.setName(Component.literal("Filter Research Tasks").withStyle(ChatFormatting.DARK_PURPLE));
       filterBuilt.addLoreLine(TextUtils.removeItalics(Component.literal("").append(Component.literal("Click").withStyle(ChatFormatting.AQUA)).append(Component.literal(filterStr).withStyle(ChatFormatting.LIGHT_PURPLE))));
@@ -1075,7 +1077,7 @@ public class ArcaneTomeGui extends PagedMultiGui {
       });
       setSlot(8, filterBuilt);
       
-      GuiElementBuilder notes = new GuiElementBuilder(ArcanaRegistry.ARCANE_NOTES).glow(allAcquired).hideDefaultTooltip();
+      GuiElementBuilder notes = new GuiElementBuilder(ArcanaRegistry.ARCANE_NOTES).glow(allAcquired).hideDefaultTooltip().splitLines(false);
       notes.setName((Component.literal("")
             .append(Component.literal("Scribe Notes").withStyle(ChatFormatting.DARK_PURPLE))));
       if(allAcquired){
@@ -1117,7 +1119,7 @@ public class ArcaneTomeGui extends PagedMultiGui {
       if(this.selectedArcanaItem == null) return null;
       ArcanaPlayerData profile = ArcanaNovum.data(player);
       int paperCost = profile.getArcanePaperRequirement(selectedArcanaItem.getRarity());
-      GuiElementBuilder notes = new GuiElementBuilder(ArcanaRegistry.ARCANE_NOTES).glow().hideDefaultTooltip();
+      GuiElementBuilder notes = new GuiElementBuilder(ArcanaRegistry.ARCANE_NOTES).glow().hideDefaultTooltip().splitLines(false);
       notes.setName((Component.literal("")
             .append(Component.literal("Research Notes").withStyle(ChatFormatting.DARK_PURPLE))));
       if(profile.hasResearched(selectedArcanaItem)){
@@ -1175,7 +1177,7 @@ public class ArcaneTomeGui extends PagedMultiGui {
                .sorted(Map.Entry.comparingByValue(Comparator.reverseOrder()))
                .forEachOrdered(entry -> mbMats.put(entry.getKey(), entry.getValue()));
          
-         GuiElementBuilder structure = new GuiElementBuilder(Items.BRICKS).hideDefaultTooltip();
+         GuiElementBuilder structure = new GuiElementBuilder(Items.BRICKS).hideDefaultTooltip().splitLines(false);
          structure.setName(Component.literal("Multi-Block Structure").withStyle(ChatFormatting.DARK_PURPLE));
          structure.addLoreLine(TextUtils.removeItalics(Component.literal("")
                .append(Component.literal("Click ").withStyle(ChatFormatting.YELLOW))

@@ -2,6 +2,7 @@ package net.borisshoes.arcananovum.items;
 
 import net.borisshoes.arcananovum.ArcanaConfig;
 import net.borisshoes.arcananovum.ArcanaNovum;
+import net.borisshoes.arcananovum.ArcanaRegistry;
 import net.borisshoes.arcananovum.achievements.ArcanaAchievements;
 import net.borisshoes.arcananovum.augments.ArcanaAugments;
 import net.borisshoes.arcananovum.blocks.GeomanticStele;
@@ -179,12 +180,12 @@ public class AquaticEversource extends ArcanaItem implements GeomanticStele.Inte
       BlockState blockState = world.getBlockState(pos);
       Block block = blockState.getBlock();
       boolean bl = blockState.canBeReplaced(fluid);
-      bl2 = blockState.isAir() || bl || block instanceof LiquidBlockContainer && ((LiquidBlockContainer) block).canPlaceLiquid(player, world, pos, blockState, fluid) && !flood;
+      bl2 = blockState.isAir() || bl || block instanceof LiquidBlockContainer && ((LiquidBlockContainer) block).canPlaceLiquid(player, world, pos, blockState, fluid.defaultFluidState()) && !flood;
       if(!bl2){
          return hitResult == null ? 0 : placeFluid(fluid, player, world, hitResult.getBlockPos().relative(hitResult.getDirection()), null, flood, silent);
       }
       
-      if(world.environmentAttributes().getValue(EnvironmentAttributes.WATER_EVAPORATES, pos) && fluid.is(FluidTags.WATER)){
+      if(world.environmentAttributes().getValue(EnvironmentAttributes.WATER_EVAPORATES, pos) && fluid.builtInRegistryHolder().is(FluidTags.WATER)){
          int i = pos.getX();
          int j = pos.getY();
          int k = pos.getZ();
@@ -198,7 +199,7 @@ public class AquaticEversource extends ArcanaItem implements GeomanticStele.Inte
       if(block instanceof LiquidBlockContainer && !flood){
          fluidFillable = (LiquidBlockContainer) block;
          if(fluid == Fluids.WATER){
-            fluidFillable.placeLiquid(world, pos, blockState, flowableFluid.getSource(false));
+            fluidFillable.placeLiquid(world, pos, blockState, flowableFluid.getSource());
             if(!silent) world.playSound(player, pos, SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS, 1.0f, 1.0f);
             world.gameEvent(player, GameEvent.FLUID_PLACE, pos);
             return 1;
@@ -219,7 +220,7 @@ public class AquaticEversource extends ArcanaItem implements GeomanticStele.Inte
    
    public class AquaticEversourceItem extends ArcanaPolymerItem {
       public AquaticEversourceItem(){
-         super(getThis());
+         super(getThis(), dispensed(getArcanaItemComponents(), ArcanaRegistry.AQUATIC_EVERSOURCE_DISPENSE_BEHAVIOR));
       }
       
       @Override

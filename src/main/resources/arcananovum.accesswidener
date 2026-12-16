@@ -30,8 +30,7 @@ accessible method net/minecraft/server/level/ChunkMap$TrackedEntity getEffective
 accessible method net/minecraft/server/players/CachedUserNameToIdResolver load ()Ljava/util/List;
 accessible method net/minecraft/world/level/block/CropBlock canSurvive (Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/LevelReader;Lnet/minecraft/core/BlockPos;)Z
 accessible method net/minecraft/world/level/block/VegetationBlock canSurvive (Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/LevelReader;Lnet/minecraft/core/BlockPos;)Z
-accessible method net/minecraft/world/level/block/DropExperienceBlock spawnAfterBreak (Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/item/ItemStack;Z)V
-accessible method net/minecraft/world/level/block/RedStoneOreBlock spawnAfterBreak (Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/item/ItemStack;Z)V
+accessible method net/minecraft/world/level/block/DropExperienceBlock spawnAfterBreak (Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/item/ItemStack;ZLnet/minecraft/world/entity/Entity;)V
 accessible method net/minecraft/world/entity/npc/villager/AbstractVillager addOffersFromTradeSet (Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/item/trading/MerchantOffers;Lnet/minecraft/resources/ResourceKey;)V
 accessible method net/minecraft/world/entity/npc/villager/Villager updateSpecialPrices (Lnet/minecraft/world/entity/player/Player;)V
 accessible method net/minecraft/world/entity/npc/wanderingtrader/WanderingTrader updateTrades (Lnet/minecraft/server/level/ServerLevel;)V

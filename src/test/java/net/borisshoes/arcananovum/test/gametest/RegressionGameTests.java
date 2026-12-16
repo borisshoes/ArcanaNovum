@@ -3,6 +3,7 @@ package net.borisshoes.arcananovum.test.gametest;
 import com.mojang.authlib.GameProfile;
 import com.mojang.datafixers.util.Either;
 import com.mojang.datafixers.util.Pair;
+import eu.pb4.polymer.core.api.item.PolymerItemUtils;
 import io.netty.channel.embedded.EmbeddedChannel;
 import net.borisshoes.arcananovum.ArcanaConfig;
 import net.borisshoes.arcananovum.ArcanaNovum;
@@ -68,15 +69,21 @@ import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
+import net.fabricmc.fabric.api.networking.v1.context.PacketContext;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.HolderSet;
+import net.minecraft.core.RegistryAccess;
+import net.minecraft.core.RegistrySynchronization;
+import net.minecraft.resources.RegistryOps;
 import net.minecraft.tags.TagKey;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.NbtOps;
+import net.minecraft.nbt.Tag;
 import net.minecraft.network.Connection;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -118,6 +125,7 @@ import net.minecraft.world.entity.projectile.arrow.Arrow;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.ItemContainerContents;
 import net.minecraft.world.item.component.ItemLore;
+import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.Enchantments;
@@ -127,6 +135,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.util.ProblemReporter;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.DispenserBlock;
+import net.minecraft.world.level.block.entity.DispenserBlockEntity;
 import net.minecraft.world.level.storage.TagValueInput;
 import net.minecraft.world.level.storage.TagValueOutput;
 import net.minecraft.world.level.block.state.BlockState;
@@ -164,7 +174,8 @@ public class RegressionGameTests {
    
    // #minecraft:boats includes chest boats, so the boats transmutation turned a plain boat into a chest boat for free
    // Bug: a client with Arcana installed crashed joining a server without it, because the delayed
-   // DAMAGE_RESISTANT component threw when the arcana_item_immune_to damage type tag was not synced
+   // DAMAGE_RESISTANT component threw when the arcana_item_immune_to damage type tag was not synced.
+   // Since 26.4 the dispense behaviors are synced registry entries too, and such a server has none of Arcana's
    @GameTest
    public void componentInitializersSurviveMissingArcanaTags(GameTestHelper helper){
       HolderLookup.Provider registries = helper.getLevel().registryAccess();
@@ -188,6 +199,12 @@ public class RegressionGameTests {
                }
 
                @Override
+               public Optional<Holder.Reference<T>> get(ResourceKey<T> id){
+                  boolean arcanaDispenseBehavior = id.isFor(Registries.DISPENSE_BEHAVIOR) && id.identifier().getNamespace().equals(ArcanaNovum.MOD_ID);
+                  return arcanaDispenseBehavior ? Optional.empty() : parent.get(id);
+               }
+
+               @Override
                public java.util.stream.Stream<HolderSet.Named<T>> listTags(){
                   return parent.listTags().filter(tag -> !tag.key().location().getNamespace().equals(ArcanaNovum.MOD_ID));
                }
@@ -203,6 +220,67 @@ public class RegressionGameTests {
       helper.succeed();
    }
 
+   // 26.4 made dispense behaviors data driven, so an Arcana item only dispenses through its JSON entry and the type it names
+   @GameTest
+   public void aquaticEversourceDispensesWater(GameTestHelper helper){
+      BlockPos dispenserPos = new BlockPos(1, 2, 1);
+      helper.setBlock(dispenserPos, Blocks.DISPENSER.defaultBlockState().setValue(DispenserBlock.FACING, Direction.EAST));
+      DispenserBlockEntity dispenser = helper.getBlockEntity(dispenserPos, DispenserBlockEntity.class);
+      dispenser.setItem(0, ArcanaRegistry.AQUATIC_EVERSOURCE.getNewItem());
+      BlockPos absolute = helper.absolutePos(dispenserPos);
+      helper.getLevel().getBlockState(absolute).tick(helper.getLevel(), absolute, helper.getLevel().getRandom());
+      
+      helper.assertBlockPresent(Blocks.WATER, dispenserPos.east());
+      helper.assertTrue(ArcanaItemUtils.identifyItem(dispenser.getItem(0)) == ArcanaRegistry.AQUATIC_EVERSOURCE, "The Aquatic Eversource did not stay in the dispenser");
+      helper.succeed();
+   }
+   
+   // The dispense_behavior registry is sent to every client, and a vanilla client can't decode Arcana's behavior types
+   @GameTest
+   public void arcanaDispenseBehaviorsReachClientsAsVanillaTypes(GameTestHelper helper){
+      RegistryAccess registries = helper.getLevel().registryAccess();
+      Connection connection = new Connection(PacketFlow.SERVERBOUND);
+      List<String> sent = new ArrayList<>();
+      List<String> problems = new ArrayList<>();
+      PacketContext.runWithContext(connection, () -> RegistrySynchronization.packRegistries(RegistryOps.create(NbtOps.INSTANCE, registries), registries, Set.of(), (key, entries) -> {
+         if(!key.equals(Registries.DISPENSE_BEHAVIOR)) return;
+         for(RegistrySynchronization.PackedRegistryEntry entry : entries){
+            if(!entry.id().getNamespace().equals(ArcanaNovum.MOD_ID)) continue;
+            String data = entry.data().map(Tag::toString).orElse("");
+            sent.add(entry.id() + " " + data);
+            if(data.contains(ArcanaNovum.MOD_ID)) problems.add(entry.id() + " is sent as " + data);
+         }
+      }));
+      
+      helper.assertFalse(sent.isEmpty(), "None of Arcana's dispense behaviors were sent");
+      helper.assertTrue(problems.isEmpty(), "Dispense behaviors a vanilla client can't read:\n" + String.join("\n", problems));
+      helper.succeed();
+   }
+   
+   // 26.4 clients wrap long tooltip lines, but Arcana's lore has its own line breaks, so every Arcana item a vanilla
+   // client is sent turns the wrapping off, also when the stack saved its own tooltip display before 26.4
+   @GameTest
+   public void arcanaItemLoreKeepsItsLineBreaksOnClients(GameTestHelper helper){
+      RegistryAccess registries = helper.getLevel().registryAccess();
+      Connection connection = new Connection(PacketFlow.SERVERBOUND);
+      List<String> problems = new ArrayList<>();
+      PacketContext.runWithContext(connection, () -> {
+         for(ArcanaItem item : ArcanaRegistry.ARCANA_ITEMS){
+            ItemStack stack = item.getNewItem();
+            ItemStack client = PolymerItemUtils.getPolymerItemStack(stack, PacketContext.get(), registries);
+            if(client.getOrDefault(DataComponents.TOOLTIP_DISPLAY, TooltipDisplay.DEFAULT).splitLines()) problems.add(item.getId());
+         }
+         ItemStack saved = ArcanaRegistry.AQUATIC_EVERSOURCE.getNewItem();
+         saved.set(DataComponents.TOOLTIP_DISPLAY, TooltipDisplay.DEFAULT.withHidden(DataComponents.ENCHANTMENTS, true));
+         TooltipDisplay savedDisplay = PolymerItemUtils.getPolymerItemStack(saved, PacketContext.get(), registries).getOrDefault(DataComponents.TOOLTIP_DISPLAY, TooltipDisplay.DEFAULT);
+         if(savedDisplay.splitLines()) problems.add("a stack with a saved tooltip display");
+         if(savedDisplay.shows(DataComponents.ENCHANTMENTS)) problems.add("a stack lost the components it hides");
+      });
+      
+      helper.assertTrue(problems.isEmpty(), "Lore would be wrapped on clients for: " + String.join(", ", problems));
+      helper.succeed();
+   }
+   
    @GameTest
    public void boatsTransmutationExcludesChestBoats(GameTestHelper helper){
       boolean found = false;
@@ -592,15 +670,15 @@ public class RegressionGameTests {
       Pig behind = EntityTypes.PIG.create(level, EntitySpawnReason.TRIGGERED);
       behind.snapTo(player.getX(), player.getY(), player.getZ() - 2, 0, 0); // The player faces +Z
       level.addFreshEntity(behind);
-      float blocked = player.applyItemBlocking(level, player.damageSources().mobAttack(behind), 10f);
-      helper.assertTrue(blocked == 0, "A hit from behind was blocked");
+      Optional<Float> blocked = player.applyItemBlocking(level, player.damageSources().mobAttack(behind), 10f);
+      helper.assertTrue(blocked.isEmpty(), "A hit from behind was blocked");
       helper.assertTrue(player.getAbsorptionAmount() == 0, "Unblocked damage gave " + player.getAbsorptionAmount() + " absorption");
       
       Pig inFront = EntityTypes.PIG.create(level, EntitySpawnReason.TRIGGERED);
       inFront.snapTo(player.getX(), player.getY(), player.getZ() + 2, 0, 0);
       level.addFreshEntity(inFront);
       blocked = player.applyItemBlocking(level, player.damageSources().mobAttack(inFront), 10f);
-      helper.assertTrue(blocked > 0, "A hit from the front was not blocked");
+      helper.assertTrue(blocked.isPresent() && blocked.get() > 0, "A hit from the front was not blocked");
       helper.assertTrue(player.getAbsorptionAmount() > 0, "Blocked damage gave no absorption");
       behind.discard();
       inFront.discard();

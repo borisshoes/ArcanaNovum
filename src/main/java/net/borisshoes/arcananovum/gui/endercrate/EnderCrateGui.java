@@ -33,7 +33,7 @@ public class EnderCrateGui extends SimpleGui {
    public void build(){
       for(int i = 0; i < size; i++){
          if(channel.isLocked()){
-            setSlot(i, new Slot(channel.getInventory(), i, i % 9, i / 9));
+            setSlot(i, new Slot(channel.getInventory(), i, i % 9, i / 9, Slot.Section.CONTAINER));
          }else{
             setSlot(i, new NoArcanaSlot(channel.getInventory(), i, i % 9, i / 9));
          }

@@ -9,9 +9,11 @@ import net.borisshoes.arcananovum.gui.arcanetome.ArcaneTomeGui;
 import net.borisshoes.arcananovum.recipes.RecipeManager;
 import net.borisshoes.arcananovum.recipes.arcana.ArcanaRecipe;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.TooltipDisplay;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -20,6 +22,7 @@ import java.util.Optional;
 /**
  * Builds GUI pages for a mock player and checks every slot holds a stack the client can receive.
  * SGUI's setCount no longer clamps to the max stack size, and an oversized stack errors when it is sent.
+ * Since 26.4 clients also wrap lore lines on their own unless a stack turns it off, which the GUIs do for every stack.
  */
 public class GuiStackGameTests {
    
@@ -71,6 +74,10 @@ public class GuiStackGameTests {
          ItemStack stack = element.getItemStack();
          int slot = i;
          ItemStack.validateStrict(stack).error().ifPresent(error -> problems.add(label + " slot " + slot + " (" + stack.getItem() + "): " + error.message()));
+         TooltipDisplay display = stack.getOrDefault(DataComponents.TOOLTIP_DISPLAY, TooltipDisplay.DEFAULT);
+         if(!stack.isEmpty() && !display.hideTooltip() && display.splitLines()){
+            problems.add(label + " slot " + slot + " (" + stack.getItem() + "): lore lines are split by the client");
+         }
       }
    }
 }

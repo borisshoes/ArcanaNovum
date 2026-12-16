@@ -172,10 +172,6 @@
     ALOAD 0
     GETFIELD net/minecraft/world/entity/monster/Guardian$GuardianMoveControl.mob : Lnet/minecraft/world/entity/Mob;
     CHECKCAST net/minecraft/world/entity/monster/Guardian
-    ALOAD 0
-    GETFIELD net/minecraft/world/entity/monster/Guardian$GuardianMoveControl.mob : Lnet/minecraft/world/entity/Mob;
-    CHECKCAST net/minecraft/world/entity/monster/Guardian
-    INVOKEVIRTUAL net/minecraft/world/entity/monster/Guardian.getDeltaMovement ()Lnet/minecraft/world/phys/Vec3;
     DLOAD 13
     DLOAD 15
     DMUL
@@ -196,8 +192,7 @@
     DLOAD 13
     DLOAD 17
     DMUL
-    INVOKEVIRTUAL net/minecraft/world/phys/Vec3.add (DDD)Lnet/minecraft/world/phys/Vec3;
-    INVOKEVIRTUAL net/minecraft/world/entity/monster/Guardian.setDeltaMovement (Lnet/minecraft/world/phys/Vec3;)V
+    INVOKEVIRTUAL net/minecraft/world/entity/monster/Guardian.addDeltaMovement (DDD)V
     ALOAD 0
     GETFIELD net/minecraft/world/entity/monster/Guardian$GuardianMoveControl.mob : Lnet/minecraft/world/entity/Mob;
     CHECKCAST net/minecraft/world/entity/monster/Guardian
@@ -231,43 +226,44 @@
     DADD
     DSTORE 26
     ALOAD 21
-    INVOKEVIRTUAL net/minecraft/world/entity/ai/control/LookControl.getWantedX ()D
-    DSTORE 28
+    INVOKEINTERFACE net/minecraft/world/entity/ai/control/LookControl.getWantedPosition ()Lnet/minecraft/world/phys/Vec3; (itf)
+    ASTORE 28
+    ALOAD 28
+    IFNULL L2
     ALOAD 21
-    INVOKEVIRTUAL net/minecraft/world/entity/ai/control/LookControl.getWantedY ()D
-    DSTORE 30
-    ALOAD 21
-    INVOKEVIRTUAL net/minecraft/world/entity/ai/control/LookControl.getWantedZ ()D
-    DSTORE 32
-    ALOAD 21
-    INVOKEVIRTUAL net/minecraft/world/entity/ai/control/LookControl.isLookingAtTarget ()Z
-    IFNE L2
-    DLOAD 22
-    DSTORE 28
-    DLOAD 24
-    DSTORE 30
-    DLOAD 26
-    DSTORE 32
+    INVOKEINTERFACE net/minecraft/world/entity/ai/control/LookControl.isLookingAtTarget ()Z (itf)
+    IFNE L3
    L2
+    NEW net/minecraft/world/phys/Vec3
+    DUP
+    DLOAD 22
+    DLOAD 24
+    DLOAD 26
+    INVOKESPECIAL net/minecraft/world/phys/Vec3.<init> (DDD)V
+    ASTORE 28
+   L3
     ALOAD 0
     GETFIELD net/minecraft/world/entity/monster/Guardian$GuardianMoveControl.mob : Lnet/minecraft/world/entity/Mob;
     CHECKCAST net/minecraft/world/entity/monster/Guardian
     INVOKEVIRTUAL net/minecraft/world/entity/monster/Guardian.getLookControl ()Lnet/minecraft/world/entity/ai/control/LookControl;
     LDC 0.125D
-    DLOAD 28
+    ALOAD 28
+    GETFIELD net/minecraft/world/phys/Vec3.x : D
     DLOAD 22
     INVOKESTATIC net/minecraft/util/Mth.lerp (DDD)D
     LDC 0.125D
-    DLOAD 30
+    ALOAD 28
+    GETFIELD net/minecraft/world/phys/Vec3.y : D
     DLOAD 24
     INVOKESTATIC net/minecraft/util/Mth.lerp (DDD)D
     LDC 0.125D
-    DLOAD 32
+    ALOAD 28
+    GETFIELD net/minecraft/world/phys/Vec3.z : D
     DLOAD 26
     INVOKESTATIC net/minecraft/util/Mth.lerp (DDD)D
     LDC 10.0F
     LDC 40.0F
-    INVOKEVIRTUAL net/minecraft/world/entity/ai/control/LookControl.setLookAt (DDDFF)V
+    INVOKEINTERFACE net/minecraft/world/entity/ai/control/LookControl.setLookAt (DDDFF)V (itf)
     ALOAD 0
     GETFIELD net/minecraft/world/entity/monster/Guardian$GuardianMoveControl.mob : Lnet/minecraft/world/entity/Mob;
     CHECKCAST net/minecraft/world/entity/monster/Guardian
@@ -275,4 +271,4 @@
     INVOKEVIRTUAL net/minecraft/world/entity/monster/Guardian.setMoving (Z)V
     RETURN
     MAXSTACK = 11
-    MAXLOCALS = 34
+    MAXLOCALS = 29

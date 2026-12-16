@@ -56,7 +56,7 @@ target net/minecraft/world/level/BaseSpawner extends java/lang/Object
   at RETURN: 1 match [always]
 
 [BaseSpawnerMixin#arcananovum$infuserMobCapSet]
-@Inject -> net/minecraft/world/level/BaseSpawner.serverTick(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;)V listing c99fdcd3a12d
+@Inject -> net/minecraft/world/level/BaseSpawner.serverTick(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;)V listing bd9c13adf35b
   at INVOKE Lnet/minecraft/server/level/ServerLevel;levelEvent(ILnet/minecraft/core/BlockPos;I)V: 1 match [conditional]
 
 [BaseSpawnerMixin#arcananovum$isPlayerInRange]
@@ -67,14 +67,14 @@ target net/minecraft/world/level/BaseSpawner extends java/lang/Object
 target net/minecraft/world/level/block/entity/BellBlockEntity extends net/minecraft/world/level/block/entity/BlockEntity
 
 [BellBlockEntityMixin#arcananovum$resonateBell]
-@Inject -> net/minecraft/world/level/block/entity/BellBlockEntity.tick(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/entity/BellBlockEntity;Lnet/minecraft/world/level/block/entity/BellBlockEntity$ResonationEndAction;)V listing d3baa88c1820
-  at INVOKE Lnet/minecraft/world/level/Level;playSound(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/core/BlockPos;Lnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;FF)V: 1 match [conditional]
+@Inject -> net/minecraft/world/level/block/entity/BellBlockEntity.tick(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/entity/BellBlockEntity;Lnet/minecraft/world/level/block/entity/BellBlockEntity$ResonationEndAction;)V listing 75d0c99b5820
+  at INVOKE Lnet/minecraft/world/level/Level;playSound(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/core/BlockPos;Lnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;)V: 1 match [conditional]
 
 [BlockItemMixin]
 target net/minecraft/world/item/BlockItem extends net/minecraft/world/item/Item
 
 [BlockItemMixin#arcananovum$greavesHandRefill]
-@Inject -> net/minecraft/world/item/BlockItem.place(Lnet/minecraft/world/item/context/BlockPlaceContext;)Lnet/minecraft/world/InteractionResult; listing d1b2db22b0fc
+@Inject -> net/minecraft/world/item/BlockItem.place(Lnet/minecraft/world/item/context/BlockPlaceContext;)Lnet/minecraft/world/InteractionResult; listing f3ddb49b0d38
   at INVOKE Lnet/minecraft/world/item/ItemStack;consume(ILnet/minecraft/world/entity/LivingEntity;)V shift=AFTER: 1 match [conditional]
 
 [CauldronInteractionDispatcherAccessor]
@@ -97,7 +97,7 @@ target net/minecraft/core/cauldron/CauldronInteractions extends java/lang/Object
 target net/minecraft/server/level/ChunkMap extends net/minecraft/world/level/chunk/storage/SimpleRegionStorage implements net/minecraft/server/level/ChunkHolder$PlayerProvider, net/minecraft/server/level/GeneratingChunkMap
 
 [ChunkMapMixin#ServerChunkLoadingManager]
-@Inject -> net/minecraft/server/level/ChunkMap.<init>(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/level/storage/LevelStorageSource$LevelStorageAccess;Lcom/mojang/datafixers/DataFixer;Lnet/minecraft/world/level/levelgen/structure/templatesystem/StructureTemplateManager;Ljava/util/concurrent/Executor;Lnet/minecraft/util/thread/BlockableEventLoop;Lnet/minecraft/world/level/chunk/LightChunkGetter;Lnet/minecraft/world/level/chunk/ChunkGenerator;Lnet/minecraft/world/level/entity/ChunkStatusUpdateListener;Lnet/minecraft/world/level/TicketStorage;IZ)V listing 52119a939978
+@Inject -> net/minecraft/server/level/ChunkMap.<init>(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/level/storage/LevelStorageSource$LevelStorageAccess;Lcom/mojang/datafixers/DataFixer;Lnet/minecraft/world/level/levelgen/structure/templatesystem/StructureTemplateManager;Ljava/util/concurrent/Executor;Lnet/minecraft/util/thread/BlockableEventLoop;Lnet/minecraft/world/level/chunk/LightChunkGetter;Lnet/minecraft/world/level/chunk/ChunkGenerator;Lnet/minecraft/world/level/entity/ChunkStatusUpdateListener;Lnet/minecraft/world/level/TicketStorage;IZ)V listing 0320b4e5d587
   at TAIL: 1 match [always]
 
 [ChunkMapMixin#arcananovum$isAnyPlayerTicking]
@@ -138,13 +138,6 @@ target net/minecraft/world/damagesource/DamageSource extends java/lang/Object
 
 [DamageSourceMixin#directEntity]
 @Shadow field directEntity Lnet/minecraft/world/entity/Entity; in net/minecraft/world/damagesource/DamageSource: present
-
-[DispenseItemBehaviorMixin]
-target net/minecraft/core/dispenser/DispenseItemBehavior extends java/lang/Object
-
-[DispenseItemBehaviorMixin#arcananovum$dispenserInteractions]
-@Inject -> net/minecraft/core/dispenser/DispenseItemBehavior.bootStrap()V listing 71a83e8191f9
-  at TAIL: 1 match [always]
 
 [EnchantmentHelperMixin]
 target net/minecraft/world/item/enchantment/EnchantmentHelper extends java/lang/Object
@@ -197,7 +190,7 @@ target net/minecraft/world/item/enchantment/Enchantment extends java/lang/Record
   at HEAD: 1 match [always]
 
 [EntityAccessor]
-target net/minecraft/world/entity/Entity extends java/lang/Object implements net/minecraft/world/Nameable, net/minecraft/world/level/entity/EntityAccess, net/minecraft/world/scores/ScoreHolder, net/minecraft/network/syncher/SyncedDataHolder, net/minecraft/core/component/DataComponentGetter, net/minecraft/world/entity/ItemOwner, net/minecraft/world/entity/SlotProvider, net/minecraft/util/debug/DebugValueSource, net/minecraft/core/TypedInstance, net/fabricmc/fabric/api/attachment/v1/AttachmentTarget, net/fabricmc/fabric/api/event/lifecycle/v1/EntityLoadData, net/fabricmc/fabric/api/permission/v1/PermissionContextOwner
+target net/minecraft/world/entity/Entity extends java/lang/Object implements net/minecraft/world/Nameable, net/minecraft/world/level/entity/EntityAccess, net/minecraft/world/scores/ScoreHolder, net/minecraft/network/syncher/SyncedDataHolder, net/minecraft/core/component/DataComponentGetter, net/minecraft/world/entity/ItemOwner, net/minecraft/world/entity/SlotProvider, net/minecraft/util/debug/DebugValueSource, net/minecraft/core/TypedInstance, net/fabricmc/fabric/api/block/v1/fluid/EntityFluidExtension, net/fabricmc/fabric/api/attachment/v1/AttachmentTarget, net/fabricmc/fabric/api/event/lifecycle/v1/EntityLoadData, net/fabricmc/fabric/api/permission/v1/PermissionContextOwner
 
 [EntityAccessor#callSetLevel]
 @Invoker setLevel in net/minecraft/world/entity/Entity: present
@@ -206,7 +199,7 @@ target net/minecraft/world/entity/Entity extends java/lang/Object implements net
 @Accessor DATA_NO_GRAVITY in net/minecraft/world/entity/Entity: present
 
 [EntityMixin]
-target net/minecraft/world/entity/Entity extends java/lang/Object implements net/minecraft/world/Nameable, net/minecraft/world/level/entity/EntityAccess, net/minecraft/world/scores/ScoreHolder, net/minecraft/network/syncher/SyncedDataHolder, net/minecraft/core/component/DataComponentGetter, net/minecraft/world/entity/ItemOwner, net/minecraft/world/entity/SlotProvider, net/minecraft/util/debug/DebugValueSource, net/minecraft/core/TypedInstance, net/fabricmc/fabric/api/attachment/v1/AttachmentTarget, net/fabricmc/fabric/api/event/lifecycle/v1/EntityLoadData, net/fabricmc/fabric/api/permission/v1/PermissionContextOwner
+target net/minecraft/world/entity/Entity extends java/lang/Object implements net/minecraft/world/Nameable, net/minecraft/world/level/entity/EntityAccess, net/minecraft/world/scores/ScoreHolder, net/minecraft/network/syncher/SyncedDataHolder, net/minecraft/core/component/DataComponentGetter, net/minecraft/world/entity/ItemOwner, net/minecraft/world/entity/SlotProvider, net/minecraft/util/debug/DebugValueSource, net/minecraft/core/TypedInstance, net/fabricmc/fabric/api/block/v1/fluid/EntityFluidExtension, net/fabricmc/fabric/api/attachment/v1/AttachmentTarget, net/fabricmc/fabric/api/event/lifecycle/v1/EntityLoadData, net/fabricmc/fabric/api/permission/v1/PermissionContextOwner
 
 [EntityMixin#arcananovum$greavesWindGrace]
 @Inject -> net/minecraft/world/entity/Entity.isSteppingCarefully()Z listing 52ffc18976b9
@@ -223,11 +216,11 @@ target net/minecraft/world/entity/ExperienceOrb extends net/minecraft/world/enti
 target net/minecraft/world/level/ServerExplosion extends java/lang/Object implements net/minecraft/world/level/Explosion
 
 [ExplosionMixin#arcananovum$detArrowAchievement]
-@Inject -> net/minecraft/world/level/ServerExplosion.hurtEntities()V listing 409d1fb1df80
-  at INVOKE Lnet/minecraft/world/entity/Entity;pushFromExplosion(Lnet/minecraft/world/phys/Vec3;)V: 1 match [conditional]
+@Inject -> net/minecraft/world/level/ServerExplosion.hurtEntities()V listing 9807dc03b417
+  at INVOKE Lnet/minecraft/world/entity/Entity;pushFromExplosion(Lnet/minecraft/world/phys/Vec3;)V: 2 matches [conditional, conditional]
 
 [ExplosionMixin#arcananovum$detArrowDamage]
-@ModifyExpressionValue -> net/minecraft/world/level/ServerExplosion.hurtEntities()V listing 409d1fb1df80
+@ModifyExpressionValue -> net/minecraft/world/level/ServerExplosion.hurtEntities()V listing 9807dc03b417
   at INVOKE Lnet/minecraft/world/level/ExplosionDamageCalculator;getEntityDamageAmount(Lnet/minecraft/world/level/Explosion;Lnet/minecraft/world/entity/Entity;F)F: 1 match [conditional]
 
 [ExplosionMixin#arcananovum$detArrowDestroyBlocks]
@@ -248,8 +241,8 @@ target net/minecraft/world/level/block/FarmlandBlock extends net/minecraft/world
 target net/minecraft/world/entity/projectile/FishingHook extends net/minecraft/world/entity/projectile/Projectile
 
 [FishingHookMixin#arcananovum$pullHookedEntity]
-@Inject -> net/minecraft/world/entity/projectile/FishingHook.pullEntity(Lnet/minecraft/world/entity/Entity;)V listing 50156934e351
-  at INVOKE Lnet/minecraft/world/entity/Entity;setDeltaMovement(Lnet/minecraft/world/phys/Vec3;)V: 1 match [conditional]
+@Inject -> net/minecraft/world/entity/projectile/FishingHook.pullEntity(Lnet/minecraft/world/entity/Entity;)V listing 6598471662d9
+  at INVOKE Lnet/minecraft/world/entity/Entity;addDeltaMovement(Lnet/minecraft/world/phys/Vec3;)V: 1 match [conditional]
 
 [HopperBlockEntityMixin]
 target net/minecraft/world/level/block/entity/HopperBlockEntity extends net/minecraft/world/level/block/entity/RandomizableContainerBlockEntity implements net/minecraft/world/level/block/entity/Hopper
@@ -306,20 +299,20 @@ target net/minecraft/world/item/ItemStack extends java/lang/Object implements ne
   at RETURN: 1 match [always]
 
 [LivingEntityAccessor]
-target net/minecraft/world/entity/LivingEntity extends net/minecraft/world/entity/Entity implements net/minecraft/world/entity/Attackable, net/minecraft/world/waypoints/WaypointTransmitter
+target net/minecraft/world/entity/LivingEntity extends net/minecraft/world/entity/Entity implements net/minecraft/world/entity/Attackable, net/minecraft/world/waypoints/WaypointTransmitter, net/fabricmc/fabric/api/block/v1/fluid/LivingEntityFluidExtension
 
 [LivingEntityAccessor#getDATA_HEALTH_ID]
 @Accessor DATA_HEALTH_ID in net/minecraft/world/entity/LivingEntity: present
 
 [LivingEntityMixin]
-target net/minecraft/world/entity/LivingEntity extends net/minecraft/world/entity/Entity implements net/minecraft/world/entity/Attackable, net/minecraft/world/waypoints/WaypointTransmitter
+target net/minecraft/world/entity/LivingEntity extends net/minecraft/world/entity/Entity implements net/minecraft/world/entity/Attackable, net/minecraft/world/waypoints/WaypointTransmitter, net/fabricmc/fabric/api/block/v1/fluid/LivingEntityFluidExtension
 
 [LivingEntityMixin#arcananovum$canTarget]
 @ModifyReturnValue -> net/minecraft/world/entity/LivingEntity.canAttack(Lnet/minecraft/world/entity/LivingEntity;)Z listing 7647c9bdaa29
   at RETURN: 2 matches [conditional, conditional]
 
 [LivingEntityMixin#arcananovum$cancelDamage]
-@Inject -> net/minecraft/world/entity/LivingEntity.hurtServer(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/damagesource/DamageSource;F)Z listing 99175b86dc70
+@Inject -> net/minecraft/world/entity/LivingEntity.hurtServer(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/damagesource/DamageSource;F)Z listing 8ead0aeab53a
   at HEAD: 1 match [always]
 
 [LivingEntityMixin#arcananovum$deathProtectorCooldown]
@@ -335,7 +328,7 @@ target net/minecraft/world/entity/LivingEntity extends net/minecraft/world/entit
   at RETURN: 2 matches [conditional, conditional]
 
 [LivingEntityMixin#arcananovum$greaterInvisibilityAttackRangeScale]
-@ModifyReturnValue -> net/minecraft/world/entity/LivingEntity.getVisibilityPercent(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/Entity;)D listing 9315794ac23d
+@ModifyReturnValue -> net/minecraft/world/entity/LivingEntity.getVisibilityPercent(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/Entity;)D listing 1a2d9ad43fd0
   at RETURN: 1 match [always]
 
 [LivingEntityMixin#arcananovum$greaterInvisibilityUpdate]
@@ -363,15 +356,15 @@ target net/minecraft/world/entity/LivingEntity extends net/minecraft/world/entit
   at HEAD: 1 match [always]
 
 [LivingEntityMixin#arcananovum$playerDamaged]
-@Inject -> net/minecraft/world/entity/LivingEntity.hurtServer(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/damagesource/DamageSource;F)Z listing 99175b86dc70
-  at INVOKE Lnet/minecraft/world/level/Level;getGameTime()J: 1 match [conditional]
+@Inject -> net/minecraft/world/entity/LivingEntity.hurtServer(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/damagesource/DamageSource;F)Z listing 8ead0aeab53a
+  at INVOKE Lnet/minecraft/world/entity/LivingEntity;setLastDamageSource(Lnet/minecraft/world/damagesource/DamageSource;)V: 1 match [conditional]
 
 [LivingEntityMixin#arcananovum$shieldAbsorb]
-@Inject -> net/minecraft/world/entity/LivingEntity.applyItemBlocking(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/damagesource/DamageSource;F)F listing 880add663732
+@Inject -> net/minecraft/world/entity/LivingEntity.applyItemBlocking(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/damagesource/DamageSource;F)Ljava/util/Optional; listing 2b927b83c338
   at INVOKE Lnet/minecraft/world/item/component/BlocksAttacks;hurtBlockingItem(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/InteractionHand;F)V: 1 match [conditional]
 
 [LivingEntityMixin#arcananovum$sojournerEquipBug]
-@Inject -> net/minecraft/world/entity/LivingEntity.onEquipItem(Lnet/minecraft/world/entity/EquipmentSlot;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemStack;)V listing ae69e27a0da8
+@Inject -> net/minecraft/world/entity/LivingEntity.onEquipItem(Lnet/minecraft/world/entity/EquipmentSlot;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemStack;)V listing bd8a3d4a3295
   at HEAD: 1 match [always]
 
 [LivingEntityMixin#arcananovum$totemDamageCheck]
@@ -383,8 +376,8 @@ target net/minecraft/world/entity/LivingEntity extends net/minecraft/world/entit
   at INVOKE Lnet/minecraft/world/entity/LivingEntity;setHealth(F)V: 1 match [conditional]
 
 [LivingEntityMixin#arcananovum$whiteDwarfBlock]
-@ModifyExpressionValue -> net/minecraft/world/entity/LivingEntity.applyItemBlocking(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/damagesource/DamageSource;F)F listing 880add663732
-  at INVOKE Lnet/minecraft/world/item/component/BlocksAttacks;resolveBlockedDamage(Lnet/minecraft/world/damagesource/DamageSource;FD)F: 1 match [conditional]
+@ModifyExpressionValue -> net/minecraft/world/entity/LivingEntity.applyItemBlocking(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/damagesource/DamageSource;F)Ljava/util/Optional; listing 2b927b83c338
+  at INVOKE Lnet/minecraft/world/item/component/BlocksAttacks;resolveBlockedDamage(Lnet/minecraft/world/damagesource/DamageSource;FD)Ljava/util/Optional; ordinal=1: 2 matches [conditional, conditional], ordinal 1 is conditional
 
 [LivingEntityMixin#arcananovum$witherOneHit]
 @Inject -> net/minecraft/world/entity/LivingEntity.die(Lnet/minecraft/world/damagesource/DamageSource;)V listing 9cc1810777e5
@@ -400,17 +393,17 @@ target net/minecraft/world/entity/LivingEntity extends net/minecraft/world/entit
 @Shadow method playHurtSound(Lnet/minecraft/world/damagesource/DamageSource;)V in net/minecraft/world/entity/LivingEntity: present
 
 [LivingEntityVulnerabilityTrackMixin]
-target net/minecraft/world/entity/LivingEntity extends net/minecraft/world/entity/Entity implements net/minecraft/world/entity/Attackable, net/minecraft/world/waypoints/WaypointTransmitter
+target net/minecraft/world/entity/LivingEntity extends net/minecraft/world/entity/Entity implements net/minecraft/world/entity/Attackable, net/minecraft/world/waypoints/WaypointTransmitter, net/fabricmc/fabric/api/block/v1/fluid/LivingEntityFluidExtension
 
 [LivingEntityVulnerabilityTrackMixin#arcananovum$trackVulnerableDamage]
-@Inject -> net/minecraft/world/entity/LivingEntity.hurtServer(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/damagesource/DamageSource;F)Z listing 99175b86dc70
+@Inject -> net/minecraft/world/entity/LivingEntity.hurtServer(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/damagesource/DamageSource;F)Z listing 8ead0aeab53a
   at HEAD: 1 match [always]
 
 [LocalMobCapCalculatorMixin]
 target net/minecraft/world/level/LocalMobCapCalculator extends java/lang/Object
 
 [LocalMobCapCalculatorMixin#SpawnDensityCapper]
-@Inject -> net/minecraft/world/level/LocalMobCapCalculator.<init>(Lnet/minecraft/server/level/ChunkMap;)V listing 96b5ca753426
+@Inject -> net/minecraft/world/level/LocalMobCapCalculator.<init>(Lnet/minecraft/server/level/ChunkMap;)V listing 3272d07463c6
   at TAIL: 1 match [always]
 
 [LocalMobCapCalculatorMixin#canSpawn]
@@ -464,29 +457,29 @@ target net/minecraft/world/entity/monster/Phantom$PhantomMoveControl extends net
 target net/minecraft/world/entity/monster/Vex$VexMoveControl extends net/minecraft/world/entity/ai/control/MoveControl
 
 [MoveControlMixin#arcananovum$ensnarementMob]
-@Inject -> net/minecraft/world/entity/ai/control/MoveControl.tick()V listing 58c7e4e96662
+@Inject -> net/minecraft/world/entity/ai/control/MoveControl.tick()V listing 2eec6258b742
   at HEAD: 1 match [always]
-@Inject -> net/minecraft/world/entity/ai/control/SmoothSwimmingMoveControl.tick()V listing e6afd2b2a735
+@Inject -> net/minecraft/world/entity/ai/control/SmoothSwimmingMoveControl.tick()V listing 0accf14146af
   at HEAD: 1 match [always]
 @Inject -> net/minecraft/world/entity/ai/control/FlyingMoveControl.tick()V listing e6426ab9dc53
   at HEAD: 1 match [always]
-@Inject -> net/minecraft/world/entity/monster/zombie/Drowned$DrownedMoveControl.tick()V listing 5fa8cdb7afd8
+@Inject -> net/minecraft/world/entity/monster/zombie/Drowned$DrownedMoveControl.tick()V listing 16951236eec6
   at HEAD: 1 match [always]
 @Inject -> net/minecraft/world/entity/monster/cubemob/AbstractCubeMob$CubeMobMoveControl.tick()V listing adbf024749d7
   at HEAD: 1 match [always]
-@Inject -> net/minecraft/world/entity/animal/fish/AbstractFish$FishMoveControl.tick()V listing 20041269ab01
+@Inject -> net/minecraft/world/entity/animal/fish/AbstractFish$FishMoveControl.tick()V listing 20f6f947c952
   at HEAD: 1 match [always]
-@Inject -> net/minecraft/world/entity/animal/turtle/Turtle$TurtleMoveControl.tick()V listing 62dc835be44c
+@Inject -> net/minecraft/world/entity/animal/turtle/Turtle$TurtleMoveControl.tick()V listing a9343262e08e
   at HEAD: 1 match [always]
 @Inject -> net/minecraft/world/entity/animal/rabbit/Rabbit$RabbitMoveControl.tick()V listing c69e4ced50c6
   at HEAD: 1 match [always]
-@Inject -> net/minecraft/world/entity/monster/Ghast$GhastMoveControl.tick()V listing be13ad1a200b
+@Inject -> net/minecraft/world/entity/monster/Ghast$GhastMoveControl.tick()V listing bc75f745a282
   at HEAD: 1 match [always]
-@Inject -> net/minecraft/world/entity/monster/Guardian$GuardianMoveControl.tick()V listing a6ab07f1def6
+@Inject -> net/minecraft/world/entity/monster/Guardian$GuardianMoveControl.tick()V listing 4a02aadb2f09
   at HEAD: 1 match [always]
-@Inject -> net/minecraft/world/entity/monster/Phantom$PhantomMoveControl.tick()V listing 7a09eff7d519
+@Inject -> net/minecraft/world/entity/monster/Phantom$PhantomMoveControl.tick()V listing cccc0611072d
   at HEAD: 1 match [always]
-@Inject -> net/minecraft/world/entity/monster/Vex$VexMoveControl.tick()V listing 3983f3272a15
+@Inject -> net/minecraft/world/entity/monster/Vex$VexMoveControl.tick()V listing 9ab9fa4fc91c
   at HEAD: 1 match [always]
 
 [NaturalSpawnerMixin]
@@ -508,7 +501,7 @@ target net/minecraft/world/level/NaturalSpawner extends java/lang/Object
 target net/minecraft/world/entity/monster/Phantom$PhantomMoveControl extends net/minecraft/world/entity/ai/control/MoveControl
 
 [PhantomMoveControlMixin#arcananovum$ensnarementMobPhantom]
-@Inject -> net/minecraft/world/entity/monster/Phantom$PhantomMoveControl.tick()V listing 7a09eff7d519
+@Inject -> net/minecraft/world/entity/monster/Phantom$PhantomMoveControl.tick()V listing cccc0611072d
   at HEAD: 1 match [always]
 
 [PhantomMoveControlMixin#speed]
@@ -518,7 +511,7 @@ target net/minecraft/world/entity/monster/Phantom$PhantomMoveControl extends net
 target net/minecraft/world/level/levelgen/PhantomSpawner extends java/lang/Object implements net/minecraft/world/level/CustomSpawner
 
 [PhantomSpawnerMixin#arcananovum$fuckPhantoms]
-@ModifyExpressionValue -> net/minecraft/world/level/levelgen/PhantomSpawner.tick(Lnet/minecraft/server/level/ServerLevel;Z)V listing d8228fd0656d
+@ModifyExpressionValue -> net/minecraft/world/level/levelgen/PhantomSpawner.tick(Lnet/minecraft/server/level/ServerLevel;Z)V listing 207603e427ad
   at INVOKE Lnet/minecraft/server/level/ServerPlayer;isSpectator()Z: 1 match [conditional]
 
 [PhantomSwoopGoalMixin]
@@ -546,7 +539,7 @@ target net/minecraft/world/entity/monster/piglin/PiglinAi extends java/lang/Obje
 target net/minecraft/world/entity/player/Player extends net/minecraft/world/entity/Avatar implements net/minecraft/world/entity/ContainerUser
 
 [PlayerMixin#arcananovum$addExperience]
-@Inject -> net/minecraft/world/entity/player/Player.giveExperiencePoints(I)V listing fdfccbbc8115
+@Inject -> net/minecraft/world/entity/player/Player.giveExperiencePoints(I)V listing 6b66efbdf31d
   at RETURN: 1 match [always]
 
 [PlayerMixin#arcananovum$disableFortitudeShield]
@@ -665,7 +658,7 @@ target net/minecraft/server/level/ServerEntity extends java/lang/Object
 target net/minecraft/server/network/ServerGamePacketListenerImpl extends net/minecraft/server/network/ServerCommonPacketListenerImpl implements net/minecraft/network/protocol/game/ServerGamePacketListener, net/minecraft/server/network/ServerPlayerConnection, net/minecraft/network/TickablePacketListener, net/minecraft/network/protocol/game/GameProtocols$Context
 
 [ServerGamePacketListenerImplMixin#arcananovum$ensnarementAndGreavesPlayerOnMove]
-@Inject -> net/minecraft/server/network/ServerGamePacketListenerImpl.handlePlayerPositionChange(DDDFFZZ)V listing f5b8560ce14d
+@Inject -> net/minecraft/server/network/ServerGamePacketListenerImpl.handlePlayerPositionChange(DDDFFZZ)V listing 2c79268fb3fa
   at INVOKE Lnet/minecraft/server/level/ServerPlayer;move(Lnet/minecraft/world/entity/MoverType;Lnet/minecraft/world/phys/Vec3;)V: 1 match [conditional]
 
 [ServerGamePacketListenerImplMixin#arcananovum$ensnarementPlayerTeleport]
@@ -673,15 +666,15 @@ target net/minecraft/server/network/ServerGamePacketListenerImpl extends net/min
   at HEAD: 1 match [always]
 
 [ServerGamePacketListenerImplMixin#arcananovum$ensnarementPlayerX]
-@ModifyVariable -> net/minecraft/server/network/ServerGamePacketListenerImpl.handlePlayerPositionChange(DDDFFZZ)V listing f5b8560ce14d
+@ModifyVariable -> net/minecraft/server/network/ServerGamePacketListenerImpl.handlePlayerPositionChange(DDDFFZZ)V listing 2c79268fb3fa
   at STORE: not analyzed
 
 [ServerGamePacketListenerImplMixin#arcananovum$ensnarementPlayerY]
-@ModifyVariable -> net/minecraft/server/network/ServerGamePacketListenerImpl.handlePlayerPositionChange(DDDFFZZ)V listing f5b8560ce14d
+@ModifyVariable -> net/minecraft/server/network/ServerGamePacketListenerImpl.handlePlayerPositionChange(DDDFFZZ)V listing 2c79268fb3fa
   at STORE: not analyzed
 
 [ServerGamePacketListenerImplMixin#arcananovum$ensnarementPlayerZ]
-@ModifyVariable -> net/minecraft/server/network/ServerGamePacketListenerImpl.handlePlayerPositionChange(DDDFFZZ)V listing f5b8560ce14d
+@ModifyVariable -> net/minecraft/server/network/ServerGamePacketListenerImpl.handlePlayerPositionChange(DDDFFZZ)V listing 2c79268fb3fa
   at STORE: not analyzed
 
 [ServerGamePacketListenerImplMixin#arcananovum$greavesPickblock]
@@ -693,7 +686,7 @@ target net/minecraft/server/network/ServerGamePacketListenerImpl extends net/min
   at INVOKE Lnet/minecraft/network/protocol/PacketUtils;ensureRunningOnSameThread(Lnet/minecraft/network/protocol/Packet;Lnet/minecraft/network/PacketListener;Lnet/minecraft/server/level/ServerLevel;)V shift=AFTER: 1 match [always]
 
 [ServerGamePacketListenerImplMixin#arcananovum$onHandSwap]
-@Inject -> net/minecraft/server/network/ServerGamePacketListenerImpl.handlePlayerAction(Lnet/minecraft/network/protocol/game/ServerboundPlayerActionPacket;)V listing 1bd7fa0963ee
+@Inject -> net/minecraft/server/network/ServerGamePacketListenerImpl.handlePlayerAction(Lnet/minecraft/network/protocol/game/ServerboundPlayerActionPacket;)V listing 404db51e2f89
   at INVOKE Lnet/minecraft/server/level/ServerPlayer;getItemInHand(Lnet/minecraft/world/InteractionHand;)Lnet/minecraft/world/item/ItemStack; ordinal=1: 3 matches [conditional, conditional, conditional], ordinal 1 is conditional
 
 [ServerGamePacketListenerImplMixin#arcananovum$onPlayerLoad]
@@ -701,7 +694,7 @@ target net/minecraft/server/network/ServerGamePacketListenerImpl extends net/min
   at TAIL: 1 match [always]
 
 [ServerGamePacketListenerImplMixin#arcananovum$tetherFlightMoveCheck]
-@ModifyExpressionValue -> net/minecraft/server/network/ServerGamePacketListenerImpl.handlePlayerPositionChange(DDDFFZZ)V listing f5b8560ce14d
+@ModifyExpressionValue -> net/minecraft/server/network/ServerGamePacketListenerImpl.handlePlayerPositionChange(DDDFFZZ)V listing 2c79268fb3fa
   at INVOKE Lnet/minecraft/server/network/ServerGamePacketListenerImpl;shouldCheckPlayerMovement(Z)Z: 1 match [conditional]
 
 [ServerGamePacketListenerImplMixin#awaitingPositionFromClient]
@@ -869,7 +862,7 @@ target de/maxhenkel/voicechat/voice/server/Server extends java/lang/Thread
   at INVOKE Lde/maxhenkel/voicechat/voice/server/Server;broadcast(Ljava/util/Collection;Lde/maxhenkel/voicechat/voice/common/SoundPacket;Lnet/minecraft/server/level/ServerPlayer;Lde/maxhenkel/voicechat/voice/common/PlayerState;Ljava/util/UUID;Ljava/lang/String;)V: 1 match [conditional]
 
 [WanderingTraderMixin]
-target net/minecraft/world/entity/npc/wanderingtrader/WanderingTrader extends net/minecraft/world/entity/npc/villager/AbstractVillager implements net/minecraft/world/item/component/Consumable$OverrideConsumeSound
+target net/minecraft/world/entity/npc/wanderingtrader/WanderingTrader extends net/minecraft/world/entity/npc/villager/AbstractVillager
 
 [WanderingTraderMixin#arcananovum$addArcaneNotesTrade]
 @Inject -> net/minecraft/world/entity/npc/wanderingtrader/WanderingTrader.updateTrades(Lnet/minecraft/server/level/ServerLevel;)V listing 0a1fbcdba99e
@@ -894,6 +887,6 @@ target net/minecraft/world/entity/boss/wither/WitherBoss extends net/minecraft/w
 target net/minecraft/world/entity/boss/wither/WitherBoss extends net/minecraft/world/entity/monster/Monster implements net/minecraft/world/entity/monster/RangedAttackMob
 
 [WitherBossMixin#arcananovum$redirectSpawnSound]
-@Redirect -> net/minecraft/world/entity/boss/wither/WitherBoss.customServerAiStep(Lnet/minecraft/server/level/ServerLevel;)V listing df56daa17051
+@Redirect -> net/minecraft/world/entity/boss/wither/WitherBoss.customServerAiStep(Lnet/minecraft/server/level/ServerLevel;)V listing be9b463775fb
   at INVOKE Lnet/minecraft/server/level/ServerLevel;globalLevelEvent(ILnet/minecraft/core/BlockPos;I)V: 1 match [conditional]
 

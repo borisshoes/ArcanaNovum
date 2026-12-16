@@ -30,7 +30,6 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.util.Mth;
 import net.minecraft.world.Container;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -149,7 +148,7 @@ public class EssenceEgg extends ArcanaItem {
    }
    
    public static void setUses(ItemStack stack, int uses){
-      uses = Mth.clamp(uses, 0, 1000000);
+      uses = Math.clamp(uses, 0, 1000000);
       
       if(uses <= 0){
          stack.shrink(stack.getCount());
@@ -161,7 +160,7 @@ public class EssenceEgg extends ArcanaItem {
    
    public static void addUses(ItemStack stack, int uses){
       int curUses = getIntProperty(stack, USES_TAG);
-      int newUses = Mth.clamp(uses + curUses, 0, 1000000);
+      int newUses = Math.clamp(uses + curUses, 0, 1000000);
       if(newUses <= 0){
          stack.shrink(stack.getCount());
       }else{
@@ -198,7 +197,7 @@ public class EssenceEgg extends ArcanaItem {
    
    public class EssenceEggItem extends ArcanaPolymerItem {
       public EssenceEggItem(){
-         super(getThis());
+         super(getThis(), dispensed(getArcanaItemComponents(), ArcanaRegistry.ESSENCE_EGG_DISPENSE_BEHAVIOR));
       }
       
       @Override

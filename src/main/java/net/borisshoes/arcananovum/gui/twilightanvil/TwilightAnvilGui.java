@@ -29,6 +29,7 @@ import net.borisshoes.borislib.gui.GuiHelper;
 import net.borisshoes.borislib.utils.SoundUtils;
 import net.borisshoes.borislib.utils.TextUtils;
 import net.minecraft.ChatFormatting;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -39,6 +40,7 @@ import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.level.Level;
 
 import java.util.List;
@@ -92,7 +94,7 @@ public class TwilightAnvilGui extends SimpleGui implements VirtualInventoryGui<W
          setSlot(i, GuiElementBuilder.from(GraphicalItem.withColor(GraphicalItem.MENU_TOP, ArcanaColors.LAPIS_COLOR)).setName(Component.literal("Twilight Anvil").withStyle(ChatFormatting.DARK_PURPLE)));
       }
       
-      GuiElementBuilder equipmentItem = new GuiElementBuilder(Items.NAME_TAG).hideDefaultTooltip();
+      GuiElementBuilder equipmentItem = new GuiElementBuilder(Items.NAME_TAG).hideDefaultTooltip().splitLines(false);
       equipmentItem.setName((Component.literal("")
             .append(Component.literal("Rename Items").withStyle(ChatFormatting.AQUA))));
       equipmentItem.setCallback((clickType) -> {
@@ -100,7 +102,7 @@ public class TwilightAnvilGui extends SimpleGui implements VirtualInventoryGui<W
       });
       setSlot(0, equipmentItem);
       
-      GuiElementBuilder arcanaItem = new GuiElementBuilder(Items.END_CRYSTAL).hideDefaultTooltip();
+      GuiElementBuilder arcanaItem = new GuiElementBuilder(Items.END_CRYSTAL).hideDefaultTooltip().splitLines(false);
       arcanaItem.setName((Component.literal("")
             .append(Component.literal("Augment Arcana Items").withStyle(ChatFormatting.LIGHT_PURPLE))));
       arcanaItem.setCallback((clickType) -> {
@@ -108,7 +110,7 @@ public class TwilightAnvilGui extends SimpleGui implements VirtualInventoryGui<W
       });
       setSlot(2, arcanaItem);
       
-      GuiElementBuilder anvilItem = new GuiElementBuilder(Items.ANVIL);
+      GuiElementBuilder anvilItem = new GuiElementBuilder(Items.ANVIL).setComponent(DataComponents.TOOLTIP_DISPLAY, GraphicalItem.NO_SPLIT_TOOLTIP);
       anvilItem.setName((Component.literal("")
             .append(Component.literal("Enhanced Anvil").withStyle(ChatFormatting.YELLOW))));
       anvilItem.setCallback((clickType) -> {
@@ -122,7 +124,7 @@ public class TwilightAnvilGui extends SimpleGui implements VirtualInventoryGui<W
    public void buildAnvilGui(){
       GuiHelper.outlineGUI(this, ArcanaColors.ARCANA_COLOR, Component.empty());
       
-      GuiElementBuilder itemsPane = GuiElementBuilder.from(GraphicalItem.withColor(GraphicalItem.MENU_MIDDLE, ArcanaColors.ARCANA_COLOR)).hideDefaultTooltip();
+      GuiElementBuilder itemsPane = GuiElementBuilder.from(GraphicalItem.withColor(GraphicalItem.MENU_MIDDLE, ArcanaColors.ARCANA_COLOR)).hideDefaultTooltip().splitLines(false);
       itemsPane.setName((Component.literal("")
             .append(Component.literal("<- Place Items Here ->").withStyle(ChatFormatting.BLUE))));
       setSlot(11, itemsPane);
@@ -136,12 +138,12 @@ public class TwilightAnvilGui extends SimpleGui implements VirtualInventoryGui<W
       ItemStack input1 = inventory.getItem(0);
       ItemStack input2 = inventory.getItem(1);
       TwilightAnvilBlockEntity.AnvilOutputSet outputSet = blockEntity.calculateOutput(input1, input2);
-      GuiElementBuilder xpItem = new GuiElementBuilder(Items.EXPERIENCE_BOTTLE).hideDefaultTooltip();
+      GuiElementBuilder xpItem = new GuiElementBuilder(Items.EXPERIENCE_BOTTLE).hideDefaultTooltip().splitLines(false);
       xpItem.setName((Component.literal("")
             .append(Component.literal("XP Cost").withStyle(ChatFormatting.GREEN))));
       
       if(!outputSet.output().isEmpty()){
-         GuiElementBuilder outputElem = GuiElementBuilder.from(outputSet.output());
+         GuiElementBuilder outputElem = GuiElementBuilder.from(outputSet.output()).updateComponent(DataComponents.TOOLTIP_DISPLAY, TooltipDisplay.DEFAULT, ArcanaItemUtils::noSplitLines);
          outputElem.setCallback((clickType) -> attemptAnvil());
          setSlot(14, outputElem);
          
@@ -158,8 +160,8 @@ public class TwilightAnvilGui extends SimpleGui implements VirtualInventoryGui<W
          setSlot(16, xpItem);
       }
       
-      setSlot(10, new Slot(inventory, 0, 0, 0));
-      setSlot(12, new Slot(inventory, 1, 0, 0));
+      setSlot(10, new Slot(inventory, 0, 0, 0, Slot.Section.INPUT));
+      setSlot(12, new Slot(inventory, 1, 0, 0, Slot.Section.SECOND_INPUT));
       
       setTitle(Component.literal("Tinker Items"));
    }
@@ -175,7 +177,7 @@ public class TwilightAnvilGui extends SimpleGui implements VirtualInventoryGui<W
          if(forge != null){
             item = ArcanaBlockEntity.getBlockEntityAsItem(forge, forge.getLevel());
             arcanaItem = ArcanaItemUtils.identifyItem(item);
-            GuiElementBuilder itemElem = GuiElementBuilder.from(item);
+            GuiElementBuilder itemElem = GuiElementBuilder.from(item).updateComponent(DataComponents.TOOLTIP_DISPLAY, TooltipDisplay.DEFAULT, ArcanaItemUtils::noSplitLines);
             itemElem.setCallback(clickType -> {
                tinkerSlotType = 0;
                buildGui();
@@ -188,7 +190,7 @@ public class TwilightAnvilGui extends SimpleGui implements VirtualInventoryGui<W
       }else if(tinkerSlotType == 2){
          item = ArcanaBlockEntity.getBlockEntityAsItem(blockEntity, blockEntity.getLevel());
          arcanaItem = ArcanaItemUtils.identifyItem(item);
-         GuiElementBuilder itemElem = GuiElementBuilder.from(item);
+         GuiElementBuilder itemElem = GuiElementBuilder.from(item).updateComponent(DataComponents.TOOLTIP_DISPLAY, TooltipDisplay.DEFAULT, ArcanaItemUtils::noSplitLines);
          itemElem.setCallback(clickType -> {
             tinkerSlotType = 0;
             buildGui();
@@ -196,10 +198,10 @@ public class TwilightAnvilGui extends SimpleGui implements VirtualInventoryGui<W
          setSlot(4, itemElem);
       }else{
          arcanaItem = ArcanaItemUtils.identifyItem(item);
-         setSlot(4, new Slot(inventory, 0, 0, 0));
+         setSlot(4, new Slot(inventory, 0, 0, 0, Slot.Section.INPUT));
       }
       
-      GuiElementBuilder itemPage = new GuiElementBuilder(Items.ANVIL).hideDefaultTooltip();
+      GuiElementBuilder itemPage = new GuiElementBuilder(Items.ANVIL).hideDefaultTooltip().splitLines(false);
       itemPage.setName(Component.literal("Item Page").withStyle(ChatFormatting.DARK_PURPLE));
       itemPage.addLoreLine(TextUtils.removeItalics(Component.literal("")
             .append(Component.literal("Click ").withStyle(ChatFormatting.GREEN))
@@ -218,7 +220,7 @@ public class TwilightAnvilGui extends SimpleGui implements VirtualInventoryGui<W
       });
       setSlot(31, itemPage);
       
-      GuiElementBuilder tinkerAnvil = GuiElementBuilder.from(ArcanaRegistry.TWILIGHT_ANVIL.getPrefItemNoLore()).hideDefaultTooltip();
+      GuiElementBuilder tinkerAnvil = GuiElementBuilder.from(ArcanaRegistry.TWILIGHT_ANVIL.getPrefItemNoLore()).hideDefaultTooltip().splitLines(false);
       tinkerAnvil.setName(Component.literal("Augment This Twilight Anvil").withStyle(ChatFormatting.BLUE));
       tinkerAnvil.addLoreLine(TextUtils.removeItalics((Component.literal("")
             .append(Component.literal("Click").withStyle(ChatFormatting.AQUA))
@@ -232,7 +234,7 @@ public class TwilightAnvilGui extends SimpleGui implements VirtualInventoryGui<W
       });
       setSlot(0, tinkerAnvil);
       
-      GuiElementBuilder tinkerForge = GuiElementBuilder.from(ArcanaRegistry.STARLIGHT_FORGE.getPrefItemNoLore()).hideDefaultTooltip();
+      GuiElementBuilder tinkerForge = GuiElementBuilder.from(ArcanaRegistry.STARLIGHT_FORGE.getPrefItemNoLore()).hideDefaultTooltip().splitLines(false);
       tinkerForge.setName(Component.literal("Augment This Starlight Forge").withStyle(ChatFormatting.BLUE));
       tinkerForge.addLoreLine(TextUtils.removeItalics((Component.literal("")
             .append(Component.literal("Click").withStyle(ChatFormatting.AQUA))
@@ -246,7 +248,7 @@ public class TwilightAnvilGui extends SimpleGui implements VirtualInventoryGui<W
       });
       setSlot(8, tinkerForge);
       
-      GuiElementBuilder augmentPane = GuiElementBuilder.from(GraphicalItem.withColor(GraphicalItem.PAGE_BG, arcanaItem == null ? ArcanaColors.DARK_COLOR : ArcanaColors.LIGHT_COLOR)).hideDefaultTooltip();
+      GuiElementBuilder augmentPane = GuiElementBuilder.from(GraphicalItem.withColor(GraphicalItem.PAGE_BG, arcanaItem == null ? ArcanaColors.DARK_COLOR : ArcanaColors.LIGHT_COLOR)).hideDefaultTooltip().splitLines(false);
       augmentPane.setName((Component.literal("")
             .append(Component.literal("Unlocked augments can be applied to enhance Arcana Items!").withStyle(ChatFormatting.LIGHT_PURPLE))));
       
@@ -259,7 +261,7 @@ public class TwilightAnvilGui extends SimpleGui implements VirtualInventoryGui<W
       ArcanaPlayerData profile = ArcanaNovum.data(player);
       boolean unlockedItem = profile.hasResearched(arcanaItem);
       if(!unlockedItem){
-         GuiElementBuilder lockedPane = GuiElementBuilder.from(GraphicalItem.withColor(GraphicalItem.PAGE_BG, ArcanaColors.ERROR_COLOR)).hideDefaultTooltip();
+         GuiElementBuilder lockedPane = GuiElementBuilder.from(GraphicalItem.withColor(GraphicalItem.PAGE_BG, ArcanaColors.ERROR_COLOR)).hideDefaultTooltip().splitLines(false);
          lockedPane.setName((Component.literal("")
                .append(Component.literal("You must first research this Arcana Item!").withStyle(ChatFormatting.RED))));
          
@@ -281,7 +283,7 @@ public class TwilightAnvilGui extends SimpleGui implements VirtualInventoryGui<W
             ArcanaRarity[] tiers = augment.getTiers();
             
             GuiElementBuilder augmentItem1 = GuiElementBuilder.from(augment.getDisplayItem());
-            augmentItem1.hideDefaultTooltip().setName(augment.getTranslatedName().withStyle(ChatFormatting.DARK_PURPLE)).addLoreLine(TextUtils.removeItalics(augment.getTierDisplay()));
+            augmentItem1.hideDefaultTooltip().splitLines(false).setName(augment.getTranslatedName().withStyle(ChatFormatting.DARK_PURPLE)).addLoreLine(TextUtils.removeItalics(augment.getTierDisplay()));
             
             List<Component> descLines = augment.getDescription();
             for(Component descLine : descLines){
@@ -294,7 +296,7 @@ public class TwilightAnvilGui extends SimpleGui implements VirtualInventoryGui<W
             GuiElementBuilder augmentItem2;
             if(generic){ // Generic
                augmentItem2 = GuiElementBuilder.from(GraphicalItem.withColor(GraphicalItem.ORB,ArcanaColors.ARCANA_COLOR));
-               augmentItem2.hideDefaultTooltip().glow().setName(
+               augmentItem2.hideDefaultTooltip().splitLines(false).glow().setName(
                      Component.literal("Generic Augmentation").withStyle(ChatFormatting.DARK_PURPLE));
                augmentItem2.addLoreLine(TextUtils.removeItalics(Component.literal("")
                      .append(Component.literal("These augments are always active").withStyle(ChatFormatting.AQUA))));
@@ -302,14 +304,14 @@ public class TwilightAnvilGui extends SimpleGui implements VirtualInventoryGui<W
                      .append(Component.literal("You do not need to augment your Tome to receive their boons").withStyle(ChatFormatting.AQUA))));
             }else if(curItemLevel >= tiers.length){ // Item Level = max
                augmentItem2 = GuiElementBuilder.from(GraphicalItem.withColor(GraphicalItem.ORB,ArcanaColors.ARCANA_COLOR));
-               augmentItem2.hideDefaultTooltip().glow().setName(
+               augmentItem2.hideDefaultTooltip().splitLines(false).glow().setName(
                      Component.literal("Level ").withStyle(ChatFormatting.DARK_PURPLE)
                            .append(Component.literal("" + curItemLevel).withStyle(ChatFormatting.LIGHT_PURPLE)));
                augmentItem2.addLoreLine(TextUtils.removeItalics(Component.literal("")
                      .append(Component.literal("Max Level").withStyle(ChatFormatting.AQUA))));
             }else if(augmentLvl == 0 && curItemLevel == 0){ // Item & player lvl = 0
                augmentItem2 = GuiElementBuilder.from(GraphicalItem.withColor(GraphicalItem.CANCEL_COLOR,ArcanaColors.ARCANA_COLOR));
-               augmentItem2.hideDefaultTooltip().glow().setName(
+               augmentItem2.hideDefaultTooltip().splitLines(false).glow().setName(
                      Component.literal("Not Augmented").withStyle(ChatFormatting.DARK_PURPLE));
                augmentItem2.addLoreLine(TextUtils.removeItalics(Component.literal("")
                      .append(Component.literal("Augment Locked!").withStyle(ChatFormatting.DARK_RED))));
@@ -322,7 +324,7 @@ public class TwilightAnvilGui extends SimpleGui implements VirtualInventoryGui<W
                      .append(Component.literal("Unlock augments on the item's page").withStyle(ChatFormatting.DARK_AQUA))));
             }else if(curItemLevel >= augmentLvl){ // Item level != max & >= player level
                augmentItem2 = GuiElementBuilder.from(GraphicalItem.withColor(GraphicalItem.CANCEL_COLOR,ArcanaColors.ARCANA_COLOR));
-               augmentItem2.hideDefaultTooltip().glow().setName(
+               augmentItem2.hideDefaultTooltip().splitLines(false).glow().setName(
                      Component.literal("Current Level: ").withStyle(ChatFormatting.DARK_PURPLE)
                            .append(Component.literal("" + curItemLevel).withStyle(ChatFormatting.LIGHT_PURPLE)));
                augmentItem2.addLoreLine(TextUtils.removeItalics(Component.literal("")
@@ -337,13 +339,13 @@ public class TwilightAnvilGui extends SimpleGui implements VirtualInventoryGui<W
                      .append(Component.literal("Unlock augments on the item's page").withStyle(ChatFormatting.DARK_AQUA))));
             }else if(ArcanaAugments.isIncompatible(item, augment)){ // Incompatible augment
                augmentItem2 = GuiElementBuilder.from(GraphicalItem.withColor(GraphicalItem.CANCEL_COLOR,ArcanaColors.ERROR_COLOR));
-               augmentItem2.hideDefaultTooltip().glow().setName(
+               augmentItem2.hideDefaultTooltip().splitLines(false).glow().setName(
                      Component.literal("Incompatible Augment").withStyle(ChatFormatting.DARK_PURPLE));
                augmentItem2.addLoreLine(TextUtils.removeItalics(Component.literal("")
                      .append(Component.literal("This augment is incompatible with present augments").withStyle(ChatFormatting.DARK_RED))));
             }else if(curItemLevel == 0){ // Item level = 0: Augment Catalyst
                augmentItem2 = GuiElementBuilder.from(ArcanaRarity.getAugmentCatalyst(tiers[0]).getPrefItemNoLore());
-               augmentItem2.hideDefaultTooltip().setName(
+               augmentItem2.hideDefaultTooltip().splitLines(false).setName(
                      Component.literal("Not Augmented").withStyle(ChatFormatting.DARK_PURPLE));
                augmentItem2.addLoreLine(TextUtils.removeItalics(Component.literal("")
                      .append(Component.literal("Level: ").withStyle(ChatFormatting.BLUE))
@@ -362,7 +364,7 @@ public class TwilightAnvilGui extends SimpleGui implements VirtualInventoryGui<W
                      .append(Component.literal(" to augment your item").withStyle(ChatFormatting.DARK_AQUA))));
             }else{ // Item level != max & < player level: Augment Catalyst
                augmentItem2 = GuiElementBuilder.from(ArcanaRarity.getAugmentCatalyst(tiers[curItemLevel]).getPrefItemNoLore());
-               augmentItem2.hideDefaultTooltip().setName(
+               augmentItem2.hideDefaultTooltip().splitLines(false).setName(
                      Component.literal("Current Level: ").withStyle(ChatFormatting.DARK_PURPLE)
                            .append(Component.literal("" + curItemLevel).withStyle(ChatFormatting.LIGHT_PURPLE)));
                augmentItem2.addLoreLine(TextUtils.removeItalics(Component.literal("")
@@ -509,7 +511,7 @@ public class TwilightAnvilGui extends SimpleGui implements VirtualInventoryGui<W
          inventory.setItem(1, ItemStack.EMPTY);
       }
       setSlot(14, ItemStack.EMPTY);
-      GuiElementBuilder xpItem = new GuiElementBuilder(Items.EXPERIENCE_BOTTLE).hideDefaultTooltip();
+      GuiElementBuilder xpItem = new GuiElementBuilder(Items.EXPERIENCE_BOTTLE).hideDefaultTooltip().splitLines(false);
       xpItem.setName((Component.literal("")
             .append(Component.literal("XP Cost").withStyle(ChatFormatting.GREEN))));
       xpItem.addLoreLine(TextUtils.removeItalics((Component.literal("")

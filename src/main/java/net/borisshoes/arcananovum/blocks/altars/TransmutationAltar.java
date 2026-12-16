@@ -49,6 +49,7 @@ import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -78,7 +79,7 @@ public class TransmutationAltar extends ArcanaBlock implements MultiblockCore {
       rarity = ArcanaRarity.SOVEREIGN;
       categories = new ArcaneTomeGui.TomeFilter[]{ArcanaRarity.getTomeFilter(rarity), ArcaneTomeGui.TomeFilter.BLOCKS, ArcaneTomeGui.TomeFilter.ALTARS};
       vanillaItem = Items.DIAMOND_BLOCK;
-      block = new TransmutationAltarBlock(BlockBehaviour.Properties.of().noOcclusion().mapColor(MapColor.DIAMOND).strength(5.0f, 1200.0f).requiresCorrectToolForDrops().sound(SoundType.AMETHYST));
+      block = new TransmutationAltarBlock(BlockBehaviour.Properties.of().noOcclusion().mapColor(MapColor.DIAMOND).strength(5.0f, 1200.0f).requiresCorrectToolForDrops().sound(BlockSoundSets.AMETHYST_BLOCK));
       item = new TransmutationAltarItem(this.block);
       displayName = Component.translatableWithFallback("item." + MOD_ID + "." + ID, name).withStyle(ChatFormatting.BOLD, ChatFormatting.AQUA);
       researchTasks = new ResourceKey[]{ResearchTasks.ADVANCEMENT_TRADE, ResearchTasks.OBTAIN_AMETHYST_SHARD, ResearchTasks.OBTAIN_DIAMOND, ResearchTasks.ADVANCEMENT_OBTAIN_CRYING_OBSIDIAN};

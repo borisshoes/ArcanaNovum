@@ -14,7 +14,7 @@ public class GreavesSlot extends Slot {
          stack.getItem() instanceof BlockItem && stack.getMaxStackSize() > 1;
    
    public GreavesSlot(Container inventory, int index, int x, int y){
-      super(inventory, index, x, y);
+      super(inventory, index, x, y, Slot.Section.CONTAINER);
    }
    
    @Override

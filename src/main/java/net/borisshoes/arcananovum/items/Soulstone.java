@@ -29,7 +29,6 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EntityType;
@@ -221,7 +220,7 @@ public class Soulstone extends ArcanaItem {
       }
       ItemStack item = stack.copy();
       
-      newSouls = Mth.clamp(newSouls, 0, Integer.MAX_VALUE);
+      newSouls = Math.clamp(newSouls, 0, Integer.MAX_VALUE);
       putProperty(item, SOULS_TAG, newSouls);
       putProperty(item, SOULS_FROM_SPEAR_TAG, Math.min(getIntProperty(item, SOULS_FROM_SPEAR_TAG), newSouls));
       return ArcanaRegistry.SOULSTONE.buildItemLore(item, BorisLib.SERVER);

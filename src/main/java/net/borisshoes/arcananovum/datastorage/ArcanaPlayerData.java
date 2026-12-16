@@ -1288,7 +1288,7 @@ public class ArcanaPlayerData implements StorableData {
       // c_investigate c_tinker c_reach
       Structure structure = player.level().structureManager().registryAccess().lookupOrThrow(Registries.STRUCTURE).getValue(BuiltinStructures.ANCIENT_CITY);
       StructureStart start = player.level().structureManager().getStructureAt(player.blockPosition(), structure);
-      if(!(start.isValid() && start.canBeReferenced())) return;
+      if(!(start != null && start.canBeReferenced())) return;
       
       DialogHelper.sendDialog(List.of(player), new Dialog(new ArrayList<>(Arrays.asList(
             Component.literal("\n")
@@ -1545,7 +1545,7 @@ public class ArcanaPlayerData implements StorableData {
       if(cEventFound != null && msg.equalsIgnoreCase("c_investigate")){
          Structure structure = player.level().structureManager().registryAccess().lookupOrThrow(Registries.STRUCTURE).getValue(BuiltinStructures.ANCIENT_CITY);
          StructureStart start = player.level().structureManager().getStructureAt(player.blockPosition(), structure);
-         if(!(start.isValid() && start.canBeReferenced())){
+         if(!(start != null && start.canBeReferenced())){
             player.sendSystemMessage(Component.literal("Return to the portal...").withStyle(ChatFormatting.RED, ChatFormatting.ITALIC), true);
             SoundUtils.playSongToPlayer(player, SoundEvents.FIRE_EXTINGUISH, 0.5f, 0.7f);
             return;
@@ -1591,7 +1591,7 @@ public class ArcanaPlayerData implements StorableData {
          
          Structure structure = player.level().structureManager().registryAccess().lookupOrThrow(Registries.STRUCTURE).getValue(BuiltinStructures.ANCIENT_CITY);
          StructureStart start = player.level().structureManager().getStructureAt(player.blockPosition(), structure);
-         if(!(start.isValid() && start.canBeReferenced())){
+         if(!(start != null && start.canBeReferenced())){
             player.sendSystemMessage(Component.literal("Return to the portal...").withStyle(ChatFormatting.RED, ChatFormatting.ITALIC), true);
             SoundUtils.playSongToPlayer(player, SoundEvents.FIRE_EXTINGUISH, 0.5f, 0.7f);
             return;

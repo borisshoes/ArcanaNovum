@@ -25,7 +25,6 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -82,7 +81,7 @@ public class SiphoningArrows extends RunicArrow {
          double percentage = MinecraftUtils.getArrowPercentage(arrow);
          double minHeal = ArcanaNovum.CONFIG.getDouble(ArcanaConfig.SIPHONING_ARROW_MIN_HEAL);
          double maxHeal = ArcanaNovum.CONFIG.getDouble(ArcanaConfig.SIPHONING_ARROW_MAX_HEAL);
-         float heal = (float) Mth.clamp(percentage * maxHeal, minHeal, maxHeal);
+         float heal = (float) Math.clamp(percentage * maxHeal, minHeal, Math.max(minHeal, maxHeal));
          float overhealCap = ArcanaNovum.CONFIG.getFloatList(ArcanaConfig.SIPHONING_ARROW_OVERHEAL_PER_LVL).get(arrow.getAugment(ArcanaAugments.OVERHEAL));
          
          if(player.getHealth() < 1.5f){
@@ -92,7 +91,7 @@ public class SiphoningArrows extends RunicArrow {
             }));
          }
          
-         float overheal = Mth.clamp((heal + player.getHealth()) - player.getMaxHealth(), 0, overhealCap);
+         float overheal = Math.clamp((heal + player.getHealth()) - player.getMaxHealth(), 0, overhealCap);
          if(overheal > 0){
             float curAbs = player.getAbsorptionAmount();
             BorisLib.addTickTimerCallback(new OverhealTimerCallback(100, player, overheal));

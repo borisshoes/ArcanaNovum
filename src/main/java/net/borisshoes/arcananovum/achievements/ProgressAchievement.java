@@ -9,7 +9,6 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
 
 import java.text.DecimalFormat;
@@ -32,7 +31,7 @@ public class ProgressAchievement extends ArcanaAchievement {
    
    protected boolean setProgress(int progress){
       boolean had = isAcquired();
-      this.progress = Mth.clamp(progress, 0, goal);
+      this.progress = Math.clamp(progress, 0, goal);
       setAcquired(this.progress >= goal);
       return isAcquired() && !had;
    }

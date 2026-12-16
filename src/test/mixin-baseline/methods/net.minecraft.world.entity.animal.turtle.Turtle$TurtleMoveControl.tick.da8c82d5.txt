@@ -124,10 +124,6 @@
     ALOAD 0
     GETFIELD net/minecraft/world/entity/animal/turtle/Turtle$TurtleMoveControl.mob : Lnet/minecraft/world/entity/Mob;
     CHECKCAST net/minecraft/world/entity/animal/turtle/Turtle
-    ALOAD 0
-    GETFIELD net/minecraft/world/entity/animal/turtle/Turtle$TurtleMoveControl.mob : Lnet/minecraft/world/entity/Mob;
-    CHECKCAST net/minecraft/world/entity/animal/turtle/Turtle
-    INVOKEVIRTUAL net/minecraft/world/entity/animal/turtle/Turtle.getDeltaMovement ()Lnet/minecraft/world/phys/Vec3;
     DCONST_0
     ALOAD 0
     GETFIELD net/minecraft/world/entity/animal/turtle/Turtle$TurtleMoveControl.mob : Lnet/minecraft/world/entity/Mob;
@@ -139,8 +135,7 @@
     LDC 0.1D
     DMUL
     DCONST_0
-    INVOKEVIRTUAL net/minecraft/world/phys/Vec3.add (DDD)Lnet/minecraft/world/phys/Vec3;
-    INVOKEVIRTUAL net/minecraft/world/entity/animal/turtle/Turtle.setDeltaMovement (Lnet/minecraft/world/phys/Vec3;)V
+    INVOKEVIRTUAL net/minecraft/world/entity/animal/turtle/Turtle.addDeltaMovement (DDD)V
     RETURN
-    MAXSTACK = 8
+    MAXSTACK = 7
     MAXLOCALS = 11

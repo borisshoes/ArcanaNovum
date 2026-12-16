@@ -13,15 +13,18 @@ import net.borisshoes.arcananovum.recipes.RecipeManager;
 import net.borisshoes.arcananovum.recipes.arcana.ArcanaRecipe;
 import net.borisshoes.arcananovum.utils.ArcanaItemUtils;
 import net.borisshoes.arcananovum.utils.EnhancedStatUtils;
+import net.borisshoes.borislib.gui.GraphicalItem;
 import net.borisshoes.borislib.utils.MinecraftUtils;
 import net.borisshoes.borislib.utils.TextUtils;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.NonNullList;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.Container;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.CraftingRecipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
@@ -106,7 +109,7 @@ public class StarlightForgeInventoryListener implements ContainerWatcher {
          ArcanaRecipe recipe = RecipeManager.getMatchingRecipe(inv, blockEntity);
          
          if(recipe == null){
-            GuiElementBuilder table = new GuiElementBuilder(Items.CRAFTING_TABLE).hideDefaultTooltip();
+            GuiElementBuilder table = new GuiElementBuilder(Items.CRAFTING_TABLE).hideDefaultTooltip().splitLines(false);
             table.setName(Component.literal("Forge Item").withStyle(ChatFormatting.DARK_PURPLE));
             table.addLoreLine(TextUtils.removeItalics(Component.literal("")
                   .append(Component.literal("Click Here").withStyle(ChatFormatting.GREEN))
@@ -116,7 +119,7 @@ public class StarlightForgeInventoryListener implements ContainerWatcher {
             gui.setSlot(25, table);
             gui.setLoadedRecipe(null);
          }else{
-            GuiElementBuilder table = GuiElementBuilder.from(recipe.getDisplayStack()).addLoreLine(Component.literal("")).addLoreLine(TextUtils.removeItalics(Component.literal("Click to Forge!").withStyle(ChatFormatting.AQUA, ChatFormatting.BOLD))).glow();
+            GuiElementBuilder table = GuiElementBuilder.from(recipe.getDisplayStack()).updateComponent(DataComponents.TOOLTIP_DISPLAY, TooltipDisplay.DEFAULT, ArcanaItemUtils::noSplitLines).addLoreLine(Component.literal("")).addLoreLine(TextUtils.removeItalics(Component.literal("Click to Forge!").withStyle(ChatFormatting.AQUA, ChatFormatting.BOLD))).glow();
             table.setCallback((clickType) -> {
                if(gui.isOnClickCooldown()) return;
                ArcanaRecipe foundRecipe = RecipeManager.getMatchingRecipe(gui.getInventory(), blockEntity);
@@ -151,7 +154,7 @@ public class StarlightForgeInventoryListener implements ContainerWatcher {
          ItemStack output = MinecraftUtils.removeLore(getEnhancedStack(inv).copy());
          
          if(!output.isEmpty()){
-            GuiElementBuilder craftingItem = GuiElementBuilder.from(output).hideDefaultTooltip();
+            GuiElementBuilder craftingItem = GuiElementBuilder.from(output).hideDefaultTooltip().splitLines(false);
             craftingItem.setName((Component.literal("")
                   .append(Component.literal("Forge Item").withStyle(ChatFormatting.AQUA))));
             craftingItem.addLoreLine(TextUtils.removeItalics((Component.literal("")
@@ -182,7 +185,7 @@ public class StarlightForgeInventoryListener implements ContainerWatcher {
             });
             gui.setSlot(15, craftingItem);
          }else{
-            GuiElementBuilder craftingItem = new GuiElementBuilder(Items.CRAFTING_TABLE);
+            GuiElementBuilder craftingItem = new GuiElementBuilder(Items.CRAFTING_TABLE).setComponent(DataComponents.TOOLTIP_DISPLAY, GraphicalItem.NO_SPLIT_TOOLTIP);
             craftingItem.setName((Component.literal("")
                   .append(Component.literal("Forge Item").withStyle(ChatFormatting.AQUA))));
             craftingItem.addLoreLine(TextUtils.removeItalics((Component.literal("")

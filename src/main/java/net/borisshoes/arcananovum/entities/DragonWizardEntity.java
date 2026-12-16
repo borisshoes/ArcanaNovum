@@ -16,7 +16,6 @@ import net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.DamageTypeTags;
-import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -247,7 +246,7 @@ public class DragonWizardEntity extends Illusioner implements PolymerEntity {
    
    private Skeleton makeSkeleton(ServerLevel endWorld, int numPlayers){
       Skeleton skeleton = new Skeleton(EntityTypes.SKELETON, endWorld);
-      float skeletonHP = Mth.clamp(20 + numPlayers * 2, 20, 80);
+      float skeletonHP = Math.clamp(20 + numPlayers * 2, 20, 80);
       skeleton.getAttribute(Attributes.MAX_HEALTH).setBaseValue(skeletonHP);
       skeleton.setHealth(skeletonHP);
       skeleton.setPersistenceRequired();

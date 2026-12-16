@@ -18,7 +18,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
-import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import org.jetbrains.annotations.Nullable;
@@ -96,14 +95,14 @@ public class ExoticMatter extends EnergyItem {
    }
    
    public int useFuel(ItemStack item, int fuel){
-      int newFuel = Mth.clamp(getEnergy(item) - fuel, 0, getMaxEnergy(item));
+      int newFuel = Math.clamp(getEnergy(item) - fuel, 0, getMaxEnergy(item));
       setEnergy(item, newFuel);
       buildItemLore(item, BorisLib.SERVER);
       return newFuel;
    }
    
    public void setFuel(ItemStack item, int fuel){
-      int newFuel = Mth.clamp(fuel, 0, getMaxEnergy(item));
+      int newFuel = Math.clamp(fuel, 0, getMaxEnergy(item));
       setEnergy(item, newFuel);
       buildItemLore(item, BorisLib.SERVER);
    }

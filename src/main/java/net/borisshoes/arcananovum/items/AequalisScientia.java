@@ -580,7 +580,7 @@ public class AequalisScientia extends ArcanaItem {
             if(!data.completedCeptyus() && data.canAttemptCeptyus() && data.getLastCeptyusAttempt() <= 0 && ArcanaNovum.CONFIG.getBoolean(ArcanaConfig.CEPTYUS_EVENT_ENABLED)){
                Structure structure = player.level().structureManager().registryAccess().lookupOrThrow(Registries.STRUCTURE).getValue(BuiltinStructures.ANCIENT_CITY);
                StructureStart start = player.level().structureManager().getStructureAt(player.blockPosition(), structure);
-               if(start.isValid() && start.canBeReferenced()){
+               if(start != null && start.canBeReferenced()){
                   data.startCeptyus(player);
                   data.setLastCeptyusAttempt(36000);
                }

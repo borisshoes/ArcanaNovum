@@ -49,7 +49,7 @@ public class StarpathAltarChartsGui extends PagedGui<StarpathAltarBlockEntity.Ta
       blankItem(GuiElementBuilder.from(GraphicalItem.withColor(GraphicalItem.PAGE_BG, 0x20224B)).hideTooltip());
       
       itemElemBuilder((entry, index) -> {
-         GuiElementBuilder destItem = new GuiElementBuilder(Items.FILLED_MAP).hideDefaultTooltip();
+         GuiElementBuilder destItem = new GuiElementBuilder(Items.FILLED_MAP).hideDefaultTooltip().splitLines(false);
          destItem.setName(Component.literal(entry.name()).withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD));
          destItem.addLoreLine(TextUtils.removeItalics(Component.literal(entry.getBlockCoords().toShortString()).withStyle(ChatFormatting.YELLOW)));
          if(stargate){
@@ -97,7 +97,7 @@ public class StarpathAltarChartsGui extends PagedGui<StarpathAltarBlockEntity.Ta
       items(new ArrayList<>(blockEntity.getSavedTargets()));
       TargetSort.setBlockEntity(blockEntity);
       super.buildPage();
-      GuiElementBuilder labelItem = new GuiElementBuilder(Items.ENDER_EYE).hideDefaultTooltip();
+      GuiElementBuilder labelItem = new GuiElementBuilder(Items.ENDER_EYE).hideDefaultTooltip().splitLines(false);
       labelItem.setName((Component.literal("")
             .append(Component.literal("Starpath Altar Destinations").withStyle(ChatFormatting.DARK_AQUA))));
       labelItem.addLoreLine(TextUtils.removeItalics((Component.literal("")
@@ -106,7 +106,7 @@ public class StarpathAltarChartsGui extends PagedGui<StarpathAltarBlockEntity.Ta
       labelItem.setCallback((clickType) -> close());
       setSlot(4, labelItem);
       
-      GuiElementBuilder newItem = new GuiElementBuilder(Items.WRITABLE_BOOK).hideDefaultTooltip();
+      GuiElementBuilder newItem = new GuiElementBuilder(Items.WRITABLE_BOOK).hideDefaultTooltip().splitLines(false);
       newItem.setName((Component.literal("")
             .append(Component.literal("New Destination").withStyle(ChatFormatting.DARK_AQUA))));
       newItem.addLoreLine(TextUtils.removeItalics((Component.literal("")

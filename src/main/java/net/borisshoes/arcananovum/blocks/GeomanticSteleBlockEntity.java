@@ -335,17 +335,17 @@ public class GeomanticSteleBlockEntity extends RandomizableContainerBlockEntity 
    
    public void setRange(Vec3 range){
       Vec3 maxRange = getMaxRange();
-      this.rangeX = Mth.clamp(range.x, 0, maxRange.x);
-      this.rangeY = Mth.clamp(range.y, 0, maxRange.y);
-      this.rangeZ = Mth.clamp(range.z, 0, maxRange.z);
+      this.rangeX = Math.clamp(range.x, 0, maxRange.x);
+      this.rangeY = Math.clamp(range.y, 0, maxRange.y);
+      this.rangeZ = Math.clamp(range.z, 0, maxRange.z);
       setChanged();
    }
    
    public Vec3 getRange(){
       Vec3 maxRange = getMaxRange();
-      this.rangeX = Mth.clamp(this.rangeX, 0, maxRange.x);
-      this.rangeY = Mth.clamp(this.rangeY, 0, maxRange.y);
-      this.rangeZ = Mth.clamp(this.rangeZ, 0, maxRange.z);
+      this.rangeX = Math.clamp(this.rangeX, 0, maxRange.x);
+      this.rangeY = Math.clamp(this.rangeY, 0, maxRange.y);
+      this.rangeZ = Math.clamp(this.rangeZ, 0, maxRange.z);
       return new Vec3(rangeX, rangeY, rangeZ);
    }
    

@@ -18,6 +18,7 @@ import net.borisshoes.borislib.utils.SoundUtils;
 import net.borisshoes.borislib.utils.TextUtils;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -138,6 +139,7 @@ public class SpawnerInfuserGui extends SimpleGui {
          
          for(int i = 0; i < 3; i++){
             GuiElementBuilder pipItem = points == maxPoints ? new GuiElementBuilder(Items.SEA_LANTERN) : pips > i ? new GuiElementBuilder(Items.VERDANT_FROGLIGHT) : new GuiElementBuilder(Items.OBSIDIAN);
+            pipItem.setComponent(DataComponents.TOOLTIP_DISPLAY, GraphicalItem.NO_SPLIT_TOOLTIP);
             pipItem.setName(Component.literal("")
                   .append(Component.literal("Upgrade Points: ").withStyle(ChatFormatting.DARK_GREEN))
                   .append(Component.literal(points + "/" + maxPoints).withStyle(ChatFormatting.GREEN))
@@ -192,17 +194,17 @@ public class SpawnerInfuserGui extends SimpleGui {
       int ind = indexOf(value, lvlArr);
       int pointC = pointArr[ind];
       
-      GuiElementBuilder incArrow = GuiElementBuilder.from(GraphicalItem.withColor(GraphicalItem.ARROW_UP, color)).hideDefaultTooltip();
+      GuiElementBuilder incArrow = GuiElementBuilder.from(GraphicalItem.withColor(GraphicalItem.ARROW_UP, color)).hideDefaultTooltip().splitLines(false);
       makeArrowItem(incArrow, true, title, units, ind, pointArr, lvlArr);
       incArrow.setCallback(clickType -> handleClick(nbtKey, lvlArr, pointArr, true));
-      GuiElementBuilder decArrow = GuiElementBuilder.from(GraphicalItem.withColor(GraphicalItem.ARROW_DOWN, color)).hideDefaultTooltip();
+      GuiElementBuilder decArrow = GuiElementBuilder.from(GraphicalItem.withColor(GraphicalItem.ARROW_DOWN, color)).hideDefaultTooltip().splitLines(false);
       makeArrowItem(decArrow, false, title, units, ind, pointArr, lvlArr);
       decArrow.setCallback(clickType -> handleClick(nbtKey, lvlArr, pointArr, false));
-      GuiElementBuilder mainItem = new GuiElementBuilder(icon);
+      GuiElementBuilder mainItem = new GuiElementBuilder(icon).setComponent(DataComponents.TOOLTIP_DISPLAY, GraphicalItem.NO_SPLIT_TOOLTIP);
       makeMainItem(mainItem, title, description, units, value, pointC);
-      GuiElementBuilder maxedOut = GuiElementBuilder.from(GraphicalItem.withColor(GraphicalItem.CANCEL_COLOR, color)).hideDefaultTooltip();
+      GuiElementBuilder maxedOut = GuiElementBuilder.from(GraphicalItem.withColor(GraphicalItem.CANCEL_COLOR, color)).hideDefaultTooltip().splitLines(false);
       makeMaxedOutItem(maxedOut);
-      GuiElementBuilder minedOut = GuiElementBuilder.from(GraphicalItem.withColor(GraphicalItem.CANCEL_COLOR, color)).hideDefaultTooltip();
+      GuiElementBuilder minedOut = GuiElementBuilder.from(GraphicalItem.withColor(GraphicalItem.CANCEL_COLOR, color)).hideDefaultTooltip().splitLines(false);
       makeMinedOutItem(minedOut);
       
       setSlot(baseSlot, ind == lvlArr.length - 1 ? maxedOut : incArrow);

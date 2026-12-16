@@ -31,7 +31,7 @@ public class OverhealTimerCallback extends TickTimerCallback {
          }else{
             float removed = Math.max(0, player1.getAbsorptionAmount() - hearts);
             if(player1.getAbsorptionAmount() != 0){
-               SoundUtils.playSongToPlayer(player1, SoundEvents.AMETHYST_CLUSTER_FALL, .3f, .3f);
+               SoundUtils.playSongToPlayer(player1, SoundEvents.AMETHYST_CLUSTER.fallSound().orElseThrow(), .3f, .3f);
             }
             MinecraftUtils.removeMaxAbsorption(player1, SiphoningArrows.EFFECT_ID, hearts);
             player1.setAbsorptionAmount(removed);

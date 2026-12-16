@@ -46,7 +46,7 @@ import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -83,7 +83,7 @@ public class SpawnerInfuser extends ArcanaBlock {
       rarity = ArcanaRarity.SOVEREIGN;
       categories = new ArcaneTomeGui.TomeFilter[]{ArcanaRarity.getTomeFilter(rarity), ArcaneTomeGui.TomeFilter.BLOCKS};
       vanillaItem = Items.SCULK_SHRIEKER;
-      block = new SpawnerInfuserBlock(BlockBehaviour.Properties.of().noOcclusion().mapColor(MapColor.COLOR_BLACK).strength(3.0f, 1200.0f).sound(SoundType.SCULK_SHRIEKER));
+      block = new SpawnerInfuserBlock(BlockBehaviour.Properties.of().noOcclusion().mapColor(MapColor.COLOR_BLACK).strength(3.0f, 1200.0f).sound(BlockSoundSets.SCULK_SHRIEKER));
       item = new SpawnerInfuserItem(this.block);
       displayName = Component.translatableWithFallback("item." + MOD_ID + "." + ID, name).withStyle(ChatFormatting.BOLD, ChatFormatting.DARK_GREEN);
       researchTasks = new ResourceKey[]{ResearchTasks.UNLOCK_ARCANE_SINGULARITY, ResearchTasks.UNLOCK_MIDNIGHT_ENCHANTER, ResearchTasks.UNLOCK_SPAWNER_HARNESS, ResearchTasks.UNLOCK_STELLAR_CORE, ResearchTasks.OBTAIN_NETHERITE_INGOT, ResearchTasks.ADVANCEMENT_KILL_MOB_NEAR_SCULK_CATALYST};

@@ -54,7 +54,6 @@ import net.minecraft.server.ServerScoreboard;
 import net.minecraft.server.bossevents.CustomBossEvent;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.BossEvent;
 import net.minecraft.world.InteractionHand;
@@ -502,9 +501,9 @@ public class DragonBossFight {
          double chance = curGoons.size() < 5 ? 0.005 : 0.002;
          if(endWorld.getRandom().nextDouble() > chance) return; // Average 25+minTime seconds before goon spawn
    
-         Endermite[] goons = new Endermite[Mth.clamp(endWorld.getRandom().nextInt(3*numPlayers)+2+numPlayers,10,35)];
+         Endermite[] goons = new Endermite[Math.clamp(endWorld.getRandom().nextInt(3*numPlayers)+2+numPlayers,10,35)];
          ArrayList<BlockPos> poses = makeSpawnLocations(goons.length,50,endWorld);
-         float endermiteHP = Mth.clamp(10 + 3*numPlayers,10,40);
+         float endermiteHP = Math.clamp(10 + 3*numPlayers,10,40);
          for(int i=0;i<goons.length;i++){
             goons[i] = new Endermite(EntityTypes.ENDERMITE, endWorld);
             goons[i].getAttribute(Attributes.MAX_HEALTH).setBaseValue(endermiteHP);
@@ -525,9 +524,9 @@ public class DragonBossFight {
          double chance = curGoons.size() < 5 ? 0.005 : 0.002;
          if(endWorld.getRandom().nextDouble() > chance) return; // Average 25+minTime seconds before goon spawn
    
-         Shulker[] goons = new Shulker[Mth.clamp(endWorld.getRandom().nextInt(2*numPlayers)+2+numPlayers,10,35)];
+         Shulker[] goons = new Shulker[Math.clamp(endWorld.getRandom().nextInt(2*numPlayers)+2+numPlayers,10,35)];
          ArrayList<BlockPos> poses = makeSpawnLocations(goons.length,50,endWorld);
-         float shulkerHP = Mth.clamp(20 + 4*numPlayers,20,80);
+         float shulkerHP = Math.clamp(20 + 4*numPlayers,20,80);
          for(int i=0;i<goons.length;i++){
             goons[i] = new Shulker(EntityTypes.SHULKER, endWorld);
             goons[i].getAttribute(Attributes.MAX_HEALTH).setBaseValue(shulkerHP);
@@ -547,9 +546,9 @@ public class DragonBossFight {
          double chance = curGoons.size() < 5 ? 0.005 : 0.002;
          if(endWorld.getRandom().nextDouble() > chance) return; // Average 25+minTime seconds before goon spawn
    
-         Enderman[] goons = new Enderman[Mth.clamp(endWorld.getRandom().nextInt(3*numPlayers)+2+numPlayers*2,20,50)];
+         Enderman[] goons = new Enderman[Math.clamp(endWorld.getRandom().nextInt(3*numPlayers)+2+numPlayers*2,20,50)];
          ArrayList<BlockPos> poses = makeSpawnLocations(goons.length,50,endWorld);
-         float endermanHP = Mth.clamp(20 + 4*numPlayers,20,80);
+         float endermanHP = Math.clamp(20 + 4*numPlayers,20,80);
          for(int i=0;i<goons.length;i++){
             goons[i] = new Enderman(EntityTypes.ENDERMAN, endWorld);
             goons[i].getAttribute(Attributes.MAX_HEALTH).setBaseValue(endermanHP);

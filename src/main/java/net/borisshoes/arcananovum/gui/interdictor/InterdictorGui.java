@@ -48,7 +48,7 @@ public class InterdictorGui extends SimpleGui {
       this.setSlot(3, blank);
       this.setSlot(4, blank);
       
-      GuiElementBuilder inter = GuiElementBuilder.from(ArcanaRegistry.INTERDICTOR.getPrefItemNoLore()).hideDefaultTooltip();
+      GuiElementBuilder inter = GuiElementBuilder.from(ArcanaRegistry.INTERDICTOR.getPrefItemNoLore()).hideDefaultTooltip().splitLines(false);
       MutableComponent curRange = Component.literal("Range: " + xRange + ", " + yRange + ", " + zRange);
       inter.addLoreLine(curRange.withStyle(ChatFormatting.AQUA));
       this.setSlot(2, inter);
@@ -61,15 +61,15 @@ public class InterdictorGui extends SimpleGui {
       
       MutableComponent curRange = Component.literal("Range: " + xRange + ", " + yRange + ", " + zRange);
       
-      GuiElementBuilder inter = GuiElementBuilder.from(ArcanaRegistry.INTERDICTOR.getPrefItemNoLore()).hideDefaultTooltip();
+      GuiElementBuilder inter = GuiElementBuilder.from(ArcanaRegistry.INTERDICTOR.getPrefItemNoLore()).hideDefaultTooltip().splitLines(false);
       inter.addLoreLine(curRange.withStyle(ChatFormatting.AQUA));
       this.setSlot(4, inter);
       this.setSlot(3, GuiElementBuilder.from(GraphicalItem.withColor(GraphicalItem.MENU_LEFT_CONNECTOR_LIGHT, ArcanaColors.EQUAYUS_COLOR)).setName(Component.literal("")).hideTooltip().addLoreLine(curRange.withStyle(ChatFormatting.AQUA)));
       this.setSlot(5, GuiElementBuilder.from(GraphicalItem.withColor(GraphicalItem.MENU_RIGHT_CONNECTOR_LIGHT, ArcanaColors.EQUAYUS_COLOR)).setName(Component.literal("")).hideTooltip().addLoreLine(curRange.withStyle(ChatFormatting.AQUA)));
       
-      GuiElementBuilder xUp = GuiElementBuilder.from(GraphicalItem.withColor(GraphicalItem.ARROW_UP, 0x5deefa)).hideDefaultTooltip();
-      GuiElementBuilder yUp = GuiElementBuilder.from(GraphicalItem.withColor(GraphicalItem.ARROW_UP, 0x5deefa)).hideDefaultTooltip();
-      GuiElementBuilder zUp = GuiElementBuilder.from(GraphicalItem.withColor(GraphicalItem.ARROW_UP, 0x5deefa)).hideDefaultTooltip();
+      GuiElementBuilder xUp = GuiElementBuilder.from(GraphicalItem.withColor(GraphicalItem.ARROW_UP, 0x5deefa)).hideDefaultTooltip().splitLines(false);
+      GuiElementBuilder yUp = GuiElementBuilder.from(GraphicalItem.withColor(GraphicalItem.ARROW_UP, 0x5deefa)).hideDefaultTooltip().splitLines(false);
+      GuiElementBuilder zUp = GuiElementBuilder.from(GraphicalItem.withColor(GraphicalItem.ARROW_UP, 0x5deefa)).hideDefaultTooltip().splitLines(false);
       xUp.setName(Component.literal("Increase X Range").withStyle(ChatFormatting.AQUA));
       yUp.setName(Component.literal("Increase Y Range").withStyle(ChatFormatting.AQUA));
       zUp.setName(Component.literal("Increase Z Range").withStyle(ChatFormatting.AQUA));
@@ -119,9 +119,9 @@ public class InterdictorGui extends SimpleGui {
       setSlot(1, yUp);
       setSlot(2, zUp);
       
-      GuiElementBuilder xDown = GuiElementBuilder.from(GraphicalItem.withColor(GraphicalItem.ARROW_DOWN, 0x1D8F95)).hideDefaultTooltip();
-      GuiElementBuilder yDown = GuiElementBuilder.from(GraphicalItem.withColor(GraphicalItem.ARROW_DOWN, 0x1D8F95)).hideDefaultTooltip();
-      GuiElementBuilder zDown = GuiElementBuilder.from(GraphicalItem.withColor(GraphicalItem.ARROW_DOWN, 0x1D8F95)).hideDefaultTooltip();
+      GuiElementBuilder xDown = GuiElementBuilder.from(GraphicalItem.withColor(GraphicalItem.ARROW_DOWN, 0x1D8F95)).hideDefaultTooltip().splitLines(false);
+      GuiElementBuilder yDown = GuiElementBuilder.from(GraphicalItem.withColor(GraphicalItem.ARROW_DOWN, 0x1D8F95)).hideDefaultTooltip().splitLines(false);
+      GuiElementBuilder zDown = GuiElementBuilder.from(GraphicalItem.withColor(GraphicalItem.ARROW_DOWN, 0x1D8F95)).hideDefaultTooltip().splitLines(false);
       xDown.setName(Component.literal("Decrease X Range").withStyle(ChatFormatting.DARK_AQUA));
       yDown.setName(Component.literal("Decrease Y Range").withStyle(ChatFormatting.DARK_AQUA));
       zDown.setName(Component.literal("Decrease Z Range").withStyle(ChatFormatting.DARK_AQUA));

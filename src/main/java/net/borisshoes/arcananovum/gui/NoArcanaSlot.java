@@ -7,7 +7,7 @@ import net.minecraft.world.item.ItemStack;
 
 public class NoArcanaSlot extends Slot {
    public NoArcanaSlot(Container container, int index, int x, int y){
-      super(container, index, x, y);
+      super(container, index, x, y, Slot.Section.CONTAINER);
    }
    
    @Override

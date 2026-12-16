@@ -17,6 +17,7 @@ import net.borisshoes.borislib.utils.SoundUtils;
 import net.borisshoes.borislib.utils.TextUtils;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.Holder;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.TextColor;
 import net.minecraft.server.level.ServerPlayer;
@@ -57,7 +58,7 @@ public class ArcaneSingularityGui extends PagedGui<ItemStack> {
       itemElemBuilder((item, index) -> {
          ItemEnchantments comp = EnchantmentHelper.getEnchantmentsForCrafting(item);
          
-         GuiElementBuilder enchantBook = new GuiElementBuilder(Items.ENCHANTED_BOOK).glow();
+         GuiElementBuilder enchantBook = new GuiElementBuilder(Items.ENCHANTED_BOOK).setComponent(DataComponents.TOOLTIP_DISPLAY, GraphicalItem.NO_SPLIT_TOOLTIP).glow();
          enchantBook.setName((Component.literal("Enchanted Book").withStyle(ChatFormatting.YELLOW)));
          for(EnchantmentInstance enchant : ArcanaItemUtils.getEnchantmentsInTooltipOrder(comp, player.registryAccess())){
             enchantBook.addLoreLine(TextUtils.removeItalics(Enchantment.getFullname(enchant.enchantment(), enchant.level())));
@@ -174,7 +175,7 @@ public class ArcaneSingularityGui extends PagedGui<ItemStack> {
       items(new ArrayList<>(blockEntity.getBooks()));
       super.buildPage();
       
-      GuiElementBuilder singularityItem = new GuiElementBuilder(Items.LECTERN).hideDefaultTooltip();
+      GuiElementBuilder singularityItem = new GuiElementBuilder(Items.LECTERN).hideDefaultTooltip().splitLines(false);
       singularityItem.setName((Component.literal("")
             .append(Component.literal("Arcane Singularity").withStyle(ChatFormatting.LIGHT_PURPLE))));
       singularityItem.addLoreLine(TextUtils.removeItalics((Component.literal("")

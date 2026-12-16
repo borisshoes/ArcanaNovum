@@ -57,7 +57,7 @@ public class TransmogrificationGui extends PagedGui<ArcanaSkin> {
             ArcanaItem arcanaItem = skin.getArcanaItem();
             ItemStack skinStack = arcanaItem.getPrefItemNoLore();
             ArcanaItem.putProperty(skinStack, ArcanaItem.SKIN_TAG, skin.getSerializedName());
-            item = GuiElementBuilder.from(skinStack).hideDefaultTooltip();
+            item = GuiElementBuilder.from(skinStack).hideDefaultTooltip().splitLines(false);
             item.setName(skin.getName().withStyle(ChatFormatting.BOLD).withColor(skin.getPrimaryColor()));
             List<MutableComponent> descLines = skin.getDescription();
             for(MutableComponent descLine : descLines){
@@ -97,7 +97,7 @@ public class TransmogrificationGui extends PagedGui<ArcanaSkin> {
    public void buildPage(){
       GuiHelper.outlineGUI(this, ArcanaColors.ARCANA_COLOR, Component.literal(""));
       super.buildPage();
-      GuiElementBuilder labelItem = GuiElementBuilder.from(ArcanaRegistry.TRANSMOGRIFICATION_CATALYST.getPrefItemNoLore()).hideDefaultTooltip();
+      GuiElementBuilder labelItem = GuiElementBuilder.from(ArcanaRegistry.TRANSMOGRIFICATION_CATALYST.getPrefItemNoLore()).hideDefaultTooltip().splitLines(false);
       labelItem.setName(Component.translatable("gui.arcananovum.skin_selection").withStyle(ChatFormatting.DARK_AQUA));
       labelItem.addLoreLine(Component.translatable("gui.arcananovum.transmog_description").withStyle(ChatFormatting.GREEN));
       setSlot(4, labelItem);

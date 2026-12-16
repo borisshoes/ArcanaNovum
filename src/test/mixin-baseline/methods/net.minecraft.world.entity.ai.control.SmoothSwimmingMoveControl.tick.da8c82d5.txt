@@ -8,14 +8,10 @@
     IFEQ L0
     ALOAD 0
     GETFIELD net/minecraft/world/entity/ai/control/SmoothSwimmingMoveControl.mob : Lnet/minecraft/world/entity/Mob;
-    ALOAD 0
-    GETFIELD net/minecraft/world/entity/ai/control/SmoothSwimmingMoveControl.mob : Lnet/minecraft/world/entity/Mob;
-    INVOKEVIRTUAL net/minecraft/world/entity/Mob.getDeltaMovement ()Lnet/minecraft/world/phys/Vec3;
     DCONST_0
     LDC 0.005D
     DCONST_0
-    INVOKEVIRTUAL net/minecraft/world/phys/Vec3.add (DDD)Lnet/minecraft/world/phys/Vec3;
-    INVOKEVIRTUAL net/minecraft/world/entity/Mob.setDeltaMovement (Lnet/minecraft/world/phys/Vec3;)V
+    INVOKEVIRTUAL net/minecraft/world/entity/Mob.addDeltaMovement (DDD)V
    L0
     ALOAD 0
     GETFIELD net/minecraft/world/entity/ai/control/SmoothSwimmingMoveControl.operation : Lnet/minecraft/world/entity/ai/control/MoveControl$Operation;
@@ -178,7 +174,7 @@
     ALOAD 0
     GETFIELD net/minecraft/world/entity/ai/control/SmoothSwimmingMoveControl.maxTurnX : I
     I2F
-    INVOKESTATIC net/minecraft/util/Mth.clamp (FFF)F
+    INVOKESTATIC java/lang/Math.clamp (FFF)F
     FSTORE 13
     ALOAD 0
     GETFIELD net/minecraft/world/entity/ai/control/SmoothSwimmingMoveControl.mob : Lnet/minecraft/world/entity/Mob;
@@ -244,5 +240,5 @@
     INVOKEVIRTUAL net/minecraft/world/entity/Mob.setSpeed (F)V
    L7
     RETURN
-    MAXSTACK = 8
+    MAXSTACK = 7
     MAXLOCALS = 15

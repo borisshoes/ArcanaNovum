@@ -10,7 +10,6 @@ import net.minecraft.network.protocol.game.ClientboundRemoveEntitiesPacket;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ChunkMap;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.util.Mth;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.LivingEntity;
@@ -71,7 +70,7 @@ public class GreaterInvisibilityEffect extends MobEffect implements PolymerMobEf
             }
             
             Vec3 distVec = playerEntity.position().subtract(invisEntity.position());
-            int viewDist = Mth.clamp(playerEntity.requestedViewDistance(), 2, playerEntity.level().getChunkSource().chunkMap.serverViewDistance);
+            int viewDist = Math.clamp(playerEntity.requestedViewDistance(), 2, playerEntity.level().getChunkSource().chunkMap.serverViewDistance);
             ChunkMap.TrackedEntity tracker = playerEntity.level().getChunkSource().chunkMap.entityMap.get(playerEntity.getId());
             double maxTrackDist = viewDist * 16;
             if(tracker != null){

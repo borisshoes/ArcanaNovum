@@ -34,15 +34,10 @@
     ALOAD 0
     GETFIELD net/minecraft/world/entity/monster/zombie/Drowned$DrownedMoveControl.mob : Lnet/minecraft/world/entity/Mob;
     CHECKCAST net/minecraft/world/entity/monster/zombie/Drowned
-    ALOAD 0
-    GETFIELD net/minecraft/world/entity/monster/zombie/Drowned$DrownedMoveControl.mob : Lnet/minecraft/world/entity/Mob;
-    CHECKCAST net/minecraft/world/entity/monster/zombie/Drowned
-    INVOKEVIRTUAL net/minecraft/world/entity/monster/zombie/Drowned.getDeltaMovement ()Lnet/minecraft/world/phys/Vec3;
     DCONST_0
     LDC 0.002D
     DCONST_0
-    INVOKEVIRTUAL net/minecraft/world/phys/Vec3.add (DDD)Lnet/minecraft/world/phys/Vec3;
-    INVOKEVIRTUAL net/minecraft/world/entity/monster/zombie/Drowned.setDeltaMovement (Lnet/minecraft/world/phys/Vec3;)V
+    INVOKEVIRTUAL net/minecraft/world/entity/monster/zombie/Drowned.addDeltaMovement (DDD)V
    L3
     ALOAD 0
     GETFIELD net/minecraft/world/entity/monster/zombie/Drowned$DrownedMoveControl.operation : Lnet/minecraft/world/entity/ai/control/MoveControl$Operation;
@@ -158,10 +153,6 @@
     ALOAD 0
     GETFIELD net/minecraft/world/entity/monster/zombie/Drowned$DrownedMoveControl.mob : Lnet/minecraft/world/entity/Mob;
     CHECKCAST net/minecraft/world/entity/monster/zombie/Drowned
-    ALOAD 0
-    GETFIELD net/minecraft/world/entity/monster/zombie/Drowned$DrownedMoveControl.mob : Lnet/minecraft/world/entity/Mob;
-    CHECKCAST net/minecraft/world/entity/monster/zombie/Drowned
-    INVOKEVIRTUAL net/minecraft/world/entity/monster/zombie/Drowned.getDeltaMovement ()Lnet/minecraft/world/phys/Vec3;
     FLOAD 12
     F2D
     DLOAD 2
@@ -180,8 +171,7 @@
     DMUL
     LDC 0.005D
     DMUL
-    INVOKEVIRTUAL net/minecraft/world/phys/Vec3.add (DDD)Lnet/minecraft/world/phys/Vec3;
-    INVOKEVIRTUAL net/minecraft/world/entity/monster/zombie/Drowned.setDeltaMovement (Lnet/minecraft/world/phys/Vec3;)V
+    INVOKEVIRTUAL net/minecraft/world/entity/monster/zombie/Drowned.addDeltaMovement (DDD)V
     GOTO L6
    L0
     ALOAD 0
@@ -192,19 +182,14 @@
     ALOAD 0
     GETFIELD net/minecraft/world/entity/monster/zombie/Drowned$DrownedMoveControl.mob : Lnet/minecraft/world/entity/Mob;
     CHECKCAST net/minecraft/world/entity/monster/zombie/Drowned
-    ALOAD 0
-    GETFIELD net/minecraft/world/entity/monster/zombie/Drowned$DrownedMoveControl.mob : Lnet/minecraft/world/entity/Mob;
-    CHECKCAST net/minecraft/world/entity/monster/zombie/Drowned
-    INVOKEVIRTUAL net/minecraft/world/entity/monster/zombie/Drowned.getDeltaMovement ()Lnet/minecraft/world/phys/Vec3;
     DCONST_0
     LDC -0.008D
     DCONST_0
-    INVOKEVIRTUAL net/minecraft/world/phys/Vec3.add (DDD)Lnet/minecraft/world/phys/Vec3;
-    INVOKEVIRTUAL net/minecraft/world/entity/monster/zombie/Drowned.setDeltaMovement (Lnet/minecraft/world/phys/Vec3;)V
+    INVOKEVIRTUAL net/minecraft/world/entity/monster/zombie/Drowned.addDeltaMovement (DDD)V
    L7
     ALOAD 0
     INVOKESPECIAL net/minecraft/world/entity/ai/control/MoveControl.tick ()V
    L6
     RETURN
-    MAXSTACK = 10
+    MAXSTACK = 9
     MAXLOCALS = 13

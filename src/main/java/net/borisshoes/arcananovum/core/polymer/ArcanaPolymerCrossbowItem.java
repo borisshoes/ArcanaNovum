@@ -58,7 +58,7 @@ public abstract class ArcanaPolymerCrossbowItem extends CrossbowItem implements 
          float volume = 0.8f;
          
          if(runicArrow.getArrowType() instanceof PhotonicArrows photonArrows){
-            sound = SoundEvents.AMETHYST_BLOCK_HIT;
+            sound = SoundEvents.AMETHYST_BLOCK.hitSound().orElseThrow().value();
             volume = 1.2f;
             
             if(projectile.level() instanceof ServerLevel serverWorld){

@@ -19,7 +19,7 @@ public class ArcanistsBeltSlot extends Slot {
    };
    
    public ArcanistsBeltSlot(Container inventory, int index, int x, int y){
-      super(inventory, index, x, y);
+      super(inventory, index, x, y, Slot.Section.CONTAINER);
    }
    
    @Override

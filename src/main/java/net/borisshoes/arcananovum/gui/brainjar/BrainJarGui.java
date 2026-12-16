@@ -11,6 +11,7 @@ import net.borisshoes.arcananovum.utils.LevelUtils;
 import net.borisshoes.borislib.gui.GraphicalItem;
 import net.borisshoes.borislib.utils.TextUtils;
 import net.minecraft.ChatFormatting;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.inventory.MenuType;
@@ -40,7 +41,7 @@ public class BrainJarGui extends SimpleGui {
       player.totalExperience = (LevelUtils.vanillaLevelToTotalXp(player.experienceLevel) + (int) (player.experienceProgress * player.getXpNeededForNextLevel()));
       player.experienceProgress = (float) (player.totalExperience - LevelUtils.vanillaLevelToTotalXp(player.experienceLevel)) / (float) player.getXpNeededForNextLevel();
       
-      GuiElementBuilder echest = new GuiElementBuilder(Items.ENDER_CHEST);
+      GuiElementBuilder echest = new GuiElementBuilder(Items.ENDER_CHEST).setComponent(DataComponents.TOOLTIP_DISPLAY, GraphicalItem.NO_SPLIT_TOOLTIP);
       echest.setName(Component.literal("Store Levels").withStyle(ChatFormatting.DARK_AQUA));
       echest.addLoreLine(TextUtils.removeItalics(Component.literal("")
             .append(Component.literal("Click to store ").withStyle(ChatFormatting.GREEN))
@@ -57,7 +58,7 @@ public class BrainJarGui extends SimpleGui {
       });
       setSlot(0, echest);
       
-      GuiElementBuilder bottle = new GuiElementBuilder(Items.EXPERIENCE_BOTTLE);
+      GuiElementBuilder bottle = new GuiElementBuilder(Items.EXPERIENCE_BOTTLE).setComponent(DataComponents.TOOLTIP_DISPLAY, GraphicalItem.NO_SPLIT_TOOLTIP);
       bottle.setName(Component.literal("Withdraw Levels").withStyle(ChatFormatting.DARK_AQUA));
       bottle.addLoreLine(TextUtils.removeItalics(Component.literal("")
             .append(Component.literal("Click to gain ").withStyle(ChatFormatting.GREEN))

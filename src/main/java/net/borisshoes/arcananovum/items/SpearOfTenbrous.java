@@ -311,11 +311,6 @@ public class SpearOfTenbrous extends ArcanaItem {
       }
       
       @Override
-      public ProjectileItem.DispenseConfig createDispenseConfig(){
-         return ProjectileItem.super.createDispenseConfig();
-      }
-      
-      @Override
       public void shoot(Projectile entity, double x, double y, double z, float power, float uncertainty){
          ProjectileItem.super.shoot(entity, x, y, z, power, uncertainty);
       }
