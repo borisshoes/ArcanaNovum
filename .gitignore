@@ -136,3 +136,5 @@ AGENTS.md
 lore-summaries
 
 /wikitools/
+# Bundled PlayerAbilityLib 26.4 build (until Ladysnake publishes one)
+!/vendor-maven/**/*.jar

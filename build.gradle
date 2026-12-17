@@ -49,6 +49,20 @@ repositories {
     // See https://docs.gradle.org/current/userguide/declaring_repositories.html
     // for more information about repositories.
 
+    // PlayerAbilityLib 26.4 build bundled in the repo until Ladysnake publishes one (Ladysnake/PlayerAbilityLib#34).
+    // Exclusive, so PAL is never looked up anywhere else.
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = "Vendored PlayerAbilityLib"
+                url = rootProject.file("vendor-maven")
+            }
+        }
+        filter {
+            includeModule("io.github.ladysnake", "PlayerAbilityLib")
+        }
+    }
+
     mavenCentral()
 
 	maven {
